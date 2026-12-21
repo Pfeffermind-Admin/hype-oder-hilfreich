@@ -388,7 +388,7 @@ button{font-family:inherit;color:inherit}
 .port .zintro .btn,.port .atxt .btn{width:100%;justify-content:center}
 .port{--pb:20px}
 @media (orientation:portrait){#vp{bottom:0!important}}
-.port .foot{padding-bottom:var(--pb)!important}
+.port .foot,body.port #foot,body.port .hchat #foot,body.port .mpitch #foot,body.port .mhen #foot{padding-bottom:var(--pb)!important}
 .port .cinesub{padding-bottom:calc(var(--pb) + 4px)!important}
 .port .mplate{padding-bottom:calc(var(--pb) + 8px)!important}
 .port .modal > .glass,.port .modal > .msheet{padding-bottom:calc(var(--pb) + 6px)!important}
@@ -399,6 +399,16 @@ button{font-family:inherit;color:inherit}
 .port .basket{bottom:var(--pb)!important}
 .port #namecard{bottom:var(--pb)!important}
 .port #namecard > div:nth-child(3){flex:1 1 0!important}
+.port #cards{flex-direction:column!important;gap:10px!important;margin-top:6px!important;overflow-y:auto;min-height:0;flex:1 1 0;padding:4px 2px 12px;justify-content:flex-start!important}
+.port .mrowc{width:auto!important;transform:none!important}
+.port .mrowc > .card{cursor:pointer}
+.port .ovmain{padding:6px 14px 0!important;overflow:hidden;min-height:0}
+.port .ovhead h1{font-size:28px!important}
+.port .urow .sfig{display:none!important}
+.port .aisheet h1{margin:0}
+.port #avs{gap:12px 8px!important}
+.port #avs img{width:88px!important;height:88px!important}
+.short #avs img{width:76px!important;height:76px!important}
 </style>
 </head>
 <body>
@@ -642,7 +652,7 @@ function countBudget(from, to){
   anim(b, [{ color: to < from ? '#B40055' : '#00874B', transform:'scale(1.12)' }, { color:'#241C4E', transform:'scale(1)' }], { duration: 900, easing:'ease-out' });
 }
 function decFx(id, d, prevBudget){
-  const btn = $st.querySelector(`[data-dec="${d}"][data-p="${id}"]`); if (!btn) return;
+  const btn = PORT ? $st.querySelector(`[data-w="${id}"] .card`) : $st.querySelector(`[data-dec="${d}"][data-p="${id}"]`); if (!btn) return;
   const card = btn.closest('.card'), tag = card && card.querySelector('.tag'), bud = document.querySelector('[data-tour="budget"]');
   if (d === 'zusage') {
     sfx('yes');
@@ -1643,6 +1653,7 @@ R.overview = () => {
 };
 function drawCards(){
   const box = document.getElementById('cards'); if (!box) return;
+  if (PORT) return drawRows(box);
   const prevLift = {}; box.querySelectorAll('[data-w]').forEach(w => prevLift[w.dataset.w] = [w.dataset.lift, w.style.opacity, w.style.filter]);
   box.innerHTML = RD().pitches.map(p => {
     const st = cardState(p);
@@ -1682,7 +1693,10 @@ function drawCards(){
     const to = [w.style.transform, w.style.opacity, w.style.filter];
     w.style.transition = 'none'; w.style.transform = `translateY(${pv[0]}px)`; w.style.opacity = pv[1]; w.style.filter = pv[2];
     void w.offsetWidth; w.style.transition = ''; w.style.transform = to[0]; w.style.opacity = to[1]; w.style.filter = to[2]; });
-  box.querySelectorAll('[data-dec]').forEach(b => b.onclick = () => {
+  box.querySelectorAll('[data-dec]').forEach(b => b.onclick = () => decClick(b));
+}
+function decClick(b){
+  {
     if (b.dataset.poor) { sfx('nope'); anim(b, [{ transform:'translateX(0)' }, { transform:'translateX(-6px)' }, { transform:'translateX(5px)' }, { transform:'translateX(-3px)' }, { transform:'translateX(0)' }], { duration: 320 }); CUR.hint = b.dataset.p; setTimeout(() => { if (CUR.hint === b.dataset.p) drawCards(); }, 330); clearTimeout(CUR.hintT); CUR.hintT = setTimeout(() => { CUR.hint = null; drawCards(); }, 4000); return; }
     CUR.hint = null;
     const id = b.dataset.p, p = P(id), d = b.dataset.dec;
@@ -1692,7 +1706,39 @@ function drawCards(){
     if (d === 'zusage') { if (p.price > S.budget) { if (prev === 'zusage') S.budget -= p.price; return; } S.budget -= p.price; }
     S.dec[id] = d;
     save(); drawCards(); updTop(); decFx(id, d, pb);
-  });
+  }
+}
+function drawRows(box){
+  const ps = RD().pitches, first = ps.find(q => cardState(q) === 'offen');
+  const TAG = { zusage:['#E3F4EA','#00874B','up','Zusage'], absage:['#FBE3EE','#B40055','down','Absage'], entscheiden:['#FFF1C2','#7A5600','','Entscheiden'] };
+  const RING = { zusage:'#00874B', absage:'#B40055', entscheiden:'#FAC328' };
+  box.innerHTML = ps.map(p => {
+    const st = cardState(p), t = TAG[st];
+    const face = st === 'zusage' ? (p.poses.win || p.poses.pos) : null;
+    const tag = t ? `<span class="tag" style="background:${t[0]};color:${t[1]};flex:none">${t[2] ? ico(t[2],12,t[1],2.6) : ''}${t[3]}</span>` : '';
+    const btn = p === first ? `<button class="btn btn-p" data-talk="${p.id}" style="width:100%;height:52px;justify-content:center;margin-top:12px">Gespräch starten${ico('next',18,'#FFFFFF',2.8)}</button>` : '';
+    return `<div class="ovc mrowc" data-w="${p.id}" data-st="${st}"><div class="card" data-open="${p.id}" style="padding:10px 12px;border-radius:22px;${RING[st] ? `box-shadow:0 0 0 2px ${RING[st]},0 8px 18px rgba(70,30,90,.10);` : ''}${st === 'absage' ? 'opacity:.85;' : ''}">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:64px;height:72px;flex:none;border-radius:16px;overflow:hidden;background:radial-gradient(circle at 50% 80%,#FFFFFF,${p.cardBg})"><img src="${IMG + (face || p.fig + '_b.webp')}" alt="" style="width:100%;height:100%;object-fit:cover;object-position:50% ${face ? '8%' : '100%'}"></div>
+        <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px"><b style="font:600 17px Outfit,sans-serif;line-height:1.2">${esc(p.title)}</b><span style="display:flex;align-items:center;gap:5px;font:600 15px Outfit,sans-serif;color:#3F3558">${coin(16)}${nd(p.price)}</span></div>
+        ${tag}</div>${btn}</div></div>`;
+  }).join('');
+  box.querySelectorAll('[data-talk]').forEach(b => b.onclick = (e) => { e.stopPropagation(); go('pitch', b.dataset.talk); });
+  box.querySelectorAll('[data-open]').forEach(c => c.onclick = () => { const p = P(c.dataset.open); sfx('tap'); if (cardState(p) === 'offen') go('pitch', p.id); else decSheet(p); });
+}
+function decSheet(p){
+  const st = cardState(p), poor = st !== 'zusage' && p.price > S.budget;
+  const b = (d, lab, icon, on) => `<button class="btn ${on ? (d === 'zusage' ? 'btn-g' : 'btn-d') : 'btn-s'}" data-dec="${d}" data-p="${p.id}" ${d === 'zusage' && poor ? 'data-poor="1"' : ''} style="flex:1;height:56px;justify-content:center;${on ? (d === 'zusage' ? 'background:#00874B;color:#FFFFFF;' : 'background:#241C4E;color:#FFFFFF;') : ''}${d === 'zusage' && poor ? 'opacity:.5;' : ''}">${ico(icon,18,on ? '#FFFFFF' : '#241C4E',2.6)}${lab}</button>`;
+  modal(`<div class="msheet"><span class="grab"></span>
+    <div style="display:flex;align-items:center;gap:12px"><div style="width:56px;height:64px;flex:none;border-radius:14px;overflow:hidden;background:radial-gradient(circle at 50% 80%,#FFFFFF,${p.cardBg})"><img src="${IMG+p.fig}_b.webp" alt="" style="width:100%;height:100%;object-fit:cover;object-position:50% 100%"></div>
+      <div style="display:flex;flex-direction:column;gap:2px"><h2 style="margin:0">${esc(p.title)}</h2><span style="display:flex;align-items:center;gap:5px;font:600 15px Outfit,sans-serif;color:#3F3558">${coin(16)}${nd(p.price)} · noch ${nd(S.budget)} übrig</span></div></div>
+    <p>Wie entscheidest du? Bis zum Rundenende kannst du das noch ändern.</p>
+    ${poor ? `<p style="color:#8A0F1F;font-weight:700">Dafür reicht dein Budget nicht. Sag woanders ab, um Geld frei zu machen.</p>` : ''}
+    <div style="display:flex;gap:10px">${b('zusage','Zusage','up',st === 'zusage')}${b('absage','Absage','down',st === 'absage')}</div>
+    <button class="btn btn-s btn-sm" data-m="read" style="margin-top:4px">${ico('news',16,'#241C4E',2.4)}Gespräch nachlesen</button></div>`, { read: () => go('pitch', p.id) });
+  document.querySelectorAll('#modal [data-dec]').forEach(x => x.onclick = (e) => { e.stopPropagation();
+    if (x.dataset.poor) { sfx('nope'); anim(x, [{ transform:'translateX(0)' }, { transform:'translateX(-6px)' }, { transform:'translateX(5px)' }, { transform:'translateX(0)' }], { duration: 300 }); return; }
+    closeModal(); decClick(x); });
 }
 function renderNewsBadge(){
   const b = document.getElementById('news-badge'); if (!b) return;
@@ -2564,6 +2610,19 @@ R.ausw = () => {
       <span class="astep" style="font-size:13px;font-weight:800;color:#5B4E6E">${S.aStep+1} / ${L.length}</span></div></div>`;
   if (prev) setTimeout(() => valAnim(prev, Object.assign({}, S.vals)), 700);
   let body;
+  if (s.t === 'intro' && PORT) {
+    const H = Math.round(Math.min(660, SH * .76)), sheet = 250;
+    $st.innerHTML = `<div class="scr" style="overflow:hidden">${bg('H03.jpg',8)}
+      <img class="pfig" src="${IMG+D.henrik.pose}" alt="" style="left:50%;height:${H}px;bottom:${Math.round(sheet - .46*H)}px;z-index:1">
+      <div class="aisheet" style="position:absolute;left:0;right:0;bottom:0;z-index:2;border-radius:28px 28px 0 0;background:rgba(255,251,247,.97);box-shadow:0 -10px 30px rgba(36,28,78,.18);padding:22px 20px calc(var(--pb) + 6px);display:flex;flex-direction:column;gap:10px;animation:sheetup .45s .15s cubic-bezier(.2,1,.4,1) both">
+        <span class="kick" style="color:#B40055">Auswertung · Runde ${S.round}</span>
+        <h1 style="font-size:30px;line-height:1.05">Was daraus wurde</h1>
+        <p style="font:600 17px Outfit,sans-serif;line-height:1.35;color:#3F3558">${nm('Die Entscheidungen sind gefallen, [Name]. Schauen wir uns an, was daraus geworden ist.')}</p>
+        <button class="btn btn-p" id="b-next" style="width:100%;height:56px;justify-content:center;margin-top:4px">Los${ico('next',18,'#FFFFFF',2.8)}</button></div></div>`;
+    sfx('whoosh');
+    document.getElementById('b-next').onclick = () => { S.aStep++; save(); go('ausw'); };
+    return;
+  }
   if (s.t === 'intro') {
     $st.innerHTML = `<div class="scr" style="overflow:hidden">${bg('H03.jpg',8)}
       <div style="position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center"><div class="np zintro" style="width:${PORT ? SW - 40 : 760}px;padding:26px 34px 30px;border-radius:10px;background:#FBF7EF;box-shadow:0 22px 50px rgba(36,28,78,.35);display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center">
@@ -2753,6 +2812,7 @@ R.finale = () => {
         <img src="${IMG+j.head}" alt="" style="width:48px;height:48px;border-radius:24px;flex:none;object-fit:cover;background:${j.bg};border:2.5px solid #FFFFFF;box-shadow:0 4px 10px rgba(70,30,90,.15)">
         <div style="display:flex;flex-direction:column;gap:3px;min-width:0"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><b style="font:600 15px Outfit,sans-serif">${j.name}</b><span style="font-size:11px;font-weight:800;color:${VAL[j.val][2]}">${j.valName} ${v}/10</span><span class="tag" style="height:20px;font-size:10px;padding:0 8px;background:${MOOD[m][2]};color:${MOOD[m][1]}">${MOOD[m][0]}</span></div>
         <span style="font-size:13.5px;line-height:1.4;color:#3F3558">${t}</span></div></div>`).join('')}
+      ${PORT && S.city.length ? `<span style="font-size:13px;font-weight:800;color:#5B4E6E;margin-top:4px">Deine Projekte</span><div class="fproj" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">${S.city.map(id => { const q = P(id), vv = verdict(q.vals); return `<div class="card" style="display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 6px;border-radius:16px;box-shadow:0 0 0 2px ${vv[1]}55,0 6px 12px rgba(70,30,90,.08)"><div style="height:64px;width:100%;display:flex;align-items:center;justify-content:center"><img src="${IMG+q.obj}" alt="" style="max-width:86%;max-height:64px;object-fit:contain"></div><b style="font:600 12px Outfit,sans-serif;text-align:center;line-height:1.15">${esc(q.title)}</b></div>`; }).join('')}</div>` : ''}
       <div style="flex:1"></div>
       <div class="fbtns" style="display:flex;gap:10px"><button class="btn btn-s btn-sm" id="b-share" style="flex:1;padding:0 12px">${ico('share',18,'#241C4E',2.4)}Teilen</button><button class="btn btn-p btn-sm" id="b-next" style="flex:1.3;padding:0 12px">Weiter${ico('next',18,'#FFFFFF',2.8)}</button></div>
     </div>
@@ -2761,6 +2821,7 @@ R.finale = () => {
   document.getElementById('b-share').onclick = () => shareCity();
   const nNew = 0;
   const my = RUN;
+  if (PORT) { const c = document.getElementById('fcity'), pn = document.getElementById('fpanel'); c.style.display = 'none'; document.getElementById('ftitle').style.display = 'none'; pn.style.top = '10px'; pn.style.opacity = 1; pn.style.pointerEvents = 'auto'; [...pn.querySelectorAll('.vd,.fproj > div')].forEach((v, i) => anim(v, [{ opacity:0, transform:'translateY(16px)' }, { opacity:1, transform:'none' }], { duration: 420, delay: 200 + i*160, easing:'ease-out', fill:'backwards' })); return; }
   setTimeout(() => {
     if (my !== RUN) return;
     const c = document.getElementById('fcity'), pn = document.getElementById('fpanel');
