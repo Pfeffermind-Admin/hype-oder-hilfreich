@@ -1,4 +1,4 @@
-// Inhalte Runde 2 und 3 – automatisch erzeugt aus Content_Runde2.docx und Content_Runde3.docx
+// Inhalte Runde 2 und 3 – Quelle: Content.docx (Stand 21.12.2026, 4 Pitches: 1 Muss, 2 Wahl, 1 Falle)
 window.GAME_DATA.r2 = {
  "pitches": [
   {
@@ -7,13 +7,9 @@ window.GAME_DATA.r2 = {
    "name": "Hedwig Knapp",
    "first": "Hedwig",
    "title": "Spar-Coach",
-   "price": 900000,
+   "price": 950000,
    "preview": "Eine App liest deinen Stromzähler und zeigt, wo du Strom verschwendest.",
-   "vals": {
-    "lq": 1,
-    "v": 1,
-    "n": 2
-   },
+   "vals": {"lq": 0, "v": 1, "n": 1},
    "cardBg": "#FFE7D6",
    "avBg": "#FFE7D6",
    "accent": "#B8561A",
@@ -23,14 +19,12 @@ window.GAME_DATA.r2 = {
     "neg": "F08_3.webp"
    },
    "vortrag": [
-    "Guten Tag. Hedwig Knapp, Energieberaterin. Ich spare seit 40 Jahren, und ich bin gut darin.",
-    "Die meisten Haushalte verschwenden Strom und wissen nicht mal, wo. Der alte Kühlschrank, das Ladegerät in der Steckdose, die Konsole im Standby.",
+    "Hedwig Knapp, Energieberaterin. Die meisten Haushalte verschwenden Strom und wissen nicht mal, wo.",
     {
      "img": "E06"
     },
     "Der Spar-Coach liest die Daten vom digitalen Stromzähler, dem Smart Meter, und erkennt, welches Gerät wann wie viel Strom frisst.",
-    "Die KI hat aus Tausenden Haushalten gelernt, wie eine Waschmaschine oder ein Kühlschrank im Verbrauch aussieht. Wie ein Fingerabdruck.",
-    "Wir sehen genau, wann ihr zu Hause seid, wann ihr kocht und wann ihr schlaft. Und dann gibt’s Tipps."
+    "Die KI erkennt jedes Gerät an seinem Verbrauch, wie an einem Fingerabdruck. Wir sehen genau, wann ihr zu Hause seid, kocht und schlaft. Und dann gibt’s Tipps."
    ],
    "fm": [
     [
@@ -103,31 +97,7 @@ window.GAME_DATA.r2 = {
      }
     ]
    ],
-   "smalltalk": [
-    {
-     "pre": [
-      "Wussten Sie, dass ich meine Teebeutel dreimal benutze?"
-     ],
-     "opts": [
-      "Dreimal?!",
-      "Respekt."
-     ],
-     "post": [
-      "Beim vierten Mal ist es nur noch Wasser. Da bin ich ehrlich."
-     ]
-    },
-    {
-     "pre": [
-      "Im Winter trage ich drinnen Mütze. Selbst gestrickt."
-     ],
-     "opts": [
-      "Die ist schön."
-     ],
-     "post": [
-      "Danke. Wolle von 1987."
-     ]
-    }
-   ],
+   "smalltalk": [],
    "ende": "Danke. Und machen Sie beim Rausgehen das Licht aus.",
    "joker": {
     "jason": {
@@ -160,13 +130,9 @@ window.GAME_DATA.r2 = {
    "name": "Rico Lumen",
    "first": "Rico",
    "title": "Talya 24/7",
-   "price": 700000,
+   "price": 900000,
    "preview": "Die Bürgermeisterin als KI-Avatar, rund um die Uhr ansprechbar.",
-   "vals": {
-    "lq": 1,
-    "v": -2,
-    "n": 0
-   },
+   "vals": {"lq": 1, "v": -2, "n": 0},
    "cardBg": "#FFE1DC",
    "avBg": "#FFE1DC",
    "accent": "#D9534F",
@@ -176,14 +142,12 @@ window.GAME_DATA.r2 = {
     "neg": "F09_3.webp"
    },
    "vortrag": [
-    "Hi, ich bin Rico von der Agentur Lumen Content. Kurze Frage: Wann hast du zuletzt mit der Bürgermeisterin gechattet?",
-    "Eben. Niemand. Bürgermeisterin Talya Wie ist viel zu beschäftigt. Aber die Leute wollen Nähe!",
+    "Hi, ich bin Rico von der Agentur Lumen Content. Bürgermeisterin Talya Wie ist viel zu beschäftigt für Chats. Aber die Leute wollen Nähe!",
     {
      "img": "E07"
     },
     "Darum: Talya 24/7. Eine KI, die aussieht, spricht und klingt wie Talya. Rund um die Uhr auf Pulse, dem sozialen Netzwerk der Stadt.",
-    "Trainiert mit 500 Stunden Reden und Interviews. Man merkt keinen Unterschied. Wirklich keinen.",
-    "Sie beantwortet jede Frage, sofort. Engagement garantiert."
+    "Trainiert mit 500 Stunden Reden und Interviews. Man merkt keinen Unterschied. Wirklich keinen."
    ],
    "fm": [
     [
@@ -257,30 +221,7 @@ window.GAME_DATA.r2 = {
     ]
    ],
    "probieren": "talya",
-   "smalltalk": [
-    {
-     "pre": [
-      "Mein Frühstück heute hatte 2.000 Likes."
-     ],
-     "opts": [
-      "Was gab’s denn?"
-     ],
-     "post": [
-      "Avocado auf Avocado. Ist gerade Trend."
-     ]
-    },
-    {
-     "pre": [
-      "Ich hab übrigens auch einen Avatar von mir. Der macht meine Meetings."
-     ],
-     "opts": [
-      "Und wo bist du dann?"
-     ],
-     "post": [
-      "Hier. Glaub ich."
-     ]
-    }
-   ],
+   "smalltalk": [],
    "ende": "Denk an die Reichweite! Bye!",
    "joker": {
     "jason": {
@@ -308,170 +249,14 @@ window.GAME_DATA.r2 = {
    "obj": "O07.webp"
   },
   {
-   "id": "p8",
-   "fig": "F10",
-   "name": "Gerd Hollmann",
-   "first": "Gerd",
-   "title": "Azubi-Matcher",
-   "price": 800000,
-   "preview": "Eine KI sortiert Bewerbungen für Ausbildungsplätze vor.",
-   "vals": {
-    "lq": -1,
-    "v": -2,
-    "n": 0
-   },
-   "cardBg": "#E3E8F2",
-   "avBg": "#E3E8F2",
-   "accent": "#4A5A78",
-   "poses": {
-    "def": "F10_2.webp",
-    "pos": "F10_1.webp",
-    "neg": "F10_3.webp"
-   },
-   "vortrag": [
-    "Hollmann, Personalchef der Stadtverwaltung. Grüß Sie!",
-    "Jedes Jahr bekommen wir 3.000 Bewerbungen für unsere Ausbildungsplätze. Die lesen wir alle von Hand. Das dauert Wochen.",
-    {
-     "img": "E10"
-    },
-    "Der Azubi-Matcher sortiert vor. Gelernt hat er von uns: mit allen Einstellungen der letzten 20 Jahre.",
-    "Er weiß also genau, wer bei uns erfolgreich war. Und sucht genau solche Leute wieder.",
-    "Am Ende landen nur noch die besten 100 auf meinem Tisch."
-   ],
-   "fm": [
-    [
-     {
-      "lv": "stark",
-      "q": "Wen habt ihr in den letzten 20 Jahren denn eingestellt?",
-      "a": "Na, gute Leute! Fast alles junge Männer aus The Heights, dem Viertel mit den Hochhäusern. Hat sich bewährt.",
-      "s": "-",
-      "ins": "Trainingsdaten: fast nur junge Männer aus einem Viertel."
-     },
-     {
-      "lv": "mittel",
-      "q": "Wie schnell ist er?",
-      "a": "3.000 Bewerbungen in vier Minuten.",
-      "s": "+",
-      "ins": "Spart viel Zeit beim Vorsortieren."
-     },
-     {
-      "lv": "schwach",
-      "q": "Wie sieht Ihr Büro aus?",
-      "a": "Ordentlich. Bewährt.",
-      "s": "o",
-      "ins": "Das Büro ist ordentlich."
-     }
-    ],
-    [
-     {
-      "lv": "stark",
-      "q": "Was passiert mit einer Bewerberin aus dem Greenline Belt, dem grünen Viertel?",
-      "a": "Die passt halt nicht ins Muster. Der Matcher sortiert sie eher aus. Aber das ist ja Statistik, nicht ich!",
-      "s": "-",
-      "ins": "Wer nicht ins alte Muster passt, wird aussortiert."
-     },
-     {
-      "lv": "mittel",
-      "q": "Wer schaut sich die aussortierten Bewerbungen an?",
-      "a": "Niemand. Dafür haben wir ja den Matcher.",
-      "s": "-",
-      "ins": "Aussortierte Bewerbungen liest kein Mensch mehr."
-     },
-     {
-      "lv": "schwach",
-      "q": "Gibt’s ein Maskottchen?",
-      "a": "Einen Ordner mit Augen. Bewährt.",
-      "s": "o",
-      "ins": "Maskottchen: ein Ordner."
-     }
-    ],
-    [
-     {
-      "lv": "stark",
-      "q": "Könnte man den Matcher mit fairen Daten neu trainieren?",
-      "a": "Theoretisch. Aber dann sucht er ja Leute, die wir noch nie hatten. Ist das nicht riskant?",
-      "s": "o",
-      "ins": "Faire Daten wären möglich, sind aber nicht geplant."
-     },
-     {
-      "lv": "mittel",
-      "q": "Erfahren die Bewerber:innen, dass eine KI vorsortiert?",
-      "a": "Steht irgendwo im Kleingedruckten.",
-      "s": "-",
-      "ins": "Kaum jemand erfährt, dass eine KI vorsortiert."
-     },
-     {
-      "lv": "schwach",
-      "q": "Wie viele Azubis stellen Sie ein?",
-      "a": "Hundert im Jahr. Bewährt.",
-      "s": "o",
-      "ins": "100 Azubis pro Jahr."
-     }
-    ]
-   ],
-   "smalltalk": [
-    {
-     "pre": [
-      "Früher hat man sich noch per Brief beworben. Mit Foto und Unterschrift."
-     ],
-     "opts": [
-      "Klingt anstrengend."
-     ],
-     "post": [
-      "Klingt nach Charakter."
-     ]
-    },
-    {
-     "pre": [
-      "Mein Lieblingswort? „Bewährt.“ Mein zweitliebstes: „Wie immer.“"
-     ],
-     "opts": [
-      "Hätte ich nicht gedacht."
-     ],
-     "post": [
-      "Das sagen viele."
-     ]
-    }
-   ],
-   "ende": "Ich verlasse mich auf Sie. Wie immer.",
-   "joker": {
-    "jason": {
-     "t": "Die Hälfte der Stadt hätte kaum noch eine Chance auf einen Ausbildungsplatz. Für junge Leute ist das bitter.",
-     "tend": "leicht negativ",
-     "d": -1
-    },
-    "ada": {
-     "t": "Die KI lernt die Vorurteile von 20 Jahren und macht sie unsichtbar. Und kein Mensch schaut nach. Unfair und gefährlich.",
-     "tend": "deutlich negativ",
-     "d": -2
-    },
-    "nela": {
-     "t": "Für die Umwelt ändert sich nichts.",
-     "tend": "neutral",
-     "d": 0
-    }
-   },
-   "ausw": {
-    "zusage": "Der neue Ausbildungsjahrgang besteht fast nur aus jungen Männern aus The Heights. Eine Bewerberin aus dem Greenline Belt hat gefragt, warum sie nicht mal eingeladen wurde. Antwort: ‚Die KI.‘",
-    "absage": "Die KI hätte die alten Muster wiederholt. Wer kein junger Mann aus The Heights ist, wäre kaum noch eingeladen worden.",
-    "lern": "KI lernt aus alten Daten, auch aus alten Fehlern. Das gilt auch für dich: KI-Antworten sind nicht automatisch neutral. Frag dich, wessen Sicht drinsteckt und wer fehlt."
-   },
-   "stadt": "Bürogebäude der Stadtverwaltung mit einer großen Sortiermaschine auf dem Dach",
-   "obj": "O08.webp"
-  },
-  {
    "id": "p9",
    "fig": "F11",
    "name": "Juna Sommer",
    "first": "Juna",
    "title": "SunCharge",
-   "price": 600000,
+   "price": 900000,
    "preview": "E-Bikes laden genau dann, wenn die Sonne am meisten Strom liefert.",
-   "vals": {
-    "lq": 0,
-    "v": 1,
-    "n": 2
-   },
+   "vals": {"lq": 0, "v": 0, "n": 1},
    "cardBg": "#D8F2EF",
    "avBg": "#D8F2EF",
    "accent": "#1E9C8F",
@@ -481,14 +266,12 @@ window.GAME_DATA.r2 = {
     "neg": "F11_3.webp"
    },
    "vortrag": [
-    "Hi! Ich bin Juna, Gründerin von SunCharge. Kurze Frage: Wann lädst du dein Handy?",
-    "Die meisten laden abends, wenn alle zu Hause sind. Dann ist das Stromnetz voll, und der Strom kommt oft aus Kraftwerken statt von der Sonne.",
+    "Hi! Juna von SunCharge. Die meisten laden abends, wenn das Netz voll ist und der Strom oft aus Kraftwerken statt von der Sonne kommt.",
     {
      "img": "E11"
     },
-    "SunCharge plant, wann E-Bikes in der Stadt laden. Die App sagt voraus, wann die Sonne den meisten Strom liefert, und lädt genau dann.",
-    "Die KI kombiniert Wetterdaten, Satellitenbilder und Daten der Solaranlagen. Wie die Ankunftszeit im Navi, nur für Sonnenstrom.",
-    "Dein Akku ist trotzdem immer rechtzeitig voll. Versprochen."
+    "SunCharge plant, wann E-Bikes in der Stadt laden: genau dann, wenn die Sonne am meisten Strom liefert.",
+    "Die KI kombiniert Wetterdaten, Satellitenbilder und Daten der Solaranlagen. Dein Akku ist trotzdem immer rechtzeitig voll. Versprochen."
    ],
    "fm": [
     [
@@ -562,28 +345,7 @@ window.GAME_DATA.r2 = {
     ]
    ],
    "probieren": "sun",
-   "smalltalk": [
-    {
-     "pre": [
-      "Mein erstes Projekt war ein Solar-Rucksack. Er hat genau ein Handy geladen. In acht Stunden."
-     ],
-     "opts": [
-      "Immerhin!"
-     ],
-     "post": [
-      "Hab ich mir auch gesagt."
-     ]
-    },
-    {
-     "pre": [
-      "Wenn die Sonne scheint, bin ich einfach besser gelaunt. Wie meine App."
-     ],
-     "opts": [
-      "Geht mir genauso."
-     ],
-     "post": []
-    }
-   ],
+   "smalltalk": [],
    "ende": "Danke! Und lad dein Handy heute mal mittags.",
    "joker": {
     "jason": {
@@ -618,11 +380,7 @@ window.GAME_DATA.r2 = {
    "title": "Hausaufgaben-Helfer",
    "price": 1000000,
    "preview": "Antwortet nur aus Schulbüchern und zeigt immer die Seite, wo es steht.",
-   "vals": {
-    "lq": 2,
-    "v": 1,
-    "n": 0
-   },
+   "vals": {"lq": 1, "v": 0, "n": 0},
    "cardBg": "#F6DDE3",
    "avBg": "#F6DDE3",
    "accent": "#8E1F3C",
@@ -712,30 +470,7 @@ window.GAME_DATA.r2 = {
      }
     ]
    ],
-   "smalltalk": [
-    {
-     "pre": [
-      "Mein Lieblingsgeräusch? Umblättern."
-     ],
-     "opts": [
-      "Meins ist Handy-Vibrieren."
-     ],
-     "post": [
-      "Psst. Daran arbeiten wir noch."
-     ]
-    },
-    {
-     "pre": [
-      "Ich hatte übrigens fast jedes Buch hier schon mal in der Hand."
-     ],
-     "opts": [
-      "Alle?!"
-     ],
-     "post": [
-      "Fast alle. Die Kochbücher kleben."
-     ]
-    }
-   ],
+   "smalltalk": [],
    "ende": "Danke. Psst, und tschüss.",
    "joker": {
     "jason": {
@@ -766,6 +501,7 @@ window.GAME_DATA.r2 = {
  "news": [
   {
    "id": "r2n1",
+   "img": "N13.jpg",
    "h": "Was dein Stromzähler über dich verrät",
    "sub": "Verbraucherschutz warnt vor Datensammlern",
    "t": "Digitale Stromzähler, sogenannte Smart Meter, messen den Verbrauch im Viertelstundentakt. Daraus lässt sich ablesen, wann jemand zu Hause ist, kocht oder schläft. Der Verbraucherschutz der Stadt rät: Solche Daten sollten nur auf dem eigenen Gerät ausgewertet werden und nicht bei fremden Firmen landen."
@@ -779,12 +515,14 @@ window.GAME_DATA.r2 = {
   },
   {
    "id": "r2n3",
+   "img": "N14.jpg",
    "h": "Studie: KI-Bewerbungsfilter wiederholen alte Muster",
    "sub": "Helix Institute vergleicht Firmen",
    "t": "Wer eine KI mit alten Einstellungsdaten trainiert, bekommt alte Muster zurück. Das zeigt eine Studie des Helix Institute, der Uni von NovaPolis. In mehreren Firmen hatten Bewerbungsfilter Frauen und Menschen aus bestimmten Vierteln seltener eingeladen. Direktorin Dr. Asha Nuri: „Die KI ist nicht böse. Sie ist nur sehr gut im Nachmachen.“"
   },
   {
    "id": "r2n4",
+   "img": "N15.jpg",
    "h": "Sonnenrekord: Mittags mehr Solarstrom als gebraucht",
    "sub": "Abends wird es im Netz eng",
    "t": "Am Dienstag lieferten die Solaranlagen der Stadt mittags mehr Strom, als verbraucht wurde. Abends dagegen wurde es im Stromnetz eng, weil alle gleichzeitig Geräte und Fahrzeuge luden. Die NovaWerke, der Strom- und Wasserversorger der Stadt, suchen Ideen, um Verbrauch in die Mittagszeit zu verschieben."
@@ -846,6 +584,7 @@ window.GAME_DATA.r2 = {
   }
  ]
 };
+
 window.GAME_DATA.r3 = {
  "pitches": [
   {
@@ -854,13 +593,9 @@ window.GAME_DATA.r3 = {
    "name": "Svenja Krause",
    "first": "Svenja",
    "title": "Monteur-Copilot",
-   "price": 2000000,
+   "price": 1700000,
    "preview": "Ein Tablet-Assistent zeigt Monteur:innen, wo der Schaden steckt.",
-   "vals": {
-    "lq": 2,
-    "v": 2,
-    "n": 1
-   },
+   "vals": {"lq": 0, "v": 1, "n": 0},
    "cardBg": "#FFE6CC",
    "avBg": "#FFE6CC",
    "accent": "#E46B12",
@@ -870,14 +605,12 @@ window.GAME_DATA.r3 = {
     "neg": "F13_3.webp"
    },
    "vortrag": [
-    "Krause, Netzmonteurin bei den NovaWerken, den Stadtwerken von NovaPolis. Ich mach’s kurz, mein Strommast wartet.",
-    "Wenn nachts irgendwo der Strom ausfällt, stehen wir im Dunkeln vor einem Schaltkasten. Mit einem Handbuch von 2.000 Seiten.",
+    "Krause, Netzmonteurin bei den NovaWerken, den Stadtwerken von NovaPolis. Fällt nachts der Strom aus, stehe ich vor einem Schaltkasten und einem Handbuch mit 2.000 Seiten.",
     {
      "img": "E13"
     },
     "Der Copilot: Ich fotografiere den Kasten, die KI zeigt mir, wo der Schaden vermutlich ist, und die passende Seite im Handbuch.",
-    "Danach schreibt sie mir den Wartungsbericht vor. Ich lese drüber und unterschreibe.",
-    "Gelernt hat sie aus 50.000 Fotos von echten Schäden, die unsere Teams gemacht haben."
+    "Gelernt hat sie aus 50.000 Fotos echter Schäden. Danach schreibt sie mir den Wartungsbericht vor. Ich lese drüber und unterschreibe."
    ],
    "fm": [
     [
@@ -937,9 +670,9 @@ window.GAME_DATA.r3 = {
      {
       "lv": "mittel",
       "q": "Was kostet das?",
-      "a": "Zwei Millionen für alle Teams. Dafür kürzere Ausfälle in der ganzen Stadt.",
+      "a": "1,7 Millionen für alle Teams. Dafür kürzere Ausfälle in der ganzen Stadt.",
       "s": "o",
-      "ins": "Zwei Millionen für alle Teams."
+      "ins": "1,7 Millionen für alle Teams."
      },
      {
       "lv": "schwach",
@@ -951,30 +684,7 @@ window.GAME_DATA.r3 = {
     ]
    ],
    "probieren": "bericht",
-   "smalltalk": [
-    {
-     "pre": [
-      "Mein Rekord: drei Stromausfälle in einer Nacht. Und nebenbei noch ’nen Döner gegessen."
-     ],
-     "opts": [
-      "Respekt."
-     ],
-     "post": [
-      "Mit Gurken. Wichtig."
-     ]
-    },
-    {
-     "pre": [
-      "Manche denken, KI nimmt uns die Jobs weg. Wir sind trotzdem zu wenige."
-     ],
-     "opts": [
-      "Wie kommt man an so einen Job?"
-     ],
-     "post": [
-      "Ausbildung bei den Stadtwerken. Wir suchen immer Leute. Schwindelfrei hilft."
-     ]
-    }
-   ],
+   "smalltalk": [],
    "ende": "Danke. Ich muss los, irgendwo ist es gerade dunkel.",
    "joker": {
     "jason": {
@@ -1007,13 +717,9 @@ window.GAME_DATA.r3 = {
    "name": "Ernulf Seifstedt",
    "first": "Seifstedt",
    "title": "Netz-Autopilot",
-   "price": 2500000,
+   "price": 1200000,
    "preview": "Eine KI steuert das ganze Stromnetz allein und spart Millionen.",
-   "vals": {
-    "lq": 1,
-    "v": -3,
-    "n": 1
-   },
+   "vals": {"lq": 1, "v": -3, "n": 1},
    "cardBg": "#DDEBFA",
    "avBg": "#DDEBFA",
    "accent": "#3A6FB0",
@@ -1023,14 +729,12 @@ window.GAME_DATA.r3 = {
     "neg": "F14_3.webp"
    },
    "vortrag": [
-    "Ernulf Seifstedt, Amt für Zukunftsprozesse der Stadt, Bereich C3. Ich sag immer: Wer bremst, verliert. Außer beim Auto.",
-    "Das Stromnetz der Stadt wird in der Leitwarte gesteuert. Da sitzen rund um die Uhr Menschen vor Bildschirmen. Rund. Um. Die. Uhr.",
+    "Ernulf Seifstedt, Amt für Zukunftsprozesse. Wer bremst, verliert! In der Leitwarte sitzen rund um die Uhr Menschen vor Bildschirmen. Rund. Um. Die. Uhr.",
     {
      "img": "E14"
     },
-    "Der Netz-Autopilot: Eine KI steuert das ganze Stromnetz selbst. Sie verteilt Strom, schaltet um und reagiert schneller als jeder Mensch.",
-    "Die Leitwarte brauchen wir dann nicht mehr. Das spart jedes Jahr Millionen. Die Zahlen sind sensationell.",
-    "Und die KI wurde mit 30 Jahren Netzdaten trainiert. Die kennt das Netz besser als ich meinen Kaffee."
+    "Der Netz-Autopilot: Eine KI steuert das ganze Stromnetz selbst, schneller als jeder Mensch. Trainiert mit 30 Jahren Netzdaten.",
+    "Die Leitwarte brauchen wir dann nicht mehr. Das spart jedes Jahr Millionen."
    ],
    "fm": [
     [
@@ -1103,28 +807,7 @@ window.GAME_DATA.r3 = {
      }
     ]
    ],
-   "smalltalk": [
-    {
-     "pre": [
-      "Mein Führungsprinzip: Ich bin wie WLAN. Man sieht mich nicht, aber alle merken, wenn ich fehle."
-     ],
-     "opts": [
-      "Interessant."
-     ],
-     "post": [
-      "Das sagen alle."
-     ]
-    },
-    {
-     "pre": [
-      "Wissen Sie, was das Schönste am Sparen ist? Dass man es auf Folien schreiben kann."
-     ],
-     "opts": [
-      "Ah."
-     ],
-     "post": []
-    }
-   ],
+   "smalltalk": [],
    "ende": "Denken Sie an die Zahlen. Zahlen lügen nicht. Ich manchmal, Zahlen nie.",
    "joker": {
     "jason": {
@@ -1157,13 +840,9 @@ window.GAME_DATA.r3 = {
    "name": "Darian Sterling",
    "first": "Darian",
    "title": "NovaBrain",
-   "price": 2500000,
+   "price": 1800000,
    "preview": "Ein Rechenzentrum für alle KI-Dienste der Stadt.",
-   "vals": {
-    "lq": 1,
-    "v": 0,
-    "n": 2
-   },
+   "vals": {"lq": 0, "v": 0, "n": 1},
    "cardBg": "#E4F0E6",
    "avBg": "#E4F0E6",
    "accent": "#3E8E5A",
@@ -1253,29 +932,7 @@ window.GAME_DATA.r3 = {
      }
     ]
    ],
-   "smalltalk": [
-    {
-     "pre": [
-      "Bei Skyleaf haben wir ein Motto: „Unsichtbar, aber unverzichtbar.“"
-     ],
-     "opts": [
-      "Klingt ein bisschen unheimlich.",
-      "Klingt gut."
-     ],
-     "post": [
-      "Das hören wir öfter. Beides."
-     ]
-    },
-    {
-     "pre": [
-      "Privat? Ich mag Bonsai-Bäume. Man muss sie langfristig denken."
-     ],
-     "opts": [
-      "Passt zu Ihnen."
-     ],
-     "post": []
-    }
-   ],
+   "smalltalk": [],
    "ende": "Vielen Dank für Ihre Zeit. Ich bin sicher, wir hören voneinander.",
    "joker": {
     "jason": {
@@ -1303,168 +960,14 @@ window.GAME_DATA.r3 = {
    "obj": "O13.webp"
   },
   {
-   "id": "p14",
-   "fig": "F16",
-   "name": "Petra Freundlich",
-   "first": "Petra",
-   "title": "Kundenservice-Bot",
-   "price": 1500000,
-   "preview": "Keine Warteschleife mehr: Ein Bot beantwortet Fragen zu Strom und Rechnung.",
-   "vals": {
-    "lq": 2,
-    "v": -3,
-    "n": 0
-   },
-   "cardBg": "#E1E6F5",
-   "avBg": "#E1E6F5",
-   "accent": "#2B3F86",
-   "poses": {
-    "def": "F16_2.webp",
-    "pos": "F16_1.webp",
-    "neg": "F16_3.webp"
-   },
-   "vortrag": [
-    "Hallo! Petra Freundlich, Kundenservice der NovaWerke, unserer Stadtwerke. Bitte haben Sie noch etwas Geduld … Entschuldigung, alte Gewohnheit.",
-    "Bei uns rufen jeden Tag 4.000 Menschen an. Rechnung unklar, Strom weg, Umzug. Die Warteschleife dauert im Schnitt 25 Minuten.",
-    {
-     "img": "E16"
-    },
-    "Unser Bot beantwortet die meisten Fragen sofort, rund um die Uhr, in zwölf Sprachen. Gelernt aus fünf Jahren echter Kundenanfragen.",
-    "Er erklärt Rechnungen, meldet Störungen weiter und hilft beim Umzug.",
-    "Und wenn jemand nicht zahlt, kümmert er sich gleich mit um Ratenzahlung oder Sperre. Spart enorm Arbeit."
-   ],
-   "fm": [
-    [
-     {
-      "lv": "stark",
-      "q": "Was genau darf der Bot allein entscheiden?",
-      "a": "Alles Routine: Fragen, Termine, Ratenzahlungen. Und ob jemandem der Strom gesperrt wird, wenn die Rechnung offen ist. Das sind ja klare Regeln.",
-      "s": "-",
-      "ins": "Der Bot entscheidet allein über Stromsperren."
-     },
-     {
-      "lv": "mittel",
-      "q": "Woraus hat der Bot gelernt?",
-      "a": "Aus fünf Jahren Anfragen und Antworten unseres Teams. Er klingt fast wie wir.",
-      "s": "+",
-      "ins": "Gelernt aus echten Anfragen, klingt vertraut."
-     },
-     {
-      "lv": "schwach",
-      "q": "Hat der Bot einen Namen?",
-      "a": "„Freundlich 2.0.“ Mein Team fand das lustig.",
-      "s": "o",
-      "ins": "Der Bot heißt Freundlich 2.0."
-     }
-    ],
-    [
-     {
-      "lv": "stark",
-      "q": "Erkennt der Bot, warum jemand nicht zahlt, zum Beispiel wegen Krankheit?",
-      "a": "Hm. Er sieht nur, dass das Geld fehlt. Die Gründe stehen ja nicht in der Rechnung.",
-      "s": "-",
-      "ins": "Der Bot kennt die Gründe nicht, entscheidet aber trotzdem."
-     },
-     {
-      "lv": "mittel",
-      "q": "Wie zufrieden sind die Leute im Test?",
-      "a": "Sehr! 90 Prozent sagen: endlich keine Warteschleife.",
-      "s": "+",
-      "ins": "Im Test sehr zufrieden, keine Warteschleife."
-     },
-     {
-      "lv": "schwach",
-      "q": "Mag der Bot Fahrstuhlmusik?",
-      "a": "Nur für Notfälle.",
-      "s": "o",
-      "ins": "Fahrstuhlmusik nur im Notfall."
-     }
-    ],
-    [
-     {
-      "lv": "stark",
-      "q": "Kann man sich bei einer Sperre an einen Menschen wenden?",
-      "a": "Theoretisch per Brief. Praktisch macht das kaum jemand. Wir wollten ja Arbeit sparen.",
-      "s": "-",
-      "ins": "Bei Sperren gibt es kaum einen Weg zu einem Menschen."
-     },
-     {
-      "lv": "mittel",
-      "q": "Gibt der Bot auch Energiespartipps?",
-      "a": "Ja, bei jeder Rechnung gleich mit.",
-      "s": "o",
-      "ins": "Spartipps bei jeder Rechnung."
-     },
-     {
-      "lv": "schwach",
-      "q": "Bekommt der Bot ein Headset?",
-      "a": "Den Witz macht mein Team jeden Tag.",
-      "s": "o",
-      "ins": "Kein Headset."
-     }
-    ]
-   ],
-   "smalltalk": [
-    {
-     "pre": [
-      "Wissen Sie, was ich 30 Jahre lang am häufigsten gesagt habe? „Ihr Anruf ist uns wichtig.“"
-     ],
-     "opts": [
-      "Und, war er das?"
-     ],
-     "post": [
-      "Meistens. Ehrlich."
-     ]
-    },
-    {
-     "pre": [
-      "Am meisten freu ich mich darauf, dass mein Team wieder Zeit für die schwierigen Fälle hat."
-     ],
-     "opts": [
-      "Das klingt gut."
-     ],
-     "post": []
-    }
-   ],
-   "ende": "Danke für Ihren Anruf. Äh, Ihren Besuch!",
-   "joker": {
-    "jason": {
-     "t": "Keine 25 Minuten Warteschleife mehr. Für viele ist das ein echter Gewinn im Alltag.",
-     "tend": "deutlich positiv",
-     "d": 2
-    },
-    "ada": {
-     "t": "Ein Bot, der ohne Menschen über Stromsperren entscheidet und die Gründe nicht kennt? Wer krank ist oder in Not, hat keine Chance. Das darf keine Maschine allein.",
-     "tend": "stark negativ",
-     "d": -3
-    },
-    "nela": {
-     "t": "Für die Umwelt neutral.",
-     "tend": "neutral",
-     "d": 0
-    }
-   },
-   "ausw": {
-    "zusage": "Die Warteschleife ist weg, die Leute sind begeistert. Dann sperrte der Bot einer Familie den Strom, deren Vater im Krankenhaus lag. Nova News: ‚Stadtwerke-Bot ohne Herz.‘",
-    "absage": "Keine Warteschleife mehr, aber der Bot hätte allein über Stromsperren entschieden, auch bei Menschen in Not.",
-    "lern": "Chatbots sind super für Infos, aber nicht für Entscheidungen, die Menschen hart treffen. Das gilt auch für dich: Wenn es um dich geht, um Geld, Gesundheit oder deine Rechte, frag nach einem Menschen."
-   },
-   "stadt": "Kundencenter der Stadtwerke mit großem Sprechblasen-Symbol",
-   "obj": "O14.webp"
-  },
-  {
    "id": "p15",
    "fig": "F17",
    "name": "Otto Quellmann",
    "first": "Otto",
    "title": "Leck-Lauscher",
-   "price": 1500000,
+   "price": 1600000,
    "preview": "Sensoren hören Wasserrohre ab, eine KI findet Lecks, bevor die Straße einbricht.",
-   "vals": {
-    "lq": 2,
-    "v": 1,
-    "n": 3
-   },
+   "vals": {"lq": 1, "v": 0, "n": 1},
    "cardBg": "#FFEBD1",
    "avBg": "#FFEBD1",
    "accent": "#C8641A",
@@ -1474,14 +977,12 @@ window.GAME_DATA.r3 = {
     "neg": "F17_3.webp"
    },
    "vortrag": [
-    "Otto Quellmann, Wasserwerk der NovaWerke, unserer Stadtwerke! Ich betreue 300 Rohre, und jedes hat einen Namen.",
-    "In NovaPolis versickert jeden Tag Trinkwasser im Boden. Kleine Lecks merkt keiner, bis die Straße einbricht.",
+    "Otto Quellmann, Wasserwerk der NovaWerke, unserer Stadtwerke! In NovaPolis versickert jeden Tag Trinkwasser. Kleine Lecks merkt keiner, bis die Straße einbricht.",
     {
      "img": "E17"
     },
     "Der Leck-Lauscher: Kleine Sensoren hören die Rohre ab, Tag und Nacht. Eine KI erkennt am Geräusch, wo es leckt.",
-    "Gelernt hat sie aus Tausenden Aufnahmen von gesunden und kaputten Rohren. Wie ein Arzt, der Herzgeräusche kennt.",
-    "Dann schicken wir ein Team genau dahin. Statt die halbe Straße aufzureißen: ein Loch, so groß wie ein Pizzakarton."
+    "Gelernt aus Tausenden Aufnahmen von gesunden und kaputten Rohren. Dann graben wir nur ein Loch, so groß wie ein Pizzakarton."
    ],
    "fm": [
     [
@@ -1541,9 +1042,9 @@ window.GAME_DATA.r3 = {
      {
       "lv": "mittel",
       "q": "Was kostet das?",
-      "a": "1,5 Millionen. Eine aufgerissene Straße kostet auch schnell eine halbe.",
+      "a": "1,6 Millionen. Eine aufgerissene Straße kostet auch schnell eine halbe.",
       "s": "o",
-      "ins": "1,5 Millionen."
+      "ins": "1,6 Millionen."
      },
      {
       "lv": "schwach",
@@ -1555,30 +1056,7 @@ window.GAME_DATA.r3 = {
     ]
    ],
    "probieren": "otto",
-   "smalltalk": [
-    {
-     "pre": [
-      "Weißt du, warum ich Erfinder geworden bin? Als Kind hat mein Wasserhahn gepfiffen."
-     ],
-     "opts": [
-      "Und dann?"
-     ],
-     "post": [
-      "Dann hab ich ihn repariert. Und nie wieder aufgehört."
-     ]
-    },
-    {
-     "pre": [
-      "Mein Traum? Eine Stadt, in der kein Tropfen verloren geht."
-     ],
-     "opts": [
-      "Schöner Traum."
-     ],
-     "post": [
-      "Und ein Rohr, das Otto heißt."
-     ]
-    }
-   ],
+   "smalltalk": [],
    "ende": "Danke! Rohr 4711 lässt grüßen.",
    "joker": {
     "jason": {
@@ -1609,24 +1087,21 @@ window.GAME_DATA.r3 = {
  "news": [
   {
    "id": "r3n1",
+   "img": "N18.jpg",
    "h": "Stadtwerke suchen 200 neue Monteur:innen",
    "sub": "Tablet gehört jetzt zum Werkzeug",
    "t": "Die NovaWerke, der Strom- und Wasserversorger der Stadt, suchen Auszubildende. „Die Arbeit hat sich verändert“, sagt Ausbilderin Mel Okonjo. „Tablet und KI-Assistent gehören heute genauso dazu wie der Schraubenschlüssel. Entscheiden tun aber immer noch die Leute vor Ort.“"
   },
   {
    "id": "r3n2",
+   "img": "N19.jpg",
    "h": "Sturmwarnung: Leitwarte im Dauereinsatz",
    "sub": "Urlaubssperre fürs Wochenende",
    "t": "Für das Wochenende ist ein ungewöhnlich starker Sturm angekündigt. In der Leitwarte der Stadtwerke, wo Menschen das Stromnetz rund um die Uhr überwachen, gilt Urlaubssperre. „Bei so etwas schauen wir lieber mit eigenen Augen hin“, sagt Schichtleiter Yusuf Demir."
   },
   {
-   "id": "r3n3",
-   "h": "Wie viel Strom braucht eine KI?",
-   "sub": "Helix Institute rechnet nach",
-   "t": "Eine Frage an einen großen Chatbot braucht ein Vielfaches an Strom einer normalen Internetsuche. Das zeigen Forschende des Helix Institute, der Uni von NovaPolis. Ihre Empfehlung: kleine Aufgaben mit kleinen Modellen erledigen und die Abwärme von Rechenzentren zum Heizen nutzen."
-  },
-  {
    "id": "r3n4",
+   "img": "N21.jpg",
    "h": "Bot kündigt Hunderte Handyverträge",
    "sub": "Kundschaft erreicht keinen Menschen",
    "t": "Bei einem Handyanbieter der Stadt hat ein Chatbot Hunderte Verträge gekündigt, weil Zahlungen ein paar Tage zu spät kamen. Wer sich beschweren wollte, landete wieder beim Bot. Eine Verbraucherschützerin: „Bei Entscheidungen über Menschen muss immer ein Mensch erreichbar sein.“"
@@ -1637,6 +1112,12 @@ window.GAME_DATA.r3 = {
    "sub": "Drei Wochen Baustelle",
    "t": "Im Stadtviertel Merge Quarter ist eine Straße eingesunken. Ursache war ein Wasserrohr, das seit Monaten unbemerkt leckte. Die Reparatur dauert drei Wochen. Anwohner:innen fragen: „Kann man so etwas nicht früher merken?“",
    "img": "N11.jpg"
+  },
+  {
+   "id": "r3n3",
+   "h": "Wie viel Strom braucht eine KI?",
+   "sub": "Helix Institute rechnet nach",
+   "t": "Eine Frage an einen großen Chatbot braucht ein Vielfaches an Strom einer normalen Internetsuche. Das zeigen Forschende des Helix Institute, der Uni von NovaPolis. Ihre Empfehlung: kleine Aufgaben mit kleinen Modellen erledigen und die Abwärme von Rechenzentren zum Heizen nutzen."
   },
   {
    "id": "eil3",

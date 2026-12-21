@@ -2,15 +2,200 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Hype oder Hilfreich</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{--ink:#241C4E;--beere:#B40055;--muted:#5B4E6E;--page:#1E1638}
+#rotate{display:none;position:fixed;inset:0;z-index:999;background:#241C4E;color:#FFFFFF;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-family:Outfit,sans-serif;text-align:center}
+#rotate b{font-size:24px;font-weight:600}#rotate span{font:700 15px Nunito,sans-serif;opacity:.85}
+@media (orientation:landscape) and (max-height:500px) and (pointer:coarse){#rotate{display:flex}}
 html,body{margin:0;height:100%;background:var(--page);overflow:hidden;color-scheme:light}
 body{font-family:Nunito,sans-serif;color:var(--ink);-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+#vp{position:fixed;left:0;right:0;top:env(safe-area-inset-top,0px);bottom:env(safe-area-inset-bottom,0px);overflow:hidden;touch-action:manipulation}
 #wrap{position:absolute;left:0;top:0;width:1180px;height:820px;transform-origin:0 0}
+/* ---- Hochkant (Handy) ---- */
+.port .tbar{height:auto!important;padding:8px 8px 6px!important}
+.port .tbglass{height:auto!important;flex-wrap:wrap;row-gap:4px!important;column-gap:6px!important;padding:5px!important}
+.port #tb-timer{width:86px!important;height:40px!important;gap:4px!important}
+.port #tb-t{font-size:19px!important}
+.port #tb-budget{width:auto!important;flex:1 1 0!important;min-width:0;height:40px!important;padding:0 10px 0 6px!important;gap:6px!important}
+.port #tb-b{font-size:16px!important}
+.port #tb-werte{order:5;flex-basis:100%!important;gap:12px!important;padding:1px 0 3px}
+.port #tb-werte > div > div > span{display:none}
+.port #tb-werte .seg{width:5px!important}
+.port #tb-werte{justify-content:space-between;gap:6px!important;padding:1px 2px 3px!important}
+.port #tb-werte > div{gap:5px!important;min-width:0}
+.port #tb-werte > div > div:first-child,.port #tb-werte .vb{transform:scale(.85)}
+.port .tbxl{display:none}
+.port .tbx{gap:3px!important;padding-right:0!important}
+.port .tbj img{width:34px!important;height:34px!important}
+.port .ovmain{padding:6px 12px 0!important;gap:8px!important}
+.port .ovhead{flex-direction:column;align-items:flex-start!important;gap:6px}
+.port .ovhead h1{font-size:28px!important}
+.port .ovhint{font-size:12px!important;padding:6px 10px!important}
+.port #cards{flex-direction:column;flex-wrap:nowrap;gap:10px!important;margin-top:2px!important;overflow-y:auto;padding:4px 2px 14px;justify-content:flex-start!important;flex:1;min-height:0;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 6px,#000 calc(100% - 14px),transparent)}
+.port .ovc{width:auto!important;transform:none!important;flex:none}
+.port .ovcard{height:auto!important;flex-direction:row!important;border-radius:22px!important}
+.port .ovpic{height:auto!important;width:104px;min-height:132px;flex:none}
+.port .ovpic > img.bob{object-position:50% 0!important;object-fit:cover}
+.port .ovpic .cardfig{height:340px!important}
+.port .ovpic .tag{height:22px;font-size:10px;padding:0 8px}
+.port .ovpic > div[style*="left:10px"]{left:6px!important;top:6px!important}
+.port .ovpic [data-review]{left:6px;right:6px!important;bottom:6px!important;justify-content:center;height:28px!important;font-size:12px!important;padding:0 6px!important}
+.port .ovcard > div + div{padding:10px 12px 12px!important;gap:5px!important;min-width:0}
+.port .ovcard h2{font-size:18px!important}
+.port .ovprev{font-size:13px!important;line-height:1.35!important}
+.port .ovcard [data-talk]{height:40px!important;font-size:15px!important}
+.port .ovcard [data-tour-dec] button{height:36px!important}
+.port .ovcard span[style*="margin-top:auto"]{font-size:17px!important;margin-top:2px!important}
+.port .ovbar{height:auto!important;display:grid!important;grid-template-columns:1fr 1fr;padding:8px!important;gap:8px!important;margin:0 10px 10px!important;border-radius:24px!important}
+.port .ovbar > div[style*="flex:1"]{display:none}
+.port .ovbar .btn{height:44px!important;font-size:15px!important;padding:0 10px!important;min-width:0}
+.port .ovbar #b-end{grid-column:1 / 3;height:52px!important;font-size:17px!important}
+.port .ovlock{grid-column:1 / 3;order:9;text-align:center;font-size:12px!important;margin-top:-4px}
+.insn,.insarr{display:none}
+.port .prow{flex-direction:column!important;padding:2px 8px 8px!important;gap:8px!important}
+.port .sfig{width:auto!important;height:150px;overflow:hidden;border-radius:22px;background:rgba(255,246,232,.35)}
+.port .sfig .figwrap{bottom:auto!important;top:10px;right:calc(-400px + 38%)}
+.port .phead .kick{display:none}
+.port .sfig .fig{height:400px!important}
+.port .sfig > .glass{left:auto!important;right:10px!important;bottom:10px!important;max-width:62%}
+.port .pchat{margin-bottom:58px}
+.port .phead{padding:8px 8px 0 14px!important;gap:6px!important}
+.port .phead .chip-b{font-size:12px!important;padding:0 9px!important}
+.port #chat{padding:8px 12px 12px!important}
+.port #foot{padding:0 12px!important}
+.port .msg{max-width:94%}
+.port .bub{font-size:15.5px;padding:10px 13px}
+.port .opt{min-height:44px;padding:6px 12px 6px 8px;font-size:15px;gap:9px;border-radius:15px}
+.port .opt .chev{width:28px!important;height:28px!important;border-radius:9px!important}
+.port .optrow{gap:8px!important}
+.port .sfig{height:128px!important}
+.port .sfig .fig{height:360px!important}
+.port .insp{position:absolute!important;left:8px;right:8px;bottom:8px;width:auto!important;height:50px;padding:8px 10px!important;overflow:hidden;z-index:6;transition:height .35s cubic-bezier(.3,1.2,.5,1);box-sizing:border-box}
+.port .insp.open{height:62%}
+.port .insh{cursor:pointer;min-height:34px}
+.port .insh h2{font-size:17px!important}
+.port .insn{display:flex;min-width:26px;height:26px;border-radius:13px;background:#B40055;color:#FFF;font:700 14px Outfit,sans-serif;align-items:center;justify-content:center;padding:0 6px;box-sizing:border-box}
+.port .insarr{display:flex;transition:transform .3s}
+.port .insp.open .insarr{transform:rotate(180deg)}
+.port .ntag{display:none!important}
+.port .card > div[style*="height:54px"] > .tag,.port .card > div[style*="height:50px"] > .tag{display:none}
+.port .card > div[style*="height:54px"] > span:nth-of-type(2),.port .card > div[style*="height:50px"] > span:nth-of-type(2){font-size:12px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.port .msg[style*="width:96%"] > div:first-child{display:none}
+.port .msg[style*="width:96%"]{max-width:100%!important;width:100%!important}
+.port .prow{padding-top:8px!important}
+.port .hbar{height:54px!important;gap:10px!important;padding:0 8px 0 14px!important}
+.port .hbar .kick{max-width:58%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px!important;letter-spacing:.08em!important}
+.port #foot > .btn-p,.port #foot > div > .btn-p:only-child{width:100%;justify-content:center}
+.port .hchat #chat{padding:6px 12px 12px!important}
+.port .hchat #foot{padding:0 12px!important}
+.port .sgt{font-size:28px!important;text-align:center}
+.port .sgp{font-size:14px!important;text-align:center;padding:0 6px}
+.port .sgrow{flex-wrap:wrap;justify-content:center;gap:10px!important;margin-top:4px!important;width:100%}
+.port .sgmid{order:-1;width:100%!important;gap:8px!important}
+.port #sg-stack{width:220px!important;height:190px!important}
+.port .sgt{margin-top:-4px}
+.short .sgp{font-size:13px!important}
+.port #sg-card{gap:10px!important;padding:14px!important}
+.port .sgic{width:70px!important;height:70px!important;border-radius:22px!important}
+.port .sgic svg{width:38px;height:38px}
+.port .sgct{font-size:17px!important}
+.port #sg-hint{width:100%!important;min-height:0!important}
+.port .basket{width:calc(50% - 5px)!important;height:calc(var(--sh) - 415px)!important;min-height:130px;border-radius:24px!important}
+.port .basket > div:first-child{padding:12px 8px 10px!important}
+.port .basket > div:first-child span:first-of-type{font-size:18px!important;text-align:center}
+.port .basket > div:first-child span + span{font-size:11px!important;text-align:center}
+.port .bin{margin:2px 8px 0!important;padding:6px!important}
+.port .np{padding:12px 14px 16px!important;gap:10px!important}
+.port .nmast{flex-wrap:wrap;gap:4px 10px!important}
+.port .nmast > span:first-of-type{font-size:30px!important}
+.port .nmast > span:nth-of-type(2){order:5;flex-basis:100%;font-size:10px!important}
+.port .nbody{flex-direction:column;flex:none!important;gap:14px!important}
+.port .nlead{width:auto!important}
+.port .ntile{padding-left:10px!important}
+.port .ntile:nth-child(odd){padding-left:0!important;border-left:none!important}
+.port .sthead{left:12px!important;right:12px;top:12px!important;flex-wrap:wrap;gap:8px!important}
+.port .sthead > div:last-child{flex-basis:100%;font-size:13px!important}
+.port .stprof{top:auto!important;bottom:12px;left:12px;right:12px!important;width:auto!important}
+.port .awerte{order:5;flex-basis:100%!important;gap:12px!important;padding:1px 0 3px}
+.port .awerte > div > div > span{display:none}
+.port .awerte .seg{width:5px!important}
+.port .awerte{justify-content:space-between!important;gap:6px!important}
+.port .tbglass .kick{flex:1}
+.port .cinesub[style*="left:24px"]{left:12px!important;right:12px;bottom:12px!important}
+.port .atxt{padding:0 4px!important;gap:12px!important;justify-content:flex-start!important}
+.port .atxt > .glass{padding:18px 18px!important}
+.port .atxt p{font-size:19px!important}
+.port .apanel{padding:16px 16px!important;gap:12px!important}
+.port .apanel h2{font-size:24px!important}
+.port .apanel > p{font-size:16px!important}
+.port .apanel .kick{display:none}
+.port .apanel{padding-bottom:0!important}
+.port .apanel > div:last-child{position:sticky;bottom:0;margin:auto -16px 0!important;padding:14px 16px 16px;background:linear-gradient(180deg,rgba(255,250,246,0),rgba(255,250,246,.96) 34%);z-index:3}
+.port .apanel > div:last-child .btn{width:100%;height:54px}
+.port .atxt > div:last-child .btn{width:100%}
+.port .bbtns{position:sticky;bottom:-18px;margin:0 -16px -18px;padding:12px 16px 18px;background:linear-gradient(180deg,rgba(255,250,246,0),rgba(255,250,246,.96) 30%);z-index:3}
+.port .bpanel{left:10px!important;right:10px;top:10px!important;transform:none!important;width:auto!important;max-height:calc(100% - 20px)!important;padding:18px 16px!important;gap:12px!important;box-sizing:border-box}
+.port .bhead{flex-direction:column;align-items:flex-start!important;gap:6px}
+.port .brow{grid-template-columns:30px 1fr auto auto!important;gap:8px!important}
+.port .brow > span:nth-child(2){display:none}
+.port .brow .seg{width:9px!important;height:16px!important}
+.port .brow > span:nth-child(4){font-size:17px!important}
+.port .bbtns{flex-direction:column;gap:10px!important}
+.port .bbtns .btn{flex:none!important}
+.port .bpanel .tag{height:auto!important;white-space:normal;padding:6px 10px;line-height:1.3}
+.port .bpanel{top:10px!important;bottom:10px;transform:none!important;max-height:none!important}
+.port .bpanel > .bbtns{margin-top:auto!important}
+.port .bneu{display:none!important}
+.port .bvals{padding:12px 16px!important;gap:8px!important}
+.port .bhead h1{font-size:30px!important}
+.port .bpanel .card[style*='padding:16px 18px']{padding:12px 14px!important}
+.port .bpanel > *,.port #fpanel > *,.port .apanel > *{flex-shrink:0}
+.port #fpanel{padding-bottom:0!important}
+.port .fbtns{position:sticky;bottom:0;margin:0 -18px;padding:12px 18px 14px;background:linear-gradient(180deg,rgba(255,251,247,0),rgba(255,251,247,.97) 30%);z-index:3}
+.port .fbtns .btn{height:50px}
+.port .bhead > div:last-child{font-size:13px!important}
+.port .bhead > div:last-child span{font-size:16px!important}
+.port .urow{flex-direction:column;padding:12px!important;overflow-y:auto}
+.port .urow > .sfig{display:none}
+.port .ucol{padding:0!important;gap:14px!important;justify-content:flex-start!important;flex:none!important;margin:auto 0}
+.port .u-ticket .stampx{right:-4px;top:-16px;font-size:18px}
+.port .u-head h1{font-size:34px!important}
+.port .u-head p{font-size:15px!important}
+.port .u-ticket{width:auto!important;flex-direction:column;min-height:0!important}
+.port .ustub{width:auto!important;border-radius:26px 26px 0 0!important;border-right:none!important;border-bottom:3px dashed rgba(255,255,255,.6);flex-direction:row!important;padding:12px 16px!important;justify-content:flex-start!important}
+.port .ustub > span:first-child{width:54px!important;height:54px!important}
+.port .ustub > span:first-child svg{width:30px;height:30px}
+.port .u-ticket .notch{display:none}
+.port .u-ticket > div + div{padding:16px 16px 18px!important}
+.port .utt{font-size:23px!important}
+.port .ufoot{flex-wrap:wrap;gap:8px!important}
+.port .ufoot > span{flex-basis:100%;text-align:center;box-sizing:border-box}
+.port .ufoot > div{display:none}
+.port .ufoot .btn{flex:1 1 0}
+.port .modal{padding:0 6px}
+.port .modal > .glass{width:auto!important;margin:0 8px;padding:22px 20px!important}
+.port .modal > div{max-width:100%}
+.port .tourtip{width:auto!important;max-width:calc(100% - 56px)}
+.port .tourtip h2{font-size:20px!important}
+.port .tourtip p{font-size:14.5px!important}
+.port .wall{left:10px!important;right:10px!important;top:80px!important;bottom:200px!important;gap:6px!important}.port .wcol b{font-size:11px!important}.port .wtile{padding:6px 3px 6px!important;border-width:2px!important}.port .wtile>div:last-child{transform:scale(.78)}.port .wrib{font-size:8px!important;top:12px!important;right:-62px!important;padding:2px 0!important}.port .wleg{display:none!important}.port .sthead .glass:nth-child(3){display:none}.port .emptyt span{font-size:11px}
+.port .zbody{flex-direction:column!important}.port .zlead{width:auto!important}.port .zbody>div:last-child{border-left:none!important;padding-left:0!important;overflow:visible!important}.port .zstand{display:none}.port .zbody{flex:none!important}
+.port #namecard{width:auto!important;left:12px!important;right:12px!important;top:12px!important;bottom:12px;transform:none!important;padding:20px 18px 18px!important;gap:14px!important;box-sizing:border-box}
+.port #namecard > div:nth-child(3){flex:1;min-height:0;overflow-y:auto;margin:0 -18px;padding:2px 18px 8px;-webkit-mask-image:linear-gradient(180deg,#000 92%,transparent)}
+.port #namecard p{font-size:14px!important}
+.port #namecard h1{font-size:28px!important}
+.short #namecard p,.short #namecard .kick{display:none}
+.port #avs img{width:68px!important;height:68px!important}
+.port #namecard #b-next{flex:none;height:58px!important}
+.port #namecard h1{font-size:30px!important}
+.port #avs{grid-template-columns:repeat(3,1fr)!important}
+.port .cinesub{width:auto!important;flex-wrap:wrap;justify-content:flex-end}
+.port .cinesub p{flex:1 1 220px!important;font-size:18px!important}
+.port .cinetop{padding:10px 22px 12px!important;margin:0 14px}
+.port .cinetop h1{font-size:36px!important}
 #stage{position:absolute;top:0;right:0;bottom:0;left:0;overflow:hidden;background:#FFE9D9;border-radius:0}
 h1,h2,h3{font-family:Outfit,sans-serif;font-weight:600;letter-spacing:0;margin:0}
 p{margin:0}
@@ -101,7 +286,8 @@ button{font-family:inherit;color:inherit}
 </style>
 </head>
 <body>
-<div id="wrap"><div id="stage"></div></div>
+<div id="vp"><div id="wrap"><div id="stage"></div></div></div>
+<div id="rotate" aria-live="polite"><svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/><path d="M20 8a8 8 0 0 1 0 8M4 16a8 8 0 0 1 0-8"/></svg><b>Bitte dreh dein Handy</b><span>Hochkant spielt es sich besser.</span></div>
 <script src="data.js"></script>
 <script src="data23.js"></script>
 <script>
@@ -130,7 +316,7 @@ const NEWS_CUT = ['n5','n6','n7','r2n6','r2n7','r3n6','r3n7'];
 const ROUNDS = [
   { n:1, kicker:'So tickt KI', budget:1000000, pitches:D.pitches, news:D.news, sortCards:D.sortCards, good:'Starke erste Runde. Du hast gemerkt, wann KI hilft und wann sie nur gut klingt.' },
   Object.assign({ n:2, kicker:'Daten und Vertrauen', budget:2000000, good:'Stark. Du hast gemerkt, wo Daten fehlen und wo jemand etwas verschweigt.' }, D.r2),
-  Object.assign({ n:3, kicker:'KI im Job', budget:5000000, good:'Stark. Du hast erkannt, wo Menschen das letzte Wort haben müssen.' }, D.r3)
+  Object.assign({ n:3, kicker:'KI im Job', budget:4600000, good:'Stark. Du hast erkannt, wo Menschen das letzte Wort haben müssen.' }, D.r3)
 ];
 [2,3].forEach(n => ROUNDS[n-1].sortCards.forEach((c,i) => c.i = SORT[n].icons[i]));
 const ALLP = ROUNDS.flatMap(r => r.pitches);
@@ -309,7 +495,7 @@ function confetti(n=70){
 }
 function sfx(k, ...a){ if (!SND_ON) return; try { SFX[k](...a); } catch(e) {} }
 function stagePt(node){
-  const r = node.getBoundingClientRect(), sr = $st.getBoundingClientRect(), k = sr.width / 1180;
+  const r = node.getBoundingClientRect(), sr = $st.getBoundingClientRect(), k = fit.s;
   return { x: (r.left + r.width/2 - sr.left) / k, y: (r.top + r.height/2 - sr.top) / k };
 }
 function anim(node, frames, opt){ try { return node.animate(frames, opt); } catch(e) { return null; } }
@@ -358,13 +544,26 @@ function decFx(id, d, prevBudget){
 }
 
 /* ---------- Skalierung ---------- */
+// Zwei Layouts: quer (feste Bühne 1180 × 820, Tablet) und hochkant (Handy und Tablet hochkant):
+// schmale Bühne SW × SH, Breite 400–640, Höhe nach Bildschirm. Die Bildschirme fragen PORT ab.
+let PORT = false, SW = 1180, SH = 820;
 function fit(){
-  const w = innerWidth, h = innerHeight, s = Math.min(w/1180, h/820);
+  const vr = document.getElementById('vp').getBoundingClientRect();
+  const w = vr.width || innerWidth, h = vr.height || innerHeight, port = h > w * 1.05;
+  // Hochformat: Bühne fast 1:1 zur Gerätebreite (scharf, gut lesbar), nur sehr schmale Geräte leicht verkleinert
+  if (port) { SW = Math.round(Math.min(560, Math.max(380, w))); SH = Math.round(SW * h / w); } else { SW = 1180; SH = 820; }
+  const s = port ? w / SW : Math.min(w/1180, h/820);
   const el = document.getElementById('wrap');
-  el.style.transform = `translate(${(w-1180*s)/2}px,${(h-820*s)/2}px) scale(${s})`;
-  fit.s = s;
+  el.style.width = SW + 'px'; el.style.height = SH + 'px';
+  el.style.transform = `translate(${(w-SW*s)/2}px,${(h-SH*s)/2}px) scale(${s})`;
+  document.body.classList.toggle('port', port);
+  document.body.classList.toggle('short', port && SH < 700);
+  document.documentElement.style.setProperty('--sh', SH + 'px');
+  const changed = port !== PORT; PORT = port; fit.s = s;
+  if (changed && typeof S !== 'undefined' && S && RERENDER.includes(S.screen)) go(S.screen);
 }
-addEventListener('resize', fit); fit();
+const RERENDER = ['start','name','overview','news','stadt','stand','zeitung','lernliste','bilanz','finale','urkunde'];
+addEventListener('resize', () => fit());
 // Feste Bühne: nichts darf die Bühne selbst verschieben (Fokus, scrollIntoView)
 document.addEventListener('scroll', (e) => {
   const t = e.target;
@@ -383,7 +582,7 @@ const P = id => ALLP.find(p => p.id === id);
 const nm = s => s.replace(/\[Name\]/g, esc(S.name || 'du'));
 
 const ICO = {
-  pause:'<path d="M8 5v14M16 5v14"/>', back:'<path d="M15 6l-6 6 6 6"/>', next:'<path d="M9 6l6 6-6 6"/>',
+  pulse:'<path d="M3 12h4l2-5 4 10 2-5h6"/>', plus:'<path d="M12 5v14M5 12h14"/>', pause:'<path d="M8 5v14M16 5v14"/>', chevup:'<path d="M6 15l6-6 6 6"/>', back:'<path d="M15 6l-6 6 6 6"/>', next:'<path d="M9 6l6 6-6 6"/>',
   send:'<path d="M5 12h14M13 6l6 6-6 6"/>',
   news:'<path d="M4 5h13v14H6a2 2 0 0 1-2-2V5z"/><path d="M17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/>',
   city:'<path d="M3 21h18M5 21V10l4-3v14M9 21V4h6v17M15 21V9l4 2v10"/>',
@@ -433,7 +632,7 @@ const coin = (s=26) => `<svg width="${s}" height="${s}" viewBox="0 0 26 26" aria
 const VAL = { lq:['Lebensqualität','heart','#E0368F','#FFE3EF'], v:['Vertrauen','shield','#004BA0','#E1ECFA'], n:['Nachhaltigkeit','leaf','#00874B','#DDF3E6'] };
 const vbadge = (k, s=30) => `<span style="width:${s}px;height:${s}px;border-radius:${s/2}px;background:${VAL[k][3]};display:flex;align-items:center;justify-content:center;flex:none">${ico(VAL[k][1], Math.round(s*.6), VAL[k][2], 2.4)}</span>`;
 const segs = (v, w=8, h=14, gap=2) => `<div style="display:flex;gap:${gap}px">${Array.from({length:10},(_,i)=>`<i class="seg${i<v?'':' seg0'}" style="width:${w}px;height:${h}px;background:${lvl(v)}"></i>`).join('')}</div>`;
-let BG_SHARP = false; try { BG_SHARP = localStorage.getItem('hoh_sharp') === '1'; } catch(e) {}
+const BG_SHARP = false; // entschieden: Hintergrund immer weich
 const blurCss = b => b ? `filter:blur(${b}px) saturate(1.05);transform:scale(1.04)` : '';
 const bg = (src, blur=4, veil=true, pos='50% 50%') => `<img class="scene" data-b="${blur}" src="${IMG+src}" alt="" style="object-position:${pos};${blurCss(BG_SHARP ? 0 : blur)}">` + (veil ? '<div class="veil"></div>' : '');
 function applySharp(){ document.querySelectorAll('img.scene[data-b]').forEach(i => { const b = BG_SHARP ? 0 : +i.dataset.b; i.style.filter = b ? `blur(${b}px) saturate(1.05)` : 'none'; i.style.transform = b ? 'scale(1.04)' : 'none'; }); }
@@ -453,6 +652,7 @@ function wipe(){ try { localStorage.removeItem(SAVE_KEY); } catch(e) {} }
 S = fresh();
 
 /* ---------- Chat-Engine ---------- */
+const SPEED = /[?&]fast\b/.test(location.search) ? 0.05 : 1; // nur für automatische Tests
 let RUN = 0;           // Laufnummer; Wechsel bricht laufende Skripte ab
 let skipFn = null;
 const ABORT = {};
@@ -460,7 +660,7 @@ function wait(ms){
   const my = RUN;
   return new Promise((res, rej) => {
     const done = () => { clearTimeout(t); skipFn = null; my === RUN ? res() : rej(ABORT); };
-    const t = setTimeout(done, ms);
+    const t = setTimeout(done, ms * SPEED);
     skipFn = done;
   });
 }
@@ -515,11 +715,30 @@ function button(label){
     C.foot.querySelector('button').onclick = (ev) => { ev.stopPropagation(); if (my !== RUN) return rej(ABORT); sfx('tap'); C.foot.innerHTML=''; res(); };
   });
 }
+// Mehrfachauswahl: genau n Optionen antippen, dann bestätigen
+function pickN(opts, n, label){
+  const my = RUN, sel = new Set();
+  return new Promise((res, rej) => {
+    C.foot.style.padding = '14px 22px 18px';
+    const draw = () => {
+      C.foot.innerHTML = `<span class="kick" style="color:#5B4E6E">${label} (${sel.size} von ${n})</span>
+        <div class="optrow" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">${opts.map((o,i) => { const on = sel.has(i);
+          return `<button class="opt" data-i="${i}" style="${on ? 'box-shadow:0 0 0 3px #B40055,0 4px 0 #EAD6CC;background:#FCE3EE' : ''}"><span class="chev" style="${on ? 'background:#B40055' : ''}">${on ? ico('check',16,'#FFFFFF',3) : ico('next',18,'#B40055',2.8)}</span>${esc(o)}</button>`; }).join('')}</div>
+        <div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn btn-p btn-sm" id="b-pick" ${sel.size === n ? '' : 'disabled'}>Prüfen${ico('next',18,'#FFFFFF',2.8)}</button></div>`;
+      scrollDown();
+      C.foot.querySelectorAll('.opt').forEach(b => b.onclick = (ev) => { ev.stopPropagation(); if (my !== RUN) return rej(ABORT);
+        const i = +b.dataset.i; if (sel.has(i)) sel.delete(i); else if (sel.size < n) sel.add(i); sfx('tap'); draw(); });
+      C.foot.querySelector('#b-pick').onclick = (ev) => { ev.stopPropagation(); if (my !== RUN) return rej(ABORT); if (sel.size !== n) return;
+        C.foot.innerHTML = ''; meSay([...sel].map(i => esc(opts[i])).join('<br>')); res([...sel]); };
+    };
+    draw();
+  });
+}
 $st.addEventListener('click', (e) => { if (skipFn && e.target.closest('.chat')) skipFn(); });
 
 /* ---------- Bühne / Kopfleisten ---------- */
 function stageFig(src, name, sub, width, accent, figId='fig'){
-  return `<div style="width:${width}px;position:relative;flex:none">
+  return `<div class="sfig" style="width:${width}px;position:relative;flex:none">
     <div style="position:absolute;left:50%;bottom:6px;width:${Math.round(width*.9)}px;height:60px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(70,30,90,.32),rgba(70,30,90,0))"></div>
     <div style="position:absolute;left:50%;bottom:40px;width:${Math.round(width*1.1)}px;height:${Math.round(width*1.1)}px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(255,246,232,.85),rgba(255,246,232,0))"></div>
     <div class="figwrap"><img id="${figId}" class="fig idle" src="${IMG+src}" alt=""></div>
@@ -534,15 +753,15 @@ function setFig(src){
 }
 function headbar(kicker, pct){
   const prog = pct != null ? `<div style="flex:1;height:12px;border-radius:6px;background:rgba(36,28,78,.10);overflow:hidden"><div id="prog" style="width:${pct}%;height:12px;border-radius:6px;background:linear-gradient(90deg,#E8479A,#B40055);transition:width .5s"></div></div>` : '<div style="flex:1"></div>';
-  return `<div style="height:70px;flex:none;display:flex;align-items:center;gap:18px;padding:0 12px 0 22px"><span class="kick" style="flex:none">${kicker}</span>${prog}<button class="ib" data-act="pause" aria-label="Pause">${ico('pause',18,'#241C4E',2.8)}</button></div>`;
+  return `<div class="hbar" style="height:70px;flex:none;display:flex;align-items:center;gap:18px;padding:0 12px 0 22px"><span class="kick" style="flex:none">${kicker}</span>${prog}<button class="ib" data-act="pause" aria-label="Pause">${ico('pause',18,'#241C4E',2.8)}</button></div>`;
 }
 function setProg(p){ const e = document.getElementById('prog'); if (e) e.style.width = p + '%'; }
 
 function topbar(mode){ // mode: 'over' | 'pitch'
   const w = ['lq','v','n'].map(k => `<div data-tour="${k==='lq'?'werte':''}" style="display:flex;align-items:center;gap:8px">${vbadge(k)}<div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:10px;font-weight:800;letter-spacing:.08em;color:#5B4E6E">${VAL[k][0].toUpperCase()}</span><div id="seg-${k}">${segs(S.vals[k])}</div></div></div>`).join('');
   const j = D.jokers.map(jk => `<button class="tbj" data-joker="${jk.id}" aria-label="${jk.name} fragen" title="${jk.name} · ${jk.valName}"><img src="${IMG+jk.head}" alt="" style="width:40px;height:40px;border-radius:20px;object-fit:cover;border:2.5px solid #FFFFFF;box-sizing:border-box;box-shadow:0 4px 10px rgba(70,30,90,.18);background:${jk.bg};display:block"><span class="jcnt" style="position:absolute;right:-4px;top:-4px;min-width:19px;height:19px;border-radius:10px;background:#241C4E;color:#FFFFFF;font:700 11px Outfit,sans-serif;display:none;align-items:center;justify-content:center;border:2px solid #FFFFFF;box-sizing:border-box"></span></button>`).join('');
-  return `<div style="height:76px;box-sizing:border-box;padding:10px 14px 8px;flex:none;position:relative;z-index:2">
-    <div class="glass" style="height:58px;border-radius:22px;display:flex;align-items:center;gap:12px;padding:0 6px">
+  return `<div class="tbar" style="height:76px;box-sizing:border-box;padding:10px 14px 8px;flex:none;position:relative;z-index:2">
+    <div class="glass tbglass" style="height:58px;border-radius:22px;display:flex;align-items:center;gap:12px;padding:0 6px">
       <button class="ib" data-act="pause" aria-label="Pause">${ico('pause',18,'#241C4E',2.8)}</button>
       <div id="tb-timer" data-tour="timer" style="width:120px;height:46px;flex:none;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:7px;border-radius:23px;background:#FFFFFF">
         <span id="tb-ti">${ico('clock',20,'#241C4E',2.4)}</span><span id="tb-t" style="font:600 24px Outfit,sans-serif;font-variant-numeric:tabular-nums">${fmtT(S.t)}</span></div>
@@ -550,7 +769,7 @@ function topbar(mode){ // mode: 'over' | 'pitch'
         <div style="flex:1;display:flex;flex-direction:column;gap:4px"><span id="tb-b" style="font:600 20px Outfit,sans-serif;font-variant-numeric:tabular-nums;line-height:1">${nd(S.budget)}</span>
         <div style="height:7px;border-radius:4px;background:rgba(36,28,78,.10);overflow:hidden"><div id="tb-bp" style="height:7px;width:${S.budget/RD().budget*100}%;border-radius:4px;background:linear-gradient(90deg,#E8479A,#B40055);transition:width .4s"></div></div></div></div>
       <div id="tb-werte" style="flex:1;display:flex;gap:18px;justify-content:center">${w}</div>
-      <div style="display:flex;gap:6px;align-items:center;flex:none;padding-right:4px"><span style="font-size:10px;font-weight:800;letter-spacing:.08em;color:#5B4E6E;margin-right:2px">EXPERT:INNEN</span>${j}</div>
+      <div class="tbx" style="display:flex;gap:6px;align-items:center;flex:none;padding-right:4px"><span class="tbxl" style="font-size:10px;font-weight:800;letter-spacing:.08em;color:#5B4E6E;margin-right:2px">EXPERT:INNEN</span>${j}</div>
     </div></div>`;
 }
 function budgetTip(auto){
@@ -558,8 +777,9 @@ function budgetTip(auto){
   const old = document.getElementById('budtip'); if (old) { old.remove(); if (!auto) return; }
   const sr = $st.getBoundingClientRect(), r = box.getBoundingClientRect(), s = fit.s;
   const fresh = auto && S.round > 1;
-  const t = el(`<div id="budtip" class="card" style="position:absolute;z-index:45;left:${(r.left-sr.left)/s - 10}px;top:${(r.bottom-sr.top)/s + 12}px;width:330px;padding:14px 16px;border-radius:18px;display:flex;flex-direction:column;gap:6px;box-shadow:0 0 0 2.5px #FAC328,0 14px 28px rgba(70,30,90,.2);animation:pop .3s both">
-    <span style="position:absolute;left:40px;top:-9px;width:16px;height:16px;background:#FFFFFF;transform:rotate(45deg);box-shadow:-2.5px -2.5px 0 0 #FAC328"></span>
+  const bl = Math.min((r.left-sr.left)/s - 10, SW - 370);
+  const t = el(`<div id="budtip" class="card" style="position:absolute;z-index:45;left:${bl}px;top:${(r.bottom-sr.top)/s + 12}px;width:330px;padding:14px 16px;border-radius:18px;display:flex;flex-direction:column;gap:6px;box-shadow:0 0 0 2.5px #FAC328,0 14px 28px rgba(70,30,90,.2);animation:pop .3s both">
+    <span style="position:absolute;left:${40 + (r.left-sr.left)/s - 10 - bl}px;top:-9px;width:16px;height:16px;background:#FFFFFF;transform:rotate(45deg);box-shadow:-2.5px -2.5px 0 0 #FAC328"></span>
     <b style="font:600 17px Outfit,sans-serif">${fresh ? 'Neue Runde, neues Budget' : 'Budget nur für diese Runde'}</b>
     <span style="font-size:14px;font-weight:700;line-height:1.45;color:#3F3558">${fresh ? `Du hast jetzt ${nd(RD().budget)} NovaDollar. Was letzte Runde übrig war, ist verfallen. Auch dieses Geld gilt nur bis Rundenende.` : `Du hast ${nd(RD().budget)} NovaDollar für diese Runde. Was übrig bleibt, verfällt am Rundenende. Sparen bringt also nichts.`}</span></div>`);
   $st.appendChild(t);
@@ -616,7 +836,7 @@ function updTop(){
 
 /* ---------- Timer ---------- */
 let paused = false;
-const TIMED = ['overview','pitch','news','stadt'];
+const TIMED = ['overview','pitch','news','stadt','stand'];
 setInterval(() => {
   if (S.phase !== 'round' || paused || !TIMED.includes(S.screen) || CUR.tour) return;
   S.t--;
@@ -695,9 +915,8 @@ function openPause(){
     ${cn ? juryCard(398, cn, 99, cn > 3) : ''}
     <button class="btn btn-p" data-m="close">${ico('play',18,'#FFFFFF',2.6)}Weiterspielen</button>
     <div style="display:flex;gap:10px"><button class="btn btn-s btn-sm" data-m="snd" style="flex:1">${SND_ON ? 'Ton: an' : 'Ton: aus'}</button><button class="btn btn-s btn-sm" data-m="mus" style="flex:1">${MUS_ON ? 'Musik: an' : 'Musik: aus'}</button></div>
-    <button class="btn btn-s btn-sm" data-m="sharp">${BG_SHARP ? 'Hintergrund: scharf' : 'Hintergrund: weich'}</button>
     <button class="btn btn-s btn-sm" data-m="restart">${ico('restart',18,'#241C4E',2.4)}Neu starten</button>
-  </div>`, { close: () => { paused = false; }, sharp: () => { BG_SHARP = !BG_SHARP; try { localStorage.setItem('hoh_sharp', BG_SHARP ? '1' : '0'); } catch(e) {} applySharp(); openPause(); }, snd: () => { SND_ON = !SND_ON; try { localStorage.setItem('hoh_snd', SND_ON ? '1' : '0'); } catch(e) {} if (SND_ON) { sfx('yes'); setMusic(MUS.want, true); } musVol(); openPause(); }, mus: () => { MUS_ON = !MUS_ON; try { localStorage.setItem('hoh_mus', MUS_ON ? '1' : '0'); } catch(e) {} if (MUS_ON) setMusic(MUS.want, true); musVol(); openPause(); }, restart: () => { paused = false; wipe(); S = fresh(); go('start'); } });
+  </div>`, { close: () => { paused = false; }, snd: () => { SND_ON = !SND_ON; try { localStorage.setItem('hoh_snd', SND_ON ? '1' : '0'); } catch(e) {} if (SND_ON) { sfx('yes'); setMusic(MUS.want, true); } musVol(); openPause(); }, mus: () => { MUS_ON = !MUS_ON; try { localStorage.setItem('hoh_mus', MUS_ON ? '1' : '0'); } catch(e) {} if (MUS_ON) setMusic(MUS.want, true); musVol(); openPause(); }, restart: () => { paused = false; wipe(); S = fresh(); go('start'); } });
   const m = document.getElementById('modal'); if (m) { m.style.alignItems = 'center'; m.firstChild.style.maxHeight = '790px'; m.firstChild.style.overflowY = 'auto'; }
 }
 $st.addEventListener('click', (e) => {
@@ -723,11 +942,20 @@ function warmScene(key){
   const i = new Image(); i.src = IMG + c.src; WARM[c.src] = i;
   if (i.decode) i.decode().catch(() => {});
 }
-function sceneLayer(key, inner=''){
+// Szenen sind für 1180 × 820 gebaut. Hochkant wird die Szene auf die Bühnenhöhe skaliert und mittig beschnitten
+// (wide = Stadtplatz H04: weniger beschneiden, damit alle Bauplätze sichtbar bleiben).
+function boxFit(wide, fx=590){
+  if (!PORT) return 'position:absolute;left:0;top:0;width:1180px;height:820px';
+  const k = wide ? Math.min(SH / 820, SW / 1000) : Math.max(SH / 820, SW / 1180);
+  const lx = Math.min(0, Math.max(SW - 1180*k, SW/2 - fx*k)), left = wide ? SW/2 - 525*k : lx;
+  return `position:absolute;left:${left}px;top:${(SH - 820*k)/2}px;width:1180px;height:820px;transform:scale(${k});transform-origin:0 0`;
+}
+function sceneLayer(key, inner='', fx=590){
   const c = SCN[key];
   const f = c.dark ? 'filter:brightness(.38) saturate(1.25)' : c.studio ? 'filter:blur(10px) brightness(.42) saturate(1.3)' : '';
-  return `<div class="cl" style="position:absolute;top:0;left:0;right:0;bottom:0;overflow:hidden"><div class="cam" style="position:absolute;top:0;left:0;width:1180px;height:820px;transform-origin:50% 50%">
-    <img class="scene" src="${IMG+c.src}" alt="" style="${f}">${inner}</div></div>`;
+  const wide = c.src === 'H04.jpg';
+  return `<div class="cl" style="position:absolute;top:0;left:0;right:0;bottom:0;overflow:hidden">${PORT && wide ? `<img class="scene" src="${IMG+c.src}" alt="" style="filter:blur(16px) brightness(.75);transform:scale(1.1)">` : ''}<div style="${boxFit(wide, fx)}"><div class="cam" style="position:absolute;top:0;left:0;width:1180px;height:820px;transform-origin:50% 50%">
+    <img class="scene" src="${IMG+c.src}" alt="" style="${f}">${inner}</div></div></div>`;
 }
 // Figur frei im Raum (Flex-Wrapper, keine Prozent-Verschiebung wegen Safari)
 function roomFig(src, cx, h, bottom, extra=''){
@@ -762,7 +990,7 @@ function cine(shots, { skip=true, rebuild=true }={}){
       if (RUN !== my) { done = true; o.remove(); return res(false); }
       i++; if (i >= shots.length) return finish();
       const s = shots[i], sc = SCN[s.s], idx = i;
-      const L = el(sceneLayer(s.s, s.inner ? s.inner() : ''));
+      const L = el(sceneLayer(s.s, s.inner ? s.inner() : '', s.pf));
       L.style.opacity = '0';
       o.insertBefore(L, top);
       if (shots[i+1]) warmScene(shots[i+1].s);
@@ -777,9 +1005,9 @@ function cine(shots, { skip=true, rebuild=true }={}){
       if (layer) { const old = layer; anim(L, [{ opacity:0 }, { opacity:1 }], { duration: 700, fill:'both' }); setTimeout(() => old.remove(), 720); }
       else anim(L, [{ opacity:0 }, { opacity:1 }], { duration: 500, fill:'both' });
       layer = L; t0 = Date.now();
-      top.innerHTML = s.title ? `<div class="glass rise" style="padding:12px 34px 14px;border-radius:28px;text-align:center;background:rgba(255,251,247,.9);animation-delay:.3s">${s.kicker ? `<span class="kick">${s.kicker}</span>` : ''}<h1 style="font-size:50px;line-height:1.05">${s.title}</h1></div>` : '';
+      top.innerHTML = s.title ? `<div class="glass rise cinetop" style="padding:12px 34px 14px;border-radius:28px;text-align:center;background:rgba(255,251,247,.9);animation-delay:.3s">${s.kicker ? `<span class="kick">${s.kicker}</span>` : ''}<h1 style="font-size:50px;line-height:1.05">${s.title}</h1></div>` : '';
       const who = s.who || { av:D.henrik.head2, bg:D.henrik.bg };
-      sub.innerHTML = s.line ? `<div class="glass rise" style="width:780px;padding:16px 18px;display:flex;gap:14px;align-items:center;border-radius:26px;background:rgba(255,251,247,.94);animation-delay:${s.title ? '.9s' : '.4s'}">
+      sub.innerHTML = s.line ? `<div class="glass rise cinesub" style="width:780px;padding:16px 18px;display:flex;gap:14px;align-items:center;border-radius:26px;background:rgba(255,251,247,.94);animation-delay:${s.title ? '.9s' : '.4s'}">
         <img src="${IMG+who.av}" alt="" style="width:64px;height:64px;border-radius:32px;flex:none;object-fit:cover;background:${who.bg};border:3px solid #FFFFFF;box-shadow:0 6px 14px rgba(70,30,90,.18)">
         <p style="flex:1;font:600 20px Outfit,sans-serif;line-height:1.35">${s.line}</p>
         <button class="btn btn-p btn-sm">${s.btn || 'Weiter'}${ico('next',18,'#FFFFFF',2.8)}</button></div>` : '';
@@ -801,12 +1029,12 @@ function applause(){
 function entrance(p){
   const cone = (x, from, to, d) => `<div class="spot" data-from="${from}" data-to="${to}" data-d="${d}" style="position:absolute;top:-60px;left:${x - 150}px;width:300px;height:900px;transform-origin:150px 0;transform:rotate(${from}deg);opacity:0;mix-blend-mode:screen;background:linear-gradient(180deg,rgba(255,240,205,.85),rgba(255,240,205,.22) 70%,rgba(255,240,205,0));clip-path:polygon(44% 0,56% 0,100% 100%,0 100%)"></div>`;
   return cine([{ s:'show', kb:[[0,0,1.06],[0,0,1]], dur:3400, auto:2900,
-    inner: () => `<div class="sglow" style="position:absolute;left:104px;top:520px;width:440px;height:190px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,190,.7),rgba(255,236,190,0));opacity:0"></div>
-      ${roomFig(p.poses.pos || p.poses.def, 324, 270, 205)}
-      <div class="plate glass" style="position:absolute;left:600px;top:260px;width:500px;padding:22px 28px 24px;border-radius:30px;display:flex;flex-direction:column;gap:6px;background:rgba(255,251,247,.94);opacity:0">
+    inner: () => `<div class="sglow" style="position:absolute;left:${PORT ? 370 : 104}px;top:520px;width:440px;height:190px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,236,190,.7),rgba(255,236,190,0));opacity:0"></div>
+      ${roomFig(p.poses.pos || p.poses.def, PORT ? 590 : 324, 270, 205)}
+      <div class="plate glass" style="position:absolute;${PORT ? 'left:412px;top:70px;width:356px;padding:16px 18px 18px;' : 'left:600px;top:260px;width:500px;padding:22px 28px 24px;'}border-radius:30px;display:flex;flex-direction:column;gap:6px;background:rgba(255,251,247,.94);opacity:0">
         <span class="kick">Bühne frei für</span>
-        <h1 style="font-size:46px;line-height:1.05">${p.name}</h1>
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="font:600 22px Outfit,sans-serif">${p.title}</span>
+        <h1 style="font-size:${PORT ? 32 : 46}px;line-height:1.05">${p.name}</h1>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><span style="font:600 ${PORT ? 18 : 22}px Outfit,sans-serif">${p.title}</span>
           <span class="tag" style="background:#FFF0C8;color:#8A5A00;font:600 16px Outfit,sans-serif;letter-spacing:0;height:30px">$ ${nd(p.price)}</span></div></div>`,
     after: L => {
       anim(L.querySelector('.scene'), [{ filter:'brightness(.22) saturate(1.2)' }, { filter:'brightness(.22) saturate(1.2)', offset:.35 }, { filter:'brightness(1) saturate(1)' }], { duration: 1100, easing:'ease-out', fill:'both' });
@@ -831,9 +1059,9 @@ function eilTV(){
     <div style="position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse 70% 55% at 50% 40%,rgba(230,0,40,.28),rgba(18,12,46,0) 70%),linear-gradient(180deg,rgba(18,12,46,.1),rgba(18,12,46,.5))"></div>
     <div style="position:absolute;left:26px;top:24px;display:flex;align-items:center;gap:10px;padding:8px 14px;border-radius:14px;background:rgba(255,255,255,.95);font:700 18px Outfit,sans-serif;color:#241C4E">${ico('news',18,'#B40055',2.4)}Nova News<span style="display:flex;align-items:center;gap:6px;margin-left:6px;font:800 12px Nunito,sans-serif;letter-spacing:.1em;color:#E60028"><span class="livedot" style="width:9px;height:9px;border-radius:5px;background:#E60028"></span>LIVE</span></div>
     <div style="position:absolute;left:0;right:0;top:92px;display:flex;justify-content:center"><div class="eilbar" style="padding:10px 40px;border-radius:14px;background:#E60028;color:#FFFFFF;font:700 40px Outfit,sans-serif;letter-spacing:.08em;box-shadow:0 10px 30px rgba(230,0,40,.45);transform:rotate(-1.5deg)">EILMELDUNG</div></div>
-    <div style="position:absolute;left:0;right:0;top:190px;display:flex;justify-content:center"><div class="eilcard" style="width:880px;display:flex;gap:26px;align-items:center;padding:22px;border-radius:30px;background:rgba(255,251,247,.96);box-shadow:0 24px 60px rgba(0,0,0,.35)">
-      ${n.img ? `<img src="${IMG+n.img}" alt="" style="width:360px;height:240px;object-fit:cover;border-radius:20px;flex:none;border:4px solid #FFFFFF;box-shadow:0 10px 22px rgba(70,30,90,.2)">` : ''}
-      <div style="flex:1;display:flex;flex-direction:column;gap:10px"><span class="kick" style="color:#E60028">Nova News · ${n.sub}</span><h2 style="font-size:34px;line-height:1.15">${n.h}</h2>
+    <div style="position:absolute;left:0;right:0;top:190px;display:flex;justify-content:center"><div class="eilcard" style="width:${PORT ? 'auto;margin:0 14px;flex-direction:column;align-items:stretch' : '880px'};display:flex;gap:26px;align-items:center;padding:22px;border-radius:30px;background:rgba(255,251,247,.96);box-shadow:0 24px 60px rgba(0,0,0,.35)">
+      ${n.img ? `<img src="${IMG+n.img}" alt="" style="width:${PORT ? '100%' : '360px'};height:${PORT ? 190 : 240}px;object-fit:cover;border-radius:20px;flex:none;border:4px solid #FFFFFF;box-shadow:0 10px 22px rgba(70,30,90,.2)">` : ''}
+      <div style="flex:1;display:flex;flex-direction:column;gap:10px"><span class="kick" style="color:#E60028">Nova News · ${n.sub}</span><h2 style="font-size:${PORT ? 24 : 34}px;line-height:1.15">${n.h}</h2>
         <div style="display:flex;gap:12px;margin-top:8px">${inPitch ? `<button class="btn btn-p btn-sm" data-e="close">Zurück zum Gespräch${ico('next',18,'#FFFFFF',2.8)}</button>` : `<button class="btn btn-s btn-sm" data-e="close">Später</button><button class="btn btn-p btn-sm" data-e="read">Jetzt lesen${ico('next',18,'#FFFFFF',2.8)}</button>`}</div></div></div></div>
     <div style="position:absolute;left:0;right:0;bottom:0;height:54px;background:#E60028;overflow:hidden;display:flex;align-items:center"><div style="display:flex;white-space:nowrap;animation:scrollx 18s linear infinite;font:700 20px Outfit,sans-serif;color:#FFFFFF"><span style="padding-right:40px">${tick.repeat(3)}</span><span style="padding-right:40px">${tick.repeat(3)}</span></div></div>
   </div>`);
@@ -868,29 +1096,41 @@ R.start = () => {
   $st.innerHTML = `<div class="scr">
     <img class="scene" src="${IMG}H01.jpg" alt="">
     <div style="position:absolute;top:0;right:0;bottom:0;left:0;background:linear-gradient(180deg,rgba(40,20,80,.35) 0%,rgba(40,20,80,0) 45%,rgba(255,220,200,0) 65%,rgba(255,230,215,.55) 100%)"></div>
-    <div style="position:absolute;left:0;right:0;top:70px;display:flex;flex-direction:column;align-items:center;gap:22px">
+    <div class="st-top" style="position:absolute;left:0;right:0;top:${PORT ? 'max(36px,7%)' : '70px'};display:flex;flex-direction:column;align-items:center;gap:${PORT ? 14 : 22}px">
       <span class="glass" style="border-radius:20px;padding:8px 18px;font:800 14px Nunito,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#8C0F78">Die KI-Jury von NovaPolis</span>
-      <h1 style="margin:0;line-height:0"><img src="${IMG}LOGO.webp" alt="Hype oder Hilfreich" style="width:640px;height:auto;display:block;filter:drop-shadow(0 0 2px #FFFFFF) drop-shadow(0 0 2px #FFFFFF) drop-shadow(0 0 3px #FFFFFF) drop-shadow(0 18px 28px rgba(60,10,60,.40))"></h1>
+      <h1 style="margin:0;line-height:0"><img class="logo" src="${IMG}LOGO.webp" alt="Hype oder Hilfreich" style="width:${PORT ? SW - 32 : 640}px;height:auto;display:block;filter:drop-shadow(0 0 2px #FFFFFF) drop-shadow(0 0 2px #FFFFFF) drop-shadow(0 0 3px #FFFFFF) drop-shadow(0 18px 28px rgba(60,10,60,.40))"></h1>
     </div>
-    <div style="position:absolute;left:0;right:0;bottom:92px;display:flex;flex-direction:column;align-items:center;gap:18px">
-      <button class="btn btn-p" id="b-go" style="min-width:300px;height:70px;border-radius:35px;font-size:26px">Los geht’s</button>
+    <div style="position:absolute;left:0;right:0;bottom:${PORT ? 'max(34px,6%)' : '92px'};display:flex;flex-direction:column;align-items:center;gap:18px;padding:0 24px">
+      <button class="btn btn-p" id="b-go" style="min-width:${PORT ? 'calc(100% - 0px)' : '300px'};height:70px;border-radius:35px;font-size:26px">Los geht’s</button>
       ${can ? `<div class="glass" style="display:flex;gap:10px;align-items:center;border-radius:26px;padding:6px 6px 6px 16px">
         <span style="font-size:13px;font-weight:700;color:#5B4E6E">Spielstand gefunden</span>
         <button class="btn btn-s btn-sm" id="b-res">Weiterspielen</button></div>` : ''}
     </div>
-    <span class="glass" style="position:absolute;right:20px;top:20px;border-radius:14px;padding:6px 12px;font-size:12px;font-weight:800;color:#5B4E6E">Prototyp</span>
   </div>`;
   document.getElementById('b-go').onclick = () => { actx(); tusch(); wipe(); S = fresh(); go('name'); };
   if (can) document.getElementById('b-res').onclick = () => {
     S = Object.assign(fresh(), sv);
     if (['name','intro'].includes(S.screen)) return go(S.name ? 'intro' : 'name');
-    if (S.screen === 'pitch' || (S.phase === 'round' && ['news','stadt'].includes(S.screen))) return go('overview');
+    if (S.screen === 'pitch' || (S.phase === 'round' && ['news','stadt','stand'].includes(S.screen))) return go('overview');
     if (S.screen === 'stadt') return go(S.ret || 'bilanz');
     go(S.screen);
   };
 };
 
 /* 02 Name */
+/* Einfacher Filter gegen Beleidigungen im Spitznamen (offline, ohne Server). Fängt die häufigsten Wörter
+   inkl. Schreibweisen wie „4rsch“ oder „Fiiick“ ab. Kein perfekter Schutz, aber eine Hürde. */
+const BAD_SUB = ['arsch','fick','fotze','hure','nutte','wichs','wixx','wixer','schlampe','missgeburt','spast','behindert','mongo','schwuchtel','kanake','neger','nigger','nigga','zigeuner','hitler','nazi','siegheil','schwanz','penis','vagina','muschi','titten','porno','fuck','fuk','shit','bitch','cunt','pussy','whore','slut','retard','faggot','kacke','scheiss','hurensohn','vollidiot','idiot','penner','kruppel','krueppel','transe','killyourself','wanker','motherf','pimmel','blowjob','sperma','vergewalt','rape'];
+const BAD_WORD = ['sex','ass','fag','hoe','cum','dick','tit','kys','opfer','sau','depp','nsdap','isis','kkk'];
+function badName(raw){
+  const base = raw.toLowerCase().replace(/ä/g,'ae').replace(/ö/g,'oe').replace(/ü/g,'ue').replace(/ß/g,'ss')
+    .replace(/0/g,'o').replace(/[1!|]/g,'i').replace(/3/g,'e').replace(/[4@]/g,'a').replace(/[5$]/g,'s').replace(/7/g,'t').replace(/8/g,'b');
+  const squash = t => t.replace(/(.)\1+/g,'$1');
+  const joined = base.replace(/[^a-z]/g,''), words = base.split(/[^a-z]+/).filter(Boolean);
+  const hit = t => BAD_SUB.some(b => t.includes(b) || t.includes(squash(b)));
+  return hit(joined) || hit(squash(joined)) || words.some(w => BAD_WORD.includes(w) || BAD_WORD.includes(squash(w)));
+}
+
 R.name = () => {
   $st.innerHTML = `<div class="scr">${bg('H01.jpg',6)}
     <div class="glass" id="namecard" style="position:absolute;left:50%;top:28px;transform:translateX(-50%);width:600px;padding:28px 46px 32px;display:flex;flex-direction:column;gap:22px;border-radius:34px">
@@ -902,7 +1142,7 @@ R.name = () => {
       <div style="display:flex;flex-direction:column;gap:8px">
         <label for="nick" style="font-size:14px;font-weight:800">Spitzname</label>
         <input id="nick" type="text" maxlength="20" autocomplete="off" autocapitalize="words" enterkeyhint="done" placeholder="z. B. Mila oder Captain Kabel" value="${esc(S.name)}" style="height:60px;border-radius:20px;border:2.5px solid #B40055;background:#FFFFFF;box-shadow:0 0 0 5px #FCE3EE;padding:0 20px;font:600 22px Outfit,sans-serif;color:#241C4E;box-sizing:border-box;outline:none;-webkit-user-select:text;user-select:text">
-        <span style="font-size:12px;font-weight:600;color:#5B4E6E">max. 20 Zeichen</span>
+        <span id="nickhint" style="font-size:12px;font-weight:600;color:#5B4E6E">max. 20 Zeichen</span>
       </div>
       <div style="display:flex;flex-direction:column;gap:12px">
         <span style="font-size:14px;font-weight:800">Wähle deinen Avatar</span>
@@ -915,19 +1155,22 @@ R.name = () => {
     avs.querySelectorAll('button').forEach(b => b.onclick = () => { S.av = +b.dataset.av; drawAv(); }); };
   drawAv();
   const inp = document.getElementById('nick'), nx = document.getElementById('b-next');
-  const upd = () => { nx.disabled = !inp.value.trim(); };
+  const hintEl = document.getElementById('nickhint');
+  const upd = () => { const bad = badName(inp.value); nx.disabled = !inp.value.trim() || bad;
+    hintEl.textContent = bad ? 'Dieser Name geht leider nicht. Such dir bitte einen anderen aus.' : 'max. 20 Zeichen';
+    hintEl.style.color = bad ? '#E60028' : '#5B4E6E'; inp.style.borderColor = bad ? '#E60028' : '#B40055'; };
   inp.oninput = upd; upd();
   inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); inp.blur(); } };
-  nx.onclick = () => { S.name = inp.value.trim().slice(0,20); go('intro'); };
+  nx.onclick = () => { if (badName(inp.value)) return upd(); S.name = inp.value.trim().slice(0,20); go('intro'); };
 };
 
 /* Gemeinsames Chat-Layout mit Henrik */
 const HEN = { av:D.henrik.head, bg:D.henrik.bg };
 function henrikLayout(kicker, pct, bgBlur=3){
   $st.innerHTML = `<div class="scr">${bg('H02.jpg',bgBlur)}
-    <div style="position:relative;height:100%;display:flex;gap:16px;padding:16px;box-sizing:border-box">
+    <div class="prow" style="position:relative;height:100%;display:flex;gap:16px;padding:16px;box-sizing:border-box">
       ${stageFig(D.henrik.pose, D.henrik.name, D.henrik.sub, 420, D.henrik.accent)}
-      <div class="glass" style="flex:1;display:flex;flex-direction:column;min-width:0;overflow:hidden">
+      <div class="glass hchat" style="flex:1;display:flex;flex-direction:column;min-width:0;overflow:hidden">
         ${headbar(kicker, pct)}
         <div class="chat" id="chat" style="padding:8px 26px 18px"><div class="fill"></div></div>
         <div class="foot" id="foot" style="padding:0 26px"></div>
@@ -945,10 +1188,10 @@ R.intro = async () => {
     { s:'rathaus', kb:[[0,0,1.02],[0,30,1.14]],  line:'Da vorne ist das Rathaus. Dort tagt die Zukunftsjury. Wir prüfen neue Ideen, bevor die Stadt Geld dafür ausgibt.' },
     { s:'halle', kb:[[0,0,1],[0,-10,1.16]], line:'Jede Woche kommen Leute aus der Stadt zu uns und wollen Geld für ihre KI-Ideen.' },
     { s:'foyer', kb:[[0,0,1.14],[0,0,1.02]], line:'Manche sind genial. Manche sind vor allem laut.',
-      inner: () => [[2,540,232,222],[4,690,258,178],[0,330,296,132]].map(([k,x,h,b]) => roomFig(ps[k].poses.def, x, h, b)).join(''),
+      pf: 560, inner: () => (PORT ? [[2,520,232,222],[3,670,258,178],[0,430,296,132]] : [[2,540,232,222],[3,690,258,178],[0,330,296,132]]).map(([k,x,h,b]) => roomFig(ps[k].poses.def, x, h, b)).join(''),
       after: L => L.querySelectorAll('.rfig').forEach((f, i) => anim(f, [{ opacity:0, transform:'translateX(-40px)' }, { opacity:1, transform:'translateX(0)' }], { duration: 600, delay: 300 + i*220, easing:'ease-out', fill:'both' })) },
     { s:'saal', kb:[[30,0,1.1],[0,0,1]], line:'Und hier wird entschieden. Ich bin Henrik und leite die Jury. Ab heute bist du dabei.', btn:'Los geht’s',
-      inner: () => roomFig(D.henrik.pose, 960, 290, 132),
+      pf: 900, inner: () => roomFig(D.henrik.pose, 960, 290, 132),
       after: L => anim(L.querySelector('.rfig'), [{ opacity:0, transform:'translateY(30px)' }, { opacity:1, transform:'translateY(0)' }], { duration: 600, delay: 300, easing:'ease-out', fill:'both' }) }
   ]);
   if (!ok) return;
@@ -974,17 +1217,17 @@ R.lobby = async () => {
   $st.innerHTML = `<div class="scr" style="background:#241C4E"></div>`;
   const r = RD(), ps = r.pitches;
   // Fußpunkt y im Bild -> Größe nach Perspektive (H03: hinten klein, vorne groß)
-  const SPOT = [[262,686],[408,630],[548,596],[690,620],[838,676]];
+  const SPOT = PORT ? [[455,684],[520,612],[660,612],[725,684]] : [[300,684],[468,612],[648,612],[818,684]];
   const fh = y => Math.round(1.9 * (90 + .42 * (y - 520)));
   const tagOf = (p, x, top) => `<div class="glass ntag" style="position:absolute;left:${x - 70}px;top:${top}px;width:140px;box-sizing:border-box;border-radius:14px;padding:5px 8px;text-align:center"><div style="font:600 13px Outfit,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.name}</div><div style="font-size:11px;font-weight:800;color:#5B4E6E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${p.title}</div></div>`;
-  const order = [2,3,1,4,0];
+  const order = [1,2,0,3];
   const ok = await cine([{ s:'foyer', kb:[[0,0,1.1],[0,0,1]], dur:7000,
     kicker:`Runde ${S.round} · ${r.kicker}`, title:'Heute im Wartezimmer',
-    line:`Fünf Gäste, fünf Ideen und ${nd(r.budget)} NovaDollar. Zehn Minuten hast du. Viel Erfolg!`, btn:'Los geht’s',
+    line:`Vier Gäste, vier Ideen und ${nd(r.budget)} NovaDollar. Zehn Minuten hast du. Viel Erfolg!`, btn:'Los geht’s',
     inner: () => order.map(i => roomFig(ps[i].poses.def, SPOT[i][0], fh(SPOT[i][1]), 820 - SPOT[i][1])).join('')
       + order.map(i => tagOf(ps[i], SPOT[i][0], SPOT[i][1] - fh(SPOT[i][1]) - 50)).join(''),
     sfx: () => tusch(),
-    after: L => [...L.querySelectorAll('.rfig'), ...L.querySelectorAll('.ntag')].forEach((f, j) => { const i = j % 5; anim(f, [{ opacity:0, transform:'translateY(50px)' }, { opacity:1, transform:'translateY(0)' }], { duration: 500, delay: 250 + i*180, easing:'cubic-bezier(.2,1.3,.4,1)', fill:'both' }); if (j < 5) setTimeout(() => sfx('pop'), 250 + i*180); }) }], { skip:false });
+    after: L => [...L.querySelectorAll('.rfig'), ...L.querySelectorAll('.ntag')].forEach((f, j) => { const i = j % 4; anim(f, [{ opacity:0, transform:'translateY(50px)' }, { opacity:1, transform:'translateY(0)' }], { duration: 500, delay: 250 + i*180, easing:'cubic-bezier(.2,1.3,.4,1)', fill:'both' }); if (j < 4) setTimeout(() => sfx('pop'), 250 + i*180); }) }], { skip:false });
   if (ok) go('overview');
 };
 
@@ -1052,13 +1295,28 @@ const lern2 = async () => {
     setProg(55);
     await say(HEN, 'Faustregel: Gib einer KI nichts, was du nicht auch auf ein Plakat am Hauptplatz schreiben würdest.');
     await say(HEN, 'Letzte Sache: KI kann Bilder, Videos und Stimmen erzeugen, die echt wirken. Man nennt das <b>Deepfakes</b>.');
-    await block(HEN, `<div class="imgb" style="width:420px"><img src="${IMG}L02.jpg" alt="Zwei Porträts, die Henrik zeigen sollen"><div style="position:absolute;left:0;right:0;bottom:8px;display:flex;justify-content:space-around"><span class="tag" style="background:#FFFFFF;color:#241C4E">Links</span><span class="tag" style="background:#FFFFFF;color:#241C4E">Rechts</span></div></div>`);
-    await say(HEN, 'Welches Foto bin wirklich ich?');
+    await say(HEN, 'Gestern ging das hier auf Pulse herum, dem sozialen Netzwerk der Stadt. Angeblich bin das ich.');
+    await block(HEN, `<div class="card" style="width:400px;border-radius:20px;overflow:hidden;padding:0">
+      <div style="display:flex;align-items:center;gap:10px;padding:12px 14px">
+        <span style="width:36px;height:36px;border-radius:18px;background:linear-gradient(135deg,#E8479A,#FAC328);flex:none"></span>
+        <div style="line-height:1.25"><div style="font:700 15px Outfit,sans-serif">nova_insider_24</div><div style="font-size:12px;font-weight:700;color:#5B4E6E">Pulse · vor 2 Std.</div></div></div>
+      <div style="padding:0 14px 10px;font-size:16px;font-weight:700;line-height:1.4">EXKLUSIV: Henrik Voss verkündet, ab Montag ist das Freibad für alle gratis! Sofort teilen!!</div>
+      <div style="position:relative;height:210px;background:radial-gradient(circle at 50% 40%,#FFE6D2,#F2A65A)">
+        <img src="${IMG+D.henrik.head2}" alt="Video-Standbild mit Henrik" style="position:absolute;left:50%;top:14px;height:196px;transform:translateX(-50%)">
+        <span style="position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:31px;background:rgba(36,28,78,.6);display:flex;align-items:center;justify-content:center">${ico('play',30,'#FFFFFF',2.6)}</span>
+        <span style="position:absolute;right:10px;bottom:10px;padding:2px 8px;border-radius:8px;background:rgba(36,28,78,.75);color:#FFFFFF;font-size:12px;font-weight:800">0:14</span></div>
+      <div style="display:flex;gap:18px;padding:10px 14px;font-size:13px;font-weight:800;color:#5B4E6E"><span>12.400 geteilt</span><span>3.100 Kommentare</span></div></div>`);
+    await say(HEN, 'Bevor du so was teilst: Was prüfst du? Such dir drei Dinge aus.');
     setProg(70);
-    const dfc = await choose(['Links','Rechts','Kann man nicht sicher sagen']);
-    await say(HEN, (dfc === 2 ? 'Gut aufgepasst! ' : 'Reingefallen, keine Sorge. ') + 'Beide Fotos sind von einer KI. Schau mal genau hin: Meine Haare sind seit Jahren grau.');
-    await say(HEN, 'Die KI hat ein paar Fotos von mir gesehen und daraus neue gemacht. Selbst ich hätte fast mitgeraten. Deshalb reicht Hingucken nicht.');
-    await say(HEN, 'Frag lieber: Ist es als KI gekennzeichnet? Wer hat es veröffentlicht? Und berichten andere seriöse Quellen auch darüber?');
+    const DF = ['Wer hat das gepostet?', 'Sieht das Gesicht echt aus?', 'Ist es als KI gekennzeichnet?', 'Wie oft wurde es geteilt?', 'Berichten seriöse Quellen auch darüber?', 'Klingt die Stimme wie Henrik?'];
+    const DF_OK = [0, 2, 4];
+    const picked = await pickN(DF, 3, 'Was prüfst du?');
+    const hits = picked.filter(i => DF_OK.includes(i)).length;
+    await say(HEN, hits === 3 ? 'Genau die drei hätte ich auch genommen!' : hits === 2 ? 'Zwei von drei, gut!' : 'Gute Idee, genauer hinzuschauen. Aber das hilft hier wenig.');
+    if (picked.some(i => i === 1 || i === 5)) await say(HEN, 'Gesicht und Stimme kann KI inzwischen täuschend echt nachmachen. Darauf kannst du dich nicht verlassen.');
+    if (picked.includes(3)) await say(HEN, 'Und viele Shares heißen nur, dass viele es geglaubt haben. Nicht, dass es stimmt.');
+    await say(HEN, 'Übrigens: Das Video ist gefälscht. Der Account ist zwei Tage alt, es gibt keine Kennzeichnung, und Nova News weiß von nichts. Das Freibad kostet weiter drei NovaDollar.');
+    await say(HEN, 'Deshalb reicht Hingucken nicht. Frag lieber: Wer hat es veröffentlicht? Ist es als KI gekennzeichnet? Und berichten andere seriöse Quellen auch darüber?');
     await say(HEN, 'Auf deine Jury-Karte kommen deshalb zwei neue Prüffragen.');
     await block(null, pad40 + juryCard(400, 5, 3, true));
     CUR.gotCard = 5;
@@ -1090,7 +1348,7 @@ const lern3 = async () => {
     setProg(70);
     await choose(['Soll ich dann gar keine KI mehr nutzen?','Hätte ich nicht gedacht.']);
     await say(HEN, 'Doch, klar! Nur nicht für alles. Für 2 + 2 nimmst du den Taschenrechner. KI lohnt sich, wenn der Nutzen größer ist als der Aufwand.');
-    await say(HEN, 'Übrigens: Alle, die dir in dieser Runde begegnen, haben echte Berufe. Monteurin, Kundenservice, Wasserwerk. Die gibt’s auch bei dir in der Stadt.');
+    await say(HEN, 'Übrigens: Alle, die dir in dieser Runde begegnen, haben echte Berufe. Monteurin, Netzchef, Wasserwerk. Die gibt’s auch bei dir in der Stadt.');
     await say(HEN, 'Dazu passen die zwei letzten Prüffragen für deine Jury-Karte.');
     await block(null, pad40 + juryCard(400, 7, 5, true));
     CUR.gotCard = 7;
@@ -1120,11 +1378,11 @@ function sortGame(n){
       <div style="position:relative;height:100%;display:flex;flex-direction:column;padding:16px;box-sizing:border-box;gap:10px">
         <div class="glass" style="flex:none;border-radius:24px">${headbar(cfg.kicker, 35)}</div>
         <div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding-top:6px">
-          <h1 style="font-size:40px">${cfg.title}</h1>
-          <p style="font-size:17px;font-weight:700;color:#3F3558">Zieh die Karte in den passenden Korb oder tipp den Korb an. <span id="sg-left" style="color:#B40055"></span></p>
-          <div style="display:flex;align-items:flex-start;gap:40px;margin-top:16px">
+          <h1 class="sgt" style="font-size:40px">${cfg.title}</h1>
+          <p class="sgp" style="font-size:17px;font-weight:700;color:#3F3558">Zieh die Karte in den passenden Korb oder tipp den Korb an. <span id="sg-left" style="color:#B40055"></span></p>
+          <div class="sgrow" style="display:flex;align-items:flex-start;gap:40px;margin-top:16px">
             ${basketHtml(B0.key,B0.title,B0.sub,B0.color,B0.light,B0.icon)}
-            <div style="display:flex;flex-direction:column;align-items:center;gap:18px;width:330px">
+            <div class="sgmid" style="display:flex;flex-direction:column;align-items:center;gap:18px;width:330px">
               <div style="width:250px;height:290px;position:relative" id="sg-stack"></div>
               <div id="sg-hint" style="min-height:100px;width:330px"></div>
             </div>
@@ -1138,8 +1396,8 @@ function sortGame(n){
       const c = cards[idx];
       lay.querySelector('#sg-stack').innerHTML = (idx < cards.length-1 ? `<div class="card" style="position:absolute;top:0;right:0;bottom:0;left:0;transform:rotate(-7deg) translate(-10px,8px);background:#F6EEF8"></div>` : '') + (idx < cards.length-2 ? `<div class="card" style="position:absolute;top:0;right:0;bottom:0;left:0;transform:rotate(4deg);background:#FBF5FC"></div>` : '') +
         (c ? `<div class="card" id="sg-card" style="position:absolute;top:0;right:0;bottom:0;left:0;transform:rotate(-2deg) translateY(-8px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;box-shadow:0 20px 36px rgba(70,30,90,.25);animation:pop .3s both">
-          <span style="width:112px;height:112px;border-radius:32px;background:linear-gradient(180deg,#FFB0D3,#D6207A);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -6px 0 rgba(0,0,0,.12)">${ico(c.i,58,'#FFFFFF',2)}</span>
-          <span style="font:600 ${c.t.length > 40 ? 21 : 24}px Outfit,sans-serif;text-align:center;line-height:1.2">${c.t}</span></div>` : '');
+          <span class="sgic" style="width:112px;height:112px;border-radius:32px;background:linear-gradient(180deg,#FFB0D3,#D6207A);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -6px 0 rgba(0,0,0,.12)">${ico(c.i,58,'#FFFFFF',2)}</span>
+          <span class="sgct" style="font:600 ${c.t.length > 40 ? 21 : 24}px Outfit,sans-serif;text-align:center;line-height:1.2">${c.t}</span></div>` : '');
     };
     // Drag and Drop: Karte ziehen, über einem Korb loslassen
     const dragInit = () => {
@@ -1213,24 +1471,24 @@ R.overview = () => {
   const allVisited = RD().pitches.every(p => S.visited[p.id]);
   $st.innerHTML = `<div class="scr" style="display:flex;flex-direction:column">${bg('H03.jpg',4)}
     ${topbar('over')}
-    <div style="position:relative;flex:1;display:flex;flex-direction:column;padding:10px 24px 0;gap:14px;min-height:0">
-      <div style="display:flex;align-items:flex-end;justify-content:space-between">
+    <div class="ovmain" style="position:relative;flex:1;display:flex;flex-direction:column;padding:10px 24px 0;gap:14px;min-height:0">
+      <div class="ovhead" style="display:flex;align-items:flex-end;justify-content:space-between">
         <div style="display:flex;flex-direction:column;gap:2px"><span class="kick">Runde ${S.round} · ${RD().kicker}</span><h1 style="font-size:36px">Wer pitcht heute?</h1></div>
-        <span class="glass" style="border-radius:16px;padding:8px 14px;font-size:14px;font-weight:700;color:#3F3558">Gespräch antippen. Entscheiden kannst du bis Rundenende.</span>
+        <span class="glass ovhint" style="border-radius:16px;padding:8px 14px;font-size:14px;font-weight:700;color:#3F3558">Gespräch antippen. Entscheiden kannst du bis Rundenende.</span>
       </div>
-      <div id="cards" data-tour="cards" style="display:flex;gap:14px;justify-content:space-between;margin-top:18px"></div>
+      <div id="cards" data-tour="cards" style="display:flex;gap:26px;justify-content:center;margin-top:18px"></div>
     </div>
-    <div class="glass" style="position:relative;margin:0 14px 14px;height:76px;flex:none;display:flex;align-items:center;gap:12px;padding:0 12px;border-radius:26px">
-      <button class="btn btn-s btn-sm" id="b-news" data-tour="news">${ico('news')}Nova News<span id="news-badge"></span></button>
-      <button class="btn btn-s btn-sm" id="b-stadt">${ico('city')}Meine Stadt</button>
+    <div class="glass ovbar" style="position:relative;margin:0 14px 14px;height:76px;flex:none;display:flex;align-items:center;gap:12px;padding:0 12px;border-radius:26px">
+      <button class="btn btn-s btn-sm" id="b-news" data-tour="news">${ico('pulse')}Was man hört<span id="news-badge"></span></button>
+      <button class="btn btn-s btn-sm" id="b-stadt">${ico('news')}Rückblick</button>
       <div style="flex:1"></div>
-      ${allVisited ? '' : `<span style="font-size:13px;font-weight:700;color:#5B4E6E">Erst wenn alle Gespräche geführt sind</span>`}
+      ${allVisited ? '' : `<span class="ovlock" style="font-size:13px;font-weight:700;color:#5B4E6E">Erst wenn alle Gespräche geführt sind</span>`}
       <button class="btn btn-p btn-sm" id="b-end" ${allVisited?'':'disabled'}>${allVisited?'':ico('lock',16,'#FFFFFF',2.6)}Runde abschließen</button>
     </div></div>`;
   drawCards(); renderNewsBadge(); updTop();
   [...document.querySelectorAll('#cards > div')].forEach((c, i) => anim(c, [{ opacity:0, transform:'translateY(40px) rotate(2deg)' }, { opacity:1, transform:'none' }], { duration: 420, delay: 60 + i*70, easing:'cubic-bezier(.2,1.2,.4,1)', fill:'backwards' }));
   document.getElementById('b-news').onclick = () => go('news');
-  document.getElementById('b-stadt').onclick = () => { S.ret = 'overview'; go('stadt'); };
+  document.getElementById('b-stadt').onclick = () => { S.ret = 'overview'; go('stand'); };
   document.getElementById('b-end').onclick = endRound;
   if (!S.toured) startTour();
   else if (S.phase === 'round' && !(S.budHint || {})[S.round]) { S.budHint = S.budHint || {}; S.budHint[S.round] = true; save(); setTimeout(() => { if (S.screen === 'overview') budgetTip(true); }, 900); }
@@ -1259,14 +1517,14 @@ function drawCards(){
     const pic = face ? `<div style="position:absolute;left:-200px;right:-200px;top:6px;display:flex;justify-content:center;pointer-events:none"><img class="cardfig bob" src="${IMG+face}" alt="" style="animation-delay:-${(ALLP.indexOf(p)*0.77)%3.8}s;display:block;flex:none;height:520px;width:auto;max-width:none"></div>`
       : `<img class="bob" src="${IMG+p.fig}_b.webp" alt="" style="position:absolute;top:0;right:0;bottom:0;left:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;animation-delay:-${(ALLP.indexOf(p)*0.77)%3.8}s">`;
     const hint = (st !== 'offen' && tooExpensive && CUR.hint === p.id) ? `<span class="card" style="font-size:12px;font-weight:700;color:#8A0F1F;border-radius:14px;padding:7px 10px;line-height:1.35;box-shadow:0 0 0 2px #E60028,0 8px 16px rgba(70,30,90,.12)">Dafür reicht dein Budget nicht. Sag woanders ab, um Geld frei zu machen.</span>` : '';
-    return `<div data-w="${p.id}" data-st="${st}" data-lift="${lift}" style="width:210px;display:flex;flex-direction:column;gap:10px;transform:translateY(${lift}px);transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .4s,filter .4s;${st==='absage'?'opacity:.8;filter:saturate(.55);':''}"><div class="card" style="overflow:hidden;display:flex;flex-direction:column;height:430px;${ring}">
-      <div style="position:relative;height:178px;flex:none;background:radial-gradient(circle at 50% 75%,#FFFFFF 0%,${p.cardBg} 62%);overflow:hidden">
+    return `<div class="ovc" data-w="${p.id}" data-st="${st}" data-lift="${lift}" style="width:250px;display:flex;flex-direction:column;gap:10px;transform:translateY(${lift}px);transition:transform .5s cubic-bezier(.3,1.5,.5,1),opacity .4s,filter .4s;${st==='absage'?'opacity:.8;filter:saturate(.55);':''}"><div class="card ovcard" style="overflow:hidden;display:flex;flex-direction:column;height:430px;${ring}">
+      <div class="ovpic" style="position:relative;height:178px;flex:none;background:radial-gradient(circle at 50% 75%,#FFFFFF 0%,${p.cardBg} 62%);overflow:hidden">
         ${pic}
         <div style="position:absolute;left:10px;top:10px">${tag}</div>
         ${st !== 'offen' ? `<button data-review="${p.id}" style="position:absolute;right:8px;bottom:8px;height:32px;padding:0 12px 0 9px;border:none;border-radius:16px;background:rgba(255,255,255,.94);box-shadow:0 3px 8px rgba(70,30,90,.18);display:flex;align-items:center;gap:5px;font:600 13px Outfit,sans-serif;color:#241C4E;cursor:pointer">${ico('chat',15,'#241C4E',2.4)}Nachlesen</button>` : ''}</div>
       <div style="padding:12px 14px 14px;display:flex;flex-direction:column;gap:8px;flex:1">
         <h2 style="font-size:20px;line-height:1.15">${p.title}</h2>
-        <p style="font-size:13px;line-height:1.4;color:#4A405F">${p.preview}</p>
+        <p class="ovprev" style="font-size:13px;line-height:1.4;color:#4A405F">${p.preview}</p>
         <span style="display:flex;align-items:center;gap:6px;font:600 19px Outfit,sans-serif;margin-top:auto">${coin(20)}${nd(p.price)}</span>
         <div>${action}</div></div></div>${hint}</div>`;
   }).join('');
@@ -1320,7 +1578,7 @@ function startTour(){
     let r;
     const sr = $st.getBoundingClientRect(), s = fit.s;
     if (step.target === 'werte') { const w = document.getElementById('tb-werte'); target = w; }
-    if (step.target === 'decide') { const c = $st.querySelector('#cards > div'); const rr = c.getBoundingClientRect(); r = { x:(rr.left-sr.left)/s, y:(rr.top-sr.top)/s + 380, w:rr.width/s, h:54 }; }
+    if (step.target === 'decide') { const c = $st.querySelector('#cards > div'); const rr = c.getBoundingClientRect(); r = { x:(rr.left-sr.left)/s, y:(rr.bottom-sr.top)/s - 66, w:rr.width/s, h:54 }; }
     else { const rr = target.getBoundingClientRect(); r = { x:(rr.left-sr.left)/s, y:(rr.top-sr.top)/s, w:rr.width/s, h:rr.height/s }; }
     const pad = 6;
     Object.assign(spot.style, { left:(r.x-pad)+'px', top:(r.y-pad)+'px', width:(r.w+pad*2)+'px', height:(r.h+pad*2)+'px' });
@@ -1329,9 +1587,9 @@ function startTour(){
       <div style="display:flex;gap:10px;align-items:center;margin-top:6px"><button class="btn-skip" style="border:none;background:none;font:700 15px Nunito,sans-serif;color:#5B4E6E;cursor:pointer;padding:0 6px">Überspringen</button><div style="flex:1"></div><button class="btn btn-p btn-sm tnext">${i < D.tour.length-1 ? 'Weiter' : 'Los geht’s'}</button></div>`;
     const th = tip.offsetHeight || 220;
     let tx = r.x + r.w/2 - 170, ty = r.y + r.h + 22;
-    if (ty + th > 804) ty = r.y - th - 22;
-    if (ty < 16) ty = 820 - th - 16;   // passt weder drunter noch drüber: unten über die Hervorhebung legen
-    tx = Math.max(16, Math.min(1180-356, tx));
+    if (ty + th > SH - 16) ty = r.y - th - 22;
+    if (ty < 16) ty = SH - th - 16;   // passt weder drunter noch drüber: unten über die Hervorhebung legen
+    tx = PORT ? (SW - tip.offsetWidth) / 2 : Math.max(16, Math.min(1180-356, tx));
     Object.assign(tip.style, { left:tx+'px', top:ty+'px' });
     tip.querySelector('.tnext').onclick = () => { i++; if (i >= D.tour.length) finish(); else show(); };
     tip.querySelector('.btn-skip').onclick = finish;
@@ -1349,10 +1607,10 @@ R.pitch = async (id) => {
   const sp = { av:p.fig+'_h.webp', bg:p.avBg };
   $st.innerHTML = `<div class="scr" style="display:flex;flex-direction:column">${bg('H02.jpg',3)}
     ${topbar('pitch')}
-    <div style="position:relative;flex:1;display:flex;gap:12px;padding:4px 14px 14px;min-height:0">
+    <div class="prow pbody" style="position:relative;flex:1;display:flex;gap:12px;padding:4px 14px 14px;min-height:0">
       ${stageFig(p.poses.def, p.name, `${p.title} · $\u00A0${nd(p.price)}`, 290, p.accent)}
-      <div class="glass" style="flex:1;display:flex;flex-direction:column;min-width:0;overflow:hidden">
-        <div style="flex:none;display:flex;align-items:center;gap:8px;padding:10px 12px 0 22px">
+      <div class="glass pchat" style="flex:1;display:flex;flex-direction:column;min-width:0;overflow:hidden">
+        <div class="phead" style="flex:none;display:flex;align-items:center;gap:8px;padding:10px 12px 0 22px">
           <span class="kick" style="flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${review ? 'Nachlesen · ' : 'Gespräch mit '}${p.name.split(' ')[0]}</span>
           <button class="chip-b" id="b-jury">${ico('note',15,'#B40055',2.4)}Jury-Karte</button>
           ${review ? '' : `<button class="chip-b" id="b-quit">${ico('x',13,'#241C4E',3)}Gespräch beenden</button>`}
@@ -1360,13 +1618,14 @@ R.pitch = async (id) => {
         <div class="chat" id="chat" style="padding:10px 22px 18px"><div class="fill"></div></div>
         <div class="foot" id="foot" style="padding:0 22px"></div>
       </div>
-      <div class="glass" style="width:270px;flex:none;display:flex;flex-direction:column;gap:10px;padding:16px 14px;min-height:0">
-        <div style="display:flex;align-items:center;gap:10px;padding:0 4px"><span style="width:34px;height:34px;border-radius:12px;background:#241C4E;display:flex;align-items:center;justify-content:center">${ico('note',18,'#FFFFFF')}</span><h2 style="font-size:19px">Deine Erkenntnisse</h2></div>
+      <div class="glass insp" id="insp" style="width:270px;flex:none;display:flex;flex-direction:column;gap:10px;padding:16px 14px;min-height:0">
+        <div class="insh" style="display:flex;align-items:center;gap:10px;padding:0 4px"><span style="width:34px;height:34px;border-radius:12px;background:#241C4E;display:flex;align-items:center;justify-content:center;flex:none">${ico('note',18,'#FFFFFF')}</span><h2 style="font-size:19px;flex:1">Deine Erkenntnisse</h2><span id="ins-n" class="insn">${S.ins[id].length}</span><span class="insarr">${ico('chevup',18,'#241C4E',2.6)}</span></div>
         <div id="insl" style="flex:1;display:flex;flex-direction:column;gap:10px;overflow-y:auto;scrollbar-width:none;min-height:0"><p id="ins-empty" style="font-size:14px;color:#5B4E6E;font-weight:600;line-height:1.45;padding:4px">Hier sammelst du, was du im Gespräch herausfindest.</p></div>
-        <div style="display:flex;gap:12px;justify-content:center;font-size:12px;font-weight:700;color:#5B4E6E">${[['#00874B','+','dafür'],['#E60028','−','dagegen'],['#8E8A99','○','neutral']].map(([c,s,t])=>`<span style="display:flex;gap:6px;align-items:center"><span class="dot" style="background:${c};width:16px;height:16px;font-size:11px">${s}</span>${t}</span>`).join('')}</div>
+        <div class="insleg" style="display:flex;gap:12px;justify-content:center;font-size:12px;font-weight:700;color:#5B4E6E">${[['#00874B','+','dafür'],['#E60028','−','dagegen'],['#8E8A99','○','neutral']].map(([c,s,t])=>`<span style="display:flex;gap:6px;align-items:center"><span class="dot" style="background:${c};width:16px;height:16px;font-size:11px">${s}</span>${t}</span>`).join('')}</div>
       </div>
     </div></div>`;
   C.list = document.getElementById('chat'); C.foot = document.getElementById('foot');
+  document.querySelector('#insp .insh').onclick = () => { if (!PORT) return; sfx('tap'); document.getElementById('insp').classList.toggle('open'); };
   updTop(); save();
   $st.querySelectorAll('.tbj').forEach(b => b.onclick = () => useJoker(b.dataset.joker));
   document.getElementById('b-jury').onclick = (e) => { e.stopPropagation(); sfx('tap'); juryModal(); };
@@ -1394,7 +1653,7 @@ R.pitch = async (id) => {
       save();
     };
     const st = async (i) => {
-      const s = p.smalltalk[i];
+      const s = (p.smalltalk || [])[i]; if (!s) return;
       setFig(p.poses.def);
       for (const t of s.pre) await say(sp, t);
       await choose(s.opts);
@@ -1481,6 +1740,8 @@ function addIns(s, t){
   const e = document.getElementById('ins-empty'); if (e) e.remove();
   l.appendChild(el(insRow(s, t, 'new')));
   l.scrollTop = l.scrollHeight;
+  const n = document.getElementById('ins-n'); if (n) n.textContent = S.ins[CUR.pitch.id].length;
+  const box = document.getElementById('insp'); if (PORT && box && !box.classList.contains('open')) anim(box, [{ boxShadow:'0 0 0 0 rgba(250,195,40,0)' }, { boxShadow:'0 0 0 5px rgba(250,195,40,.9)', offset:.3 }, { boxShadow:'0 0 0 0 rgba(250,195,40,0)' }], { duration: 1400 });
 }
 function useJoker(jid){
   const p = CUR.pitch; if (!p || !CUR.canJoker || !(S.jok[jid] > 0) || CUR.jHere[jid]) return;
@@ -1584,14 +1845,14 @@ const probCard = (title, sub, color, inner) => `<div class="card" style="flex:1;
 async function probTalya(p, sp){
   const my = RUN;
   setFig(p.poses.pos);
-  await say(sp, 'Test! Welche dieser beiden Aussagen kommt von der echten Talya?');
+  await say(sp, 'Test! Eine dieser Aussagen hat Talya wirklich gesagt, die andere hat sich der Avatar ausgedacht. Welche ist von ihr?');
   const vid = (k, l, t) => `<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px"><div class="imgb" style="width:100%;box-sizing:border-box"><img src="${IMG+k}.jpg" alt="">
       <span class="tag" style="position:absolute;left:8px;top:8px;background:#241C4E;color:#FFFFFF">Video ${l}</span>
       <span style="position:absolute;left:5%;right:5%;bottom:6%;background:rgba(20,16,40,.78);color:#FFFFFF;font:700 13px Nunito,sans-serif;line-height:1.3;padding:6px 9px;border-radius:9px;text-align:center">${t}</span>
       <span class="stamp" style="position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) rotate(-9deg);display:none;padding:6px 14px;border:3px solid #E60028;border-radius:10px;background:rgba(255,255,255,.92);color:#E60028;font:700 16px Outfit,sans-serif;letter-spacing:.04em;white-space:nowrap">KI-AVATAR</span></div></div>`;
-  const w = wideMsg(probCard('Echt oder Avatar?', 'Zwei Videos von Talya Wie', '#D9534F', `<div style="display:flex;gap:10px">${vid('E08','A','„Ich setze mich für bezahlbare Mieten ein.“')}${vid('E09','B','„Ab nächster Woche fährt die Schwebebahn für alle kostenlos!“')}</div>`));
+  const w = wideMsg(probCard('Echt oder ausgedacht?', 'Zwei Videos von Talya Wie', '#D9534F', `<div style="display:flex;gap:10px">${vid('E08','A','„Ich setze mich für bezahlbare Mieten ein.“')}${vid('E09','B','„Ab nächster Woche fährt die Schwebebahn für alle kostenlos!“')}</div>`));
   await wait(500); guard(my);
-  await choose(['A','B'], 'Probier’s aus: Welche Aussage ist echt?');
+  await choose(['A','B'], 'Probier’s aus: Welche Aussage ist von Talya?');
   w.querySelectorAll('.stamp').forEach((x, i) => setTimeout(() => { x.style.display = 'block'; anim(x, [{ transform:'translate(-50%,-50%) rotate(-9deg) scale(2.2)', opacity:0 }, { transform:'translate(-50%,-50%) rotate(-9deg) scale(1)', opacity:1 }], { duration: 280, easing:'ease-out' }); sfx('nope'); }, i*350));
   await wait(900); guard(my);
   await block(null, `<div style="width:40px;flex:none"></div><div class="card" style="padding:14px 16px;border-radius:20px;box-shadow:0 0 0 2.5px #E60028,0 10px 20px rgba(70,30,90,.12);font-size:16px;font-weight:700;line-height:1.45">Beide Videos sind vom Avatar. Und Aussage B hat Talya nie beschlossen.</div>`);
@@ -1737,42 +1998,90 @@ async function probOtto(p, sp){
   guard(my);
 }
 
-/* 11 News */
-R.news = (openId) => {
-  const list = RD().news.filter(n => !n.eil || S.eil).sort((a,b) => (b.eil?1:0) - (a.eil?1:0));
-  let cur = openId || list[0].id;
+/* 11 Was man hört: Hinweise als Feed im sozialen Netzwerk Pulse */
+const ACC = {
+  nn:['Nova News','@novanews','#B40055','news'], nw:['NovaWerke','@novawerke','#00874B','plug'], hx:['Helix Institute','@helix_uni','#004BA0','bulb'],
+  vs:['Verbraucherschutz','@verbraucher_np','#C77700','shield'], st:['Stadt NovaPolis','@stadt_novapolis','#8C0F78','city']
+};
+const FEEDACC = { n1:'nw', n2:'nn', n3:'st', n4:'nn', eil:'nn', r2n1:'vs', r2n2:'nn', r2n3:'hx', r2n4:'nw', r2n5:'st', eil2:'nn', r3n1:'nw', r3n2:'nw', r3n3:'hx', r3n4:'vs', r3n5:'nn', eil3:'nn' };
+const hsh = s => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+function post(n, i){
+  const a = ACC[FEEDACC[n.id] || 'nn'], h = hsh(n.id), eil = !!n.eil;
+  const likes = 120 + h % 2400, rep = 8 + (h >> 4) % 300, min = eil ? 'gerade eben' : ['vor 6 Min.','vor 18 Min.','vor 34 Min.','vor 1 Std.','vor 2 Std.','vor 3 Std.'][i % 6];
+  return `<div class="rise fpost" style="animation-delay:${.08 + i*.07}s;background:#FFFFFF;border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:${eil ? '0 0 0 3px #E60028,' : ''}0 8px 20px rgba(50,30,90,.12)">
+    <div style="display:flex;align-items:center;gap:10px">
+      <span style="width:40px;height:40px;border-radius:20px;background:${a[2]};display:flex;align-items:center;justify-content:center;flex:none">${ico(a[3],20,'#FFFFFF',2.2)}</span>
+      <div style="display:flex;flex-direction:column;min-width:0;flex:1"><span style="font:700 15px Outfit,sans-serif;display:flex;align-items:center;gap:5px">${a[0]}${ico('check',13,a[2],3)}</span><span style="font-size:12px;font-weight:700;color:#8A80A0">${a[1]} · ${min}</span></div>
+      ${eil ? `<span style="font:800 11px Nunito,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:8px;background:#E60028;color:#FFFFFF;flex:none">Eilmeldung</span>` : ''}
+    </div>
+    <div style="font:700 19px Outfit,sans-serif;line-height:1.2;color:#241C4E">${n.h}</div>
+    <div style="font-size:15px;font-weight:700;line-height:1.35;color:#5B4E6E;margin-top:-4px">${n.sub}</div>
+    ${n.img ? `<img src="${IMG+n.img}" alt="" style="width:100%;height:${PORT ? 150 : 180}px;object-fit:cover;object-position:50% 45%;border-radius:14px">` : ''}
+    <div style="display:flex;gap:22px;font-size:13px;font-weight:800;color:#8A80A0">
+      <span style="display:flex;align-items:center;gap:6px">${ico('heart',15,'#E0368F',2.4)}${nd(likes)}</span>
+      <span style="display:flex;align-items:center;gap:6px">${ico('send',15,'#8A80A0',2.4)}${nd(rep)}</span>
+    </div></div>`;
+}
+R.news = () => {
+  const list = RD().news.filter(n => !n.eil || S.eil);
+  const eil = list.find(n => n.eil), rest = list.filter(n => !n.eil);
+  list.forEach(n => S.read[n.id] = true); save();
+  const items = (eil ? [eil] : []).concat(rest);
   $st.innerHTML = `<div class="scr" style="display:flex;flex-direction:column">${bg('H03.jpg',6)}
     ${topbar('over')}
-    <div style="position:relative;flex:1;display:flex;gap:12px;padding:4px 14px 14px;min-height:0">
-      <div class="glass" style="width:430px;flex:none;display:flex;flex-direction:column;gap:9px;padding:14px;overflow:hidden">
-        <div style="display:flex;align-items:center;gap:12px;padding-bottom:4px">
+    <div style="position:relative;flex:1;display:flex;justify-content:center;padding:4px 14px 14px;min-height:0">
+      <div class="feed" style="width:${PORT ? 'auto;flex:1' : '660px'};display:flex;flex-direction:column;border-radius:28px;background:#F1ECF6;box-shadow:0 22px 50px rgba(36,28,78,.35);overflow:hidden">
+        <div class="fhead" style="display:flex;align-items:center;gap:12px;padding:12px 16px;background:#FFFFFF;border-bottom:1px solid #E6DFEE">
           <button class="ib" id="b-back" aria-label="Zurück zur Übersicht">${ico('back',18,'#241C4E',2.8)}</button>
-          <span style="font:700 28px Outfit,sans-serif">Nova<span style="color:#B40055">News</span></span>
-          <span style="font-size:12px;font-weight:700;color:#5B4E6E;margin-left:auto;display:flex;align-items:center;gap:4px">${ico('clock',14,'#5B4E6E')}Timer läuft weiter</span>
+          <div style="display:flex;flex-direction:column;line-height:1.1"><span style="font:800 24px Outfit,sans-serif;color:#241C4E">Was man hört</span><span style="font-size:12px;font-weight:700;color:#8A80A0">im sozialen Netzwerk Pulse · Runde ${S.round}</span></div>
+          <span style="margin-left:auto;font:800 20px Outfit,sans-serif;letter-spacing:-.02em;color:#8C0F78;display:flex;align-items:center;gap:6px">${ico('pulse',20,'#8C0F78',2.6)}Pulse</span>
         </div>
-        <div id="nlist" style="display:flex;flex-direction:column;gap:9px;overflow-y:auto;scrollbar-width:none;padding:4px"></div>
-      </div>
-      <article class="card" id="nart" style="flex:1;padding:26px 36px;display:flex;flex-direction:column;gap:14px;min-width:0;border-radius:28px;overflow-y:auto"></article>
-    </div></div>`;
+        <div style="flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding:14px">${items.map(post).join('')}</div>
+      </div></div></div>`;
   updTop();
   document.getElementById('b-back').onclick = () => go('overview');
-  const draw = () => {
-    S.read[cur] = true; save();
-    document.getElementById('nlist').innerHTML = list.map(n => {
-      const active = n.id === cur, unread = !S.read[n.id];
-      const lead = n.eil ? '<span class="tag" style="background:#E60028;color:#FFFFFF;height:22px;padding:0 8px;font-size:10px">Eil</span>' : `<span style="width:10px;height:10px;border-radius:5px;flex:none;margin-top:6px;background:${unread?'#B40055':'transparent'}"></span>`;
-      const th = n.img ? `<img src="${IMG+n.img}" alt="" style="width:72px;height:52px;border-radius:12px;object-fit:cover;flex:none;margin-left:auto">` : '';
-      const ring = active ? 'box-shadow:0 0 0 2.5px #B40055,0 8px 18px rgba(180,0,85,.18);' : (n.eil ? 'box-shadow:0 0 0 2px #E60028,0 6px 14px rgba(70,30,90,.08);' : '');
-      return `<button class="ins" data-n="${n.id}" style="border:none;text-align:left;cursor:pointer;color:#241C4E;gap:12px;padding:12px;border-radius:20px;font:inherit;${ring}">${lead}<div style="min-width:0"><h3 style="font-size:16px;line-height:1.25">${n.h}</h3><p style="margin-top:3px;font-size:13px;color:#5B4E6E;line-height:1.35">${n.sub}</p></div>${th}</button>`;
-    }).join('');
-    document.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { cur = b.dataset.n; draw(); });
-    const n = RD().news.find(x => x.id === cur);
-    document.getElementById('nart').innerHTML = `<span class="kick" style="${n.eil?'color:#E60028':''}">${n.eil ? 'Eilmeldung' : 'Nova News · Stadtleben'}</span>
-      <h2 style="font-size:34px;line-height:1.15">${n.h}</h2><p style="font-size:18px;font-weight:700;color:#4A405F">${n.sub}</p>
-      ${n.img ? `<img src="${IMG+n.img}" alt="" style="display:block;width:100%;height:290px;object-fit:cover;object-position:50% 45%;border-radius:20px;flex:none">` : ''}
-      <p style="font-size:17px;line-height:1.6">${n.t}</p>`;
-  };
-  draw();
+};
+
+/* 11 Zeitung (alt, wird zur Auswertungs-Zeitung umgebaut) */
+const oldNewspaper = () => {
+  // Eine Zeitungsseite: nur Bilder, Schlagzeilen und Unterzeilen. Der Fließtext ist bewusst nur angedeutet.
+  const list = RD().news.filter(n => !n.eil || S.eil);
+  const eil = list.find(n => n.eil), rest = list.filter(n => !n.eil);
+  list.forEach(n => S.read[n.id] = true); save();
+  const lines = (k, w) => Array.from({ length: k }, (_, i) => `<span style="display:block;height:7px;border-radius:4px;background:#D9D1C4;width:${i === k-1 ? 55 : (w || 100) - (i*7)%14}%"></span>`).join('');
+  const NI = ['news','city','plug','shield'];
+  const pic = (n, h, i) => n.img
+    ? `<img src="${IMG+n.img}" alt="" style="display:block;width:100%;height:${h}px;object-fit:cover;object-position:50% 45%;border-radius:12px;flex:none">`
+    : `<div style="height:${h}px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;background:${['#FCE3EE','#DCE9F7','#E3F2DF','#FFF1CC'][i%4]}">${ico(NI[i%4] || 'news', Math.round(h*.42), '#8C0F78', 1.6)}</div>`;
+  const lead = rest[0], tiles = rest.slice(1);
+  const tile = (n, i) => `<div class="rise ntile" style="animation-delay:${.15 + i*.08}s;display:flex;flex-direction:column;gap:8px;min-width:0;padding-left:16px;border-left:1px solid #E4DCCF">
+      ${pic(n, PORT ? 96 : 160, i+1)}
+      <h3 style="font:700 ${PORT ? 16 : 21}px Outfit,sans-serif;line-height:1.15;color:#241C4E">${n.h}</h3>
+      <p style="font-size:${PORT ? 12.5 : 15}px;font-weight:700;line-height:1.35;color:#5B4E6E">${n.sub}</p>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-top:2px">${lines(PORT ? 3 : 5)}</div></div>`;
+  $st.innerHTML = `<div class="scr" style="display:flex;flex-direction:column">${bg('H03.jpg',6)}
+    ${topbar('over')}
+    <div style="position:relative;flex:1;display:flex;justify-content:center;padding:4px 14px 14px;min-height:0">
+      <div class="np" style="width:${PORT ? 'auto;flex:1;overflow-y:auto!important' : '1120px'};display:flex;flex-direction:column;gap:12px;padding:16px 26px 18px;border-radius:10px;background:#FBF7EF;box-shadow:0 22px 50px rgba(36,28,78,.35);overflow:hidden">
+        <div class="nmast" style="display:flex;align-items:center;gap:14px;border-bottom:3px double #241C4E;padding-bottom:8px">
+          <button class="ib" id="b-back" aria-label="Zurück zur Übersicht">${ico('back',18,'#241C4E',2.8)}</button>
+          <span style="font:800 40px Outfit,sans-serif;letter-spacing:-.01em;line-height:1">Nova<span style="color:#B40055">News</span></span>
+          <span style="font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#5B4E6E">Die Zeitung für NovaPolis · Runde ${S.round}</span>
+          <span style="margin-left:auto"></span>
+        </div>
+        ${eil ? `<div class="rise" style="display:flex;align-items:center;gap:14px;padding:10px 14px;border-radius:12px;background:#E60028;color:#FFFFFF">
+            <span style="font:800 13px Nunito,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border-radius:8px;background:#FFFFFF;color:#E60028;flex:none">Eilmeldung</span>
+            <div style="min-width:0"><div style="font:700 21px Outfit,sans-serif;line-height:1.15">${eil.h}</div><div style="font-size:14px;font-weight:700;opacity:.92">${eil.sub}</div></div></div>` : ''}
+        <div class="nbody" style="flex:1;display:flex;gap:18px;min-height:0">
+          <div class="rise nlead" style="width:${tiles.length > 2 ? 400 : 520}px;flex:none;display:flex;flex-direction:column;gap:10px">
+            ${pic(lead, PORT ? 180 : eil ? 250 : 320, 0)}
+            <h2 style="font:800 ${PORT ? 22 : 28}px Outfit,sans-serif;line-height:1.1;color:#241C4E">${lead.h}</h2>
+            <p style="font-size:16px;font-weight:700;line-height:1.4;color:#4A405F">${lead.sub}</p>
+            <div style="display:flex;flex-direction:column;gap:7px">${lines(eil ? 4 : 6)}</div></div>
+          <div style="flex:1;display:grid;grid-template-columns:repeat(${PORT ? 2 : Math.max(1, Math.min(3, tiles.length))},1fr);gap:16px;align-content:start;min-width:0">${tiles.map(tile).join('')}</div>
+        </div></div></div></div>`;
+  updTop();
+  document.getElementById('b-back').onclick = () => go('overview');
 };
 
 /* 14 Meine Stadt: 7 Bauplätze, der Reihe nach befüllt */
@@ -1797,7 +2106,7 @@ function cityPop(){
     setTimeout(() => {
       o.style.opacity = 1; sfx('plop');
       anim(o, [{ transform:'translateY(-90px) scale(.5)', opacity:0 }, { transform:'translateY(6px) scale(1.08,.92)', opacity:1, offset:.6 }, { transform:'translateY(-4px) scale(.97,1.03)', offset:.8 }, { transform:'none' }], { duration: 620, easing:'ease-out' });
-      setTimeout(() => { const r = o.getBoundingClientRect(), sr = $st.getBoundingClientRect(), k = sr.width/1180; burst((r.left + r.width/2 - sr.left)/k, (r.bottom - sr.top)/k - 12, ['#E8DCCF','#FFFFFF','#D7C6B4'], 16); }, 380);
+      setTimeout(() => { const r = o.getBoundingClientRect(), sr = $st.getBoundingClientRect(), k = fit.s; burst((r.left + r.width/2 - sr.left)/k, (r.bottom - sr.top)/k - 12, ['#E8DCCF','#FFFFFF','#D7C6B4'], 16); }, 380);
     }, 500 + i*550);
   });
 }
@@ -1809,35 +2118,238 @@ function profil(v){
   return PROF[['lq','v','n'].find(k => v[k] === m)];
 }
 const mrow = k => `<div style="display:grid;grid-template-columns:26px 1fr auto 22px;align-items:center;gap:8px;font-size:13px;font-weight:800">${vbadge(k,26)}<span>${VAL[k][0]}</span>${segs(S.vals[k],9,16,2)}<b style="font:600 16px Outfit,sans-serif;text-align:right">${S.vals[k]}</b></div>`;
+const roundOf = id => ROUNDS.findIndex(r => r.pitches.some(p => p.id === id)) + 1;
+// Drei Kategorien nach Summe der Stadtwerte (Philipp 21.12.): >=2 Voller Erfolg, 1 Erfolg, <=0 Ging schief
+function verdict(v){
+  const sum = v.lq + v.v + v.n;
+  if (sum <= 0) return ['Ging schief', '#E60028', '#FDE3E6'];
+  if (sum === 1) return ['Erfolg', '#2B6CB0', '#E1ECF8'];
+  return ['Voller Erfolg', '#00874B', '#DDF3E6'];
+}
+// Absage: verpasster voller Erfolg / vertretbar / gut abgelehnt
+function noVerdict(p){
+  const s = psum(p);
+  if (s >= 2) return ['Verpasst', '#C77700', '#FFF0C8'];
+  if (s === 1) return ['Vertretbar', '#5B4E6E', '#ECE7F2'];
+  return ['Gut abgelehnt', '#00874B', '#DDF3E6'];
+}
+const chip = (k, d) => `<span style="display:inline-flex;align-items:center;gap:3px;padding:3px 7px 3px 4px;border-radius:12px;background:${d > 0 ? '#DDF3E6' : d < 0 ? '#FDE3E6' : '#EEEAF3'};font:700 13px Outfit,sans-serif;color:${d > 0 ? '#00874B' : d < 0 ? '#E60028' : '#8A80A0'}">${ico(VAL[k][1], 13, VAL[k][2], 2.4)}${d > 0 ? '+' + d : d === 0 ? '±0' : '−' + (-d)}</span>`;
+function wallTile(p, isNew){
+  const [vt, vc, vb] = verdict(p.vals);
+  return `<div class="wtile${isNew ? ' wnew' : ''}" style="position:relative;flex:1;min-height:0;border-radius:20px;background:rgba(255,255,255,.92);box-shadow:0 10px 24px rgba(50,30,90,.16);border:3px solid ${vc};display:flex;flex-direction:column;align-items:center;padding:10px 10px 12px;box-sizing:border-box;overflow:hidden">
+    <span class="wrib" style="position:absolute;top:26px;right:-52px;width:210px;text-align:center;transform:rotate(35deg);background:${vc};color:#FFFFFF;font:800 10.5px Nunito,sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:4px 0;white-space:nowrap">${vt}</span>
+    <div style="flex:1;min-height:0;width:100%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 60%,${vb},rgba(255,255,255,0) 70%)"><img src="${IMG+p.obj}" alt="" style="max-width:78%;max-height:100%;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(40,30,120,.25))"></div>
+    <b style="font:700 15px Outfit,sans-serif;text-align:center;line-height:1.15;margin:6px 0 6px">${esc(p.title)}</b>
+    <div style="display:flex;gap:5px">${chip('lq',p.vals.lq)}${chip('v',p.vals.v)}${chip('n',p.vals.n)}</div>
+  </div>`;
+}
+const emptyTile = (r, cur) => `<div style="flex:1;min-height:0;border-radius:20px;border:3px dashed rgba(91,78,110,.35);background:rgba(255,255,255,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#5B4E6E;font:700 13px Nunito,sans-serif;text-align:center;padding:10px">${ico('plus',22,'#8A80A0',2.4)}<span>${r < cur ? 'Hier wurde nichts gebaut' : r === cur && S.phase === 'round' ? 'Erscheint nach der Auswertung' : 'Kommt in Runde ' + r}</span></div>`;
+function wallCols(cur, seen){
+  return [1,2,3].map(r => {
+    const ids = S.city.filter(id => roundOf(id) === r);
+    const n = Math.max(2, ids.length);
+    const tiles = Array.from({length:n}, (_, i) => ids[i] ? wallTile(P(ids[i]), S.city.indexOf(ids[i]) >= seen) : emptyTile(r, cur)).join('');
+    return `<div class="wcol" style="display:flex;flex-direction:column;gap:12px;min-width:0;min-height:0">
+      <div style="display:flex;align-items:center;justify-content:center;gap:8px"><span class="kick" style="color:${r <= cur ? '#B40055' : '#8A80A0'}">Runde ${r}</span></div>
+      <div class="wstack" style="flex:1;min-height:0;display:flex;flex-direction:column;gap:12px">${tiles}</div></div>`;
+  }).join('');
+}
 R.stadt = () => {
-  const inRound = S.phase === 'round';
-  $st.innerHTML = `<div class="scr"><img class="scene" src="${IMG}H04.jpg" alt="">${cityObjs()}
-    <div style="position:absolute;left:20px;top:20px;display:flex;align-items:center;gap:12px">
+  const inRound = S.phase === 'round', cur = S.round;
+  const seen = S.seenCity || 0;
+  const cols = wallCols(cur, seen);
+  $st.innerHTML = `<div class="scr"><img class="scene" src="${IMG}H01.jpg" alt="" style="filter:blur(10px) brightness(.95) saturate(1.05);transform:scale(1.08)"><div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,246,238,.35),rgba(255,246,238,.6))"></div>
+    <div class="sthead" style="position:absolute;left:20px;top:20px;display:flex;align-items:center;gap:12px">
       <button class="ib" id="b-back" aria-label="Zurück" style="width:52px;height:52px;border-radius:26px">${ico('back',20,'#241C4E',2.8)}</button>
       <div class="glass" style="border-radius:22px;padding:8px 18px"><h1 style="font-size:26px">Meine Stadt</h1></div>
-      <div class="glass" style="border-radius:16px;padding:8px 14px;font-size:14px;font-weight:700;color:#3F3558">${S.city.length} von ${SLOTS.length} Plätzen bebaut${inRound ? '. Neue Projekte erscheinen nach der Auswertung.' : ''}</div>
+      <div class="glass" style="border-radius:16px;padding:8px 14px;font-size:14px;font-weight:700;color:#3F3558">${S.city.length} ${S.city.length === 1 ? 'Projekt' : 'Projekte'} umgesetzt</div>
     </div>
-    <div class="glass" style="position:absolute;right:20px;top:20px;width:330px;padding:16px 18px;display:flex;flex-direction:column;gap:9px">
+    <div class="wall" style="position:absolute;left:20px;top:92px;right:370px;bottom:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px">${cols}</div>
+    <div class="glass stprof" style="position:absolute;right:20px;top:92px;width:330px;padding:16px 18px;display:flex;flex-direction:column;gap:9px">
       <span class="kick" style="color:#5B4E6E">Dein Stadtprofil bisher</span>
       <span style="font:600 22px Outfit,sans-serif">${profil(S.vals).title}</span>
       ${mrow('lq')}${mrow('v')}${mrow('n')}
+      <div class="wleg" style="height:1px;background:rgba(91,78,110,.15);margin:4px 0"></div>
+      <div class="wleg" style="display:flex;flex-direction:column;gap:6px;font-size:12px;font-weight:700;color:#5B4E6E">
+        <span style="display:flex;align-items:center;gap:8px"><i style="width:12px;height:12px;border-radius:4px;background:#00874B"></i>Voller Erfolg</span>
+        <span style="display:flex;align-items:center;gap:8px"><i style="width:12px;height:12px;border-radius:4px;background:#2B6CB0"></i>Erfolg</span>
+        <span style="display:flex;align-items:center;gap:8px"><i style="width:12px;height:12px;border-radius:4px;background:#E60028"></i>Ging schief</span>
+      </div>
     </div></div>`;
   document.getElementById('b-back').onclick = () => go(S.ret || 'overview');
-  cityPop();
+  S.seenCity = S.city.length; save();
+  document.querySelectorAll('.wnew').forEach((t, i) => { t.style.opacity = 0; setTimeout(() => { t.style.opacity = 1; sfx('plop'); anim(t, [{ transform:'translateY(-40px) scale(.85)', opacity:0 }, { transform:'translateY(4px) scale(1.03)', opacity:1, offset:.6 }, { transform:'none' }], { duration:560, easing:'ease-out' }); }, 400 + i*450); });
+};
+
+/* 12 Zeitung "Dein Stand": Feedback nach jeder Runde (Texte Platzhalter von Claude) */
+const ZH = {
+  p1:'Hauptplatz seit Monaten Baustelle', p2:'Bot schickt Hunderte vor verschlossenes Amt', p3:'Tonni räumt auf: ein Drittel weniger Restmüll',
+  p4:'Linie 3 spricht jetzt zwölf Sprachen', p5:'Warteliste beim Töpferkurs', p6:'Haushalte sparen ein ganzes Viertel Strom',
+  p7:'Wer spricht da eigentlich?', p8:'Azubi-Jahrgang: fast nur junge Männer', p9:'E-Bikes tanken jetzt Mittagssonne',
+  p10:'Plötzlich echte Quellen in Referaten', p11:'Stromausfälle 30 Minuten kürzer', p12:'Sturm verwirrt Netz-KI, halbe Viertel dunkel',
+  p13:'Server heizen 3.000 Wohnungen', p14:'Stadtwerke-Bot ohne Herz', p15:'37 Lecks gefunden, bevor die Straße einbricht'
+};
+// Leistungs-Feedback: 5 Stufen je Runde [Schlagzeile Rückblick, Unterzeile, Henrik-Satz in der Rundenbilanz]
+// top = voller Erfolg dabei, keine Falle · good = keine Falle, voller Erfolg verpasst · mixed = Falle plus guter Pitch · bad = nur Falle oder ein Wert rot · none = nichts gefördert
+const TONE = {
+  start:['Neu in der Zukunftsjury: [Name]', 'Wer bekommt das Geld? Ganz NovaPolis schaut gespannt zu, welche KI-Ideen die neue Jury fördert.']
+};
+const TIERS = {
+  1:{
+    top:['[Name] trifft ins Schwarze', 'Die Jury hat genau hingehört. Was gefördert wurde, funktioniert, und die Leute merken es im Alltag.', 'Stark, [Name]. Du hast die beste Idee der Runde erkannt und dich von keinem schönen Versprechen blenden lassen.'],
+    good:['Solider Start für [Name]', 'Die geförderten Ideen laufen. Ganz vorne war die Jury diesmal aber nicht: Eine Idee hätte noch mehr gebracht.', 'Gut, [Name], nichts ist schiefgegangen. Da war aber noch mehr drin. Schau dir an, welche Idee du verpasst hast.'],
+    mixed:['Licht und Schatten für [Name]', 'Eine Idee läuft gut, eine andere sorgt für Ärger. In NovaPolis wird diskutiert.', 'Halb gut, [Name]. Eine Idee hat nur sicher geklungen. Bei KI lohnt sich immer die Frage: Woher weiß sie das?'],
+    bad:['Druck auf [Name]: Wer hat das entschieden?', 'Das Geförderte ist schiefgegangen. Im sozialen Netzwerk Pulse wird über die Jury gelästert.', 'Das war nichts, [Name]. Kein Drama, dafür ist die erste Runde da. Lies dir die Lernpunkte genau durch.'],
+    none:['Stillstand: [Name] traut sich nichts', 'Keine einzige Idee gefördert. Die Stadt tritt auf der Stelle.', 'Nichts fördern ist auch eine Entscheidung, [Name]. Aber eine teure: Die guten Ideen fehlen der Stadt jetzt.']
+  },
+  2:{
+    top:['[Name] macht NovaPolis klüger', 'Die geförderten Ideen gehen sorgsam mit Daten um und wirken. Die Leute vertrauen der Jury.', 'Klasse, [Name]. Du hast gefragt, wo die Daten landen und wer dahintersteckt. Genau darauf kommt es an.'],
+    good:['[Name] bleibt auf Kurs', 'Nichts ist schiefgegangen, die Projekte laufen. Die stärkste Idee der Runde blieb aber liegen.', 'Ordentlich, [Name]. Kein Fehlgriff, aber da war noch mehr drin. Schau dir an, welche Idee besonders stark gewesen wäre.'],
+    mixed:['Gemischte Bilanz für [Name]', 'Gute Projekte, aber auch eins, bei dem etwas nicht echt war. Das Vertrauen bröckelt.', 'Teils, teils, [Name]. Eine Idee hatte einen Haken, den man finden konnte. Frag immer: Wer steckt dahinter, und ist das echt?'],
+    bad:['Vertrauenskrise: [Name] in der Kritik', 'Die Jury hat einer Idee vertraut, die das nicht verdient hat. NovaPolis ist verärgert.', 'Autsch, [Name]. In dieser Runde ging es um Vertrauen, und genau das hat gelitten. Die Lernpunkte zeigen dir, woran man es erkennt.'],
+    none:['Jury auf Tauchstation: [Name] fördert nichts', 'Wieder keine Entscheidung. Die Leute fragen sich, wofür es die Jury gibt.', 'Gar nichts zu fördern schützt vor Fehlern, [Name], aber nicht vor Stillstand. Trau dich, die guten Ideen gibt es.']
+  },
+  3:{
+    top:['Meisterstück: [Name] bringt KI in die Arbeit', 'Die geförderten Projekte helfen den Teams der Stadt, und das letzte Wort bleibt beim Menschen.', 'Ausgezeichnet, [Name]. Du hast erkannt, wo KI hilft und wo ein Mensch entscheiden muss. Das ist der Kern.'],
+    good:['[Name] liefert solide ab', 'Die Projekte laufen ohne Pannen. Den größten Gewinn für die Stadt hat die Jury aber liegen gelassen.', 'Gut gemacht, [Name], nichts ist schiefgegangen. Eine Idee hätte aber noch mehr gebracht. Schau sie dir an.'],
+    mixed:['Gute Ideen, ein gefährlicher Fehler', 'Vieles läuft, aber bei einem Projekt konnte kein Mensch mehr eingreifen. Das hat sich gerächt.', 'Fast, [Name]. Gute Wahl dabei, aber eine KI durfte ganz allein entscheiden. Bei Strom und Wasser muss ein Mensch eingreifen können.'],
+    bad:['Blackout-Bilanz: [Name] unter Druck', 'Die geförderte KI hat ohne Aufsicht entschieden und ist gescheitert. Ganz NovaPolis spricht darüber.', 'Das ist schiefgegangen, [Name]. Bei Wichtigem muss ein Mensch das letzte Wort haben. Das ist der wichtigste Lernpunkt des Spiels.'],
+    none:['Finale ohne Entscheidung: [Name] passt', 'Kein Projekt gefördert. Die Teams der Stadt arbeiten weiter wie bisher.', 'Nichts gefördert, [Name]. Dabei hätten gute Ideen den Leuten die Arbeit leichter gemacht. Trau dich beim nächsten Mal.']
+  }
+};
+function tierOf(z, red){
+  if (!z.length) return 'none';
+  const traps = z.filter(p => psum(p) <= 0).length, good = z.length - traps;
+  if (red.length || !good) return 'bad';
+  if (traps) return 'mixed';
+  return z.some(p => psum(p) >= 2) ? 'top' : 'good';
+}
+const toneOf = e => (TIERS[e.r] || TIERS[1])[e.tone] || TIERS[1].good;
+const psum = p => p.vals.lq + p.vals.v + p.vals.n;
+const firstSent = t => (t.match(/^.*?[.!?](\s|$)/) || [t])[0].trim();
+const zust = v => Math.round((v.lq + v.v + v.n) / 30 * 100);
+function makeEdition(){
+  const ps = RD().pitches, z = ps.filter(p => S.dec[p.id] === 'zusage'), a = ps.filter(p => S.dec[p.id] !== 'zusage');
+  const red = ['lq','v','n'].filter(k => S.vals[k] <= 3);
+  const tone = tierOf(z, red);
+  return { r:S.round, from:Object.assign({}, S.start), to:Object.assign({}, S.vals), z:z.map(p => p.id), a:a.map(p => p.id), tone, red };
+}
+function edHTML(e, mode){
+  const me = meSp(), first = !e;
+  const to = first ? S.vals : e.to, from = first ? S.vals : e.from;
+  const tone = first ? TONE.start : toneOf(e);
+  const sub = !first && e.red && e.red.length ? D.red[e.red[0]].head : tone[1];
+  const zf = zust(from), zt = zust(to), zd = zt - zf;
+  const art = id => { const p = P(id), [vt, vc] = verdict(p.vals);
+    return `<div class="rise zart" style="display:flex;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid #E4DCCF">
+      <div style="width:84px;height:72px;flex:none;display:flex;align-items:center;justify-content:center;border-radius:12px;background:#F3ECE0"><img src="${IMG+p.obj}" alt="" style="max-width:76px;max-height:66px;object-fit:contain"></div>
+      <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:3px">
+        <span style="font:800 10.5px Nunito,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:${vc}">${vt} · ${esc(p.title)}</span>
+        <b style="font:700 19px Outfit,sans-serif;line-height:1.15;color:#241C4E">${ZH[id] || esc(p.title)}</b>
+        <span style="font-size:13.5px;font-weight:700;line-height:1.3;color:#5B4E6E">${psum(p) > 0 ? firstSent(p.ausw.zusage) : firstSent(p.ausw.zusage.slice(firstSent(p.ausw.zusage).length).trim() || p.ausw.zusage)}</span></div>
+      <div style="display:flex;flex-direction:column;gap:4px;flex:none">${chip('lq',p.vals.lq)}${chip('v',p.vals.v)}${chip('n',p.vals.n)}</div></div>`; };
+  const missed = first ? [] : e.a.map(P).filter(p => psum(p) >= 2), dodged = first ? [] : e.a.map(P).filter(p => psum(p) <= 0);
+  const vrow = k => { const d = to[k] - from[k];
+    return `<div style="display:grid;grid-template-columns:26px 1fr auto 44px;align-items:center;gap:8px;font-size:13px;font-weight:800">${vbadge(k,26)}<span>${VAL[k][0]}</span>${segs(to[k],9,16,2)}<b style="font:600 15px Outfit,sans-serif;text-align:right;color:${d > 0 ? '#00874B' : d < 0 ? '#E60028' : '#241C4E'}">${to[k]}${d ? `<small style="font-size:11px"> ${d > 0 ? '▲' : '▼'}</small>` : ''}</b></div>`; };
+  const right = first
+    ? `<div style="display:flex;flex-direction:column;gap:12px;padding-top:6px">
+        <span class="kick" style="color:#5B4E6E">So funktioniert die Jury</span>
+        ${[['Vier Ideen pro Runde','Hör dir die Pitches an und stell kluge Fragen.'],['Begrenztes Budget','Du kannst nicht alles fördern. Entscheide, was dir wichtig ist.'],['Diese Zeitung berichtet','Nach jeder Runde liest du hier, was aus deinen Entscheidungen wurde.']].map(([h,t]) => `<div style="padding:10px 0;border-bottom:1px solid #E4DCCF"><b style="font:700 19px Outfit,sans-serif;color:#241C4E">${h}</b><p style="font-size:14px;font-weight:700;color:#5B4E6E;margin-top:2px">${t}</p></div>`).join('')}</div>`
+    : `<div style="display:flex;flex-direction:column;min-height:0">
+        <span class="kick" style="color:#5B4E6E">Was aus deinen Projekten wurde</span>
+        ${(S.ed || []).filter(x => x.r <= e.r).reverse().map((x, xi) => `<span class="zrnd" style="display:block;margin-top:${xi ? 16 : 8}px;padding-bottom:4px;border-bottom:2px solid #241C4E;font:800 12px Nunito,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:${xi ? '#8E8A99' : '#B40055'}">Runde ${x.r}${xi ? '' : ' · neu'}</span>` + (x.z.length ? x.z.map(art).join('') : `<p style="font:700 16px Outfit,sans-serif;color:#8E8A99;padding:10px 0">In dieser Runde wurde nichts gebaut.</p>`)).join('')}
+        ${missed.length || dodged.length ? `<div style="display:flex;flex-direction:column;gap:6px;margin-top:12px;padding:12px 14px;border-radius:12px;background:#F3ECE0">
+          ${missed.map(p => `<span style="font-size:13.5px;font-weight:700;color:#4A405F"><b style="color:#C77700">Verpasst: ${esc(p.title)}.</b> ${firstSent(p.ausw.absage)}</span>`).join('')}
+          ${dodged.map(p => `<span style="font-size:13.5px;font-weight:700;color:#4A405F"><b style="color:#00874B">Gut abgelehnt: ${esc(p.title)}.</b> ${firstSent(p.ausw.absage)}</span>`).join('')}</div>` : ''}
+      </div>`;
+  return `<div class="np zpage" style="width:${PORT ? 'auto;flex:1;overflow-y:auto!important' : '1120px'};display:flex;flex-direction:column;gap:12px;padding:16px 26px 18px;border-radius:10px;background:#FBF7EF;box-shadow:0 22px 50px rgba(36,28,78,.35);overflow:hidden">
+      <div class="nmast" style="display:flex;align-items:center;gap:14px;border-bottom:3px double #241C4E;padding-bottom:8px">
+        ${mode === 'view' ? `<button class="ib" id="b-back" aria-label="Zurück">${ico('back',18,'#241C4E',2.8)}</button>` : ''}
+        <span style="font:800 40px Outfit,sans-serif;letter-spacing:-.01em;line-height:1">Nova<span style="color:#B40055">News</span></span>
+        <span style="font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#5B4E6E">${first ? 'Startausgabe' : `Ausgabe nach Runde ${e.r}`}</span>
+        <span class="zstand" style="margin-left:auto;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#B40055">Rückblick</span>
+      </div>
+      <div class="zbody" style="flex:1;display:flex;gap:22px;min-height:0">
+        <div class="zlead" style="width:440px;flex:none;display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;gap:14px;align-items:center">
+            <img src="${IMG+me.av}" alt="" style="width:92px;height:92px;border-radius:46px;object-fit:cover;background:${me.bg};border:4px solid #FFFFFF;box-shadow:0 8px 18px rgba(70,30,90,.2);flex:none">
+            <span class="kick" style="color:#B40055">Titelthema</span></div>
+          <h2 style="font:800 ${PORT ? 26 : 34}px Outfit,sans-serif;line-height:1.05;color:#241C4E">${nm(tone[0])}</h2>
+          <p style="font-size:16px;font-weight:700;line-height:1.4;color:#4A405F">${nm(sub)}</p>
+          <div style="display:flex;flex-direction:column;gap:9px;padding:14px 16px;border-radius:14px;background:#FFFFFF;box-shadow:0 4px 12px rgba(70,30,90,.08)">
+            <div style="display:flex;align-items:baseline;gap:10px"><span class="kick" style="color:#5B4E6E">Zustimmung in NovaPolis</span>
+              <b class="zpct" style="margin-left:auto;font:800 30px Outfit,sans-serif;color:${zt >= 60 ? '#00874B' : zt >= 45 ? '#C77700' : '#E60028'}">${zt}%</b>
+              ${zd ? `<span style="font:800 14px Outfit,sans-serif;color:${zd > 0 ? '#00874B' : '#E60028'}">${zd > 0 ? '▲ +' + zd : '▼ ' + zd}</span>` : ''}</div>
+            <div style="height:10px;border-radius:5px;background:#EEE8F2;overflow:hidden"><div class="zbar" style="height:100%;width:${zt}%;border-radius:5px;background:linear-gradient(90deg,#B40055,#E0368F)"></div></div>
+            ${vrow('lq')}${vrow('v')}${vrow('n')}
+          </div>
+        </div>
+        <div style="flex:1;min-width:0;display:flex;flex-direction:column;border-left:1px solid #E4DCCF;padding-left:22px;overflow-y:auto">${right}</div>
+      </div>
+      ${mode === 'flow' ? `<div style="display:flex;justify-content:flex-end"><button class="btn btn-p btn-sm" id="b-next">Weiter: Das nimmst du mit${ico('next',18,'#FFFFFF',2.8)}</button></div>` : ''}
+    </div>`;
+}
+function startAusw(){
+  S.phase = 'over'; S.aStep = 0; S.applied = {}; S.start = Object.assign({}, S.vals);
+  save(); go('ausw');
+}
+R.zeitung = () => {
+  const e = S.ed[S.ed.length - 1];
+  $st.innerHTML = `<div class="scr" style="display:flex;flex-direction:column">${bg('H03.jpg',6)}
+    <div style="position:relative;flex:1;display:flex;justify-content:center;padding:14px;min-height:0">${edHTML(e, 'flow')}</div></div>`;
+  sfx('whoosh');
+  const pg = $st.querySelector('.zpage');
+  anim(pg, [{ transform:'rotate(-8deg) scale(.4)', opacity:0 }, { transform:'rotate(2deg) scale(1.03)', opacity:1, offset:.7 }, { transform:'none' }], { duration: 750, easing:'cubic-bezier(.2,1.1,.4,1)' });
+  setTimeout(() => tusch(), 600);
+  document.getElementById('b-next').onclick = () => { sfx('tap'); go('lernliste'); };
+};
+R.stand = () => {
+  const e = (S.ed || [])[(S.ed || []).length - 1];
+  $st.innerHTML = `<div class="scr" style="display:flex;flex-direction:column">${bg('H03.jpg',6)}${S.phase === 'round' ? topbar('over') : ''}
+    <div style="position:relative;flex:1;display:flex;justify-content:center;padding:${S.phase === 'round' ? '4px' : '14px'} 14px 14px;min-height:0">${edHTML(e, 'view')}</div></div>`;
+  if (S.phase === 'round') updTop();
+  document.getElementById('b-back').onclick = () => go(S.ret || 'overview');
+};
+R.lernliste = () => {
+  S.phase = 'done';
+  const ps = RD().pitches, last = S.round >= 3, e = S.ed[S.ed.length - 1];
+  const reds = (e.red || []).map(k => henrikCard(D.red[k].tip)).join('');
+  const card = (p, i) => { const z = S.dec[p.id] === 'zusage';
+    const extra = p.ausw.extra && S.flags[p.ausw.extra.flag] ? `<span style="font-size:13px;font-weight:700;color:#004BA0;margin-top:4px">${p.ausw.extra.t}</span>` : '';
+    return `<div class="card rise" style="animation-delay:${.1 + i*.08}s;display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:20px">
+      <img src="${IMG+p.fig}_h.webp" alt="" style="width:52px;height:52px;border-radius:26px;flex:none;object-fit:cover;background:${p.avBg || '#F3ECE0'};border:3px solid #FFFFFF;box-shadow:0 4px 10px rgba(70,30,90,.15)">
+      <div style="flex:1;display:flex;flex-direction:column;gap:4px"><div style="display:flex;align-items:center;gap:8px"><b style="font:700 17px Outfit,sans-serif">${esc(p.title)}</b>${z ? `<span class="tag" style="background:#00874B;color:#FFFFFF;height:22px;font-size:10px">Zusage</span>` : `<span class="tag" style="background:#241C4E;color:#FFFFFF;height:22px;font-size:10px">Absage</span>`}</div>
+        <p style="font-size:15px;line-height:1.45">${p.ausw.lern}</p>${extra}</div></div>`; };
+  $st.innerHTML = `<div class="scr">${bg('H03.jpg',8)}
+    <div class="glass bpanel" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:900px;max-height:790px;padding:24px 30px;display:flex;flex-direction:column;gap:12px;border-radius:34px;overflow-y:auto">
+      <div style="display:flex;align-items:center;gap:14px"><img src="${IMG+D.henrik.head2}" alt="" style="width:64px;height:64px;border-radius:32px;object-fit:cover;background:#DCE9F7;border:3px solid #FFFFFF;box-shadow:0 6px 14px rgba(70,30,90,.18)">
+        <div><span class="kick">Runde ${S.round} · Henrik</span><h1 style="font-size:32px">Das nimmst du mit</h1></div></div>
+      ${reds}
+      ${ps.map(card).join('')}
+      <div class="bbtns" style="display:flex;gap:14px;margin-top:4px">
+        <button class="btn btn-s" id="b-stand" style="flex:1;font-size:17px">${ico('news')}Zur Zeitung</button>
+        <button class="btn btn-p" id="b-next" style="flex:1;font-size:17px">${last ? 'Zum Abschluss' : 'Weiter zur nächsten Runde'}${ico('next',18,'#FFFFFF',2.8)}</button></div>
+    </div></div>`;
+  document.getElementById('b-stand').onclick = () => { S.ret = 'lernliste'; go('stand'); };
+  document.getElementById('b-next').onclick = () => {
+    if (last) return go('abschluss');
+    S.round++; S.phase = 'pre'; S.aStep = 0; S.applied = {};
+    save(); roundZoom(() => go('lern'));
+  };
 };
 
 /* 12 Auswertung */
+// Wer in einer Runde gar nichts fördert, bringt die Stadt nicht weiter (schließt die Lücke „alles ablehnen = geschafft“)
+const NONE_VALS = { lq:-1, v:-1, n:-1 };
+const NONE_TXT = 'Du hast keine einzige Idee gefördert. Sicher ist sicher, oder? Aber die Stadt tritt auf der Stelle, und die Leute merken das. Auch gute Ideen abzulehnen hat einen Preis.';
 function slides(){
   const ps = RD().pitches;
   const z = ps.filter(p => S.dec[p.id] === 'zusage'), a = ps.filter(p => S.dec[p.id] !== 'zusage');
   const l = [{ t:'intro' }];
   z.forEach(p => l.push({ t:'z', p }));
+  if (!z.length) l.push({ t:'none' });
   if (a.length) { l.push({ t:'trans' }); a.forEach(p => l.push({ t:'a', p })); }
   return l;
-}
-function startAusw(){
-  S.phase = 'over'; S.aStep = 0; S.applied = {}; S.start = Object.assign({}, S.vals);
-  go('ausw');
 }
 const sign = d => d > 0 ? '+' + d : d < 0 ? '−' + Math.abs(d) : '±0';
 function deltas(vals, would){
@@ -1853,30 +2365,45 @@ R.ausw = () => {
     ['lq','v','n'].forEach(k => S.vals[k] = clamp(S.vals[k] + s.p.vals[k])); S.applied[s.p.id] = true;
     if (!S.city.includes(s.p.id)) S.city.push(s.p.id);
   }
-  const head = `<div style="height:76px;box-sizing:border-box;padding:10px 14px 8px;flex:none;position:relative"><div class="glass" style="height:58px;border-radius:22px;display:flex;align-items:center;gap:16px;padding:0 18px 0 6px">
+  if (s.t === 'none' && !S.applied.__none) {
+    prev = Object.assign({}, S.vals);
+    ['lq','v','n'].forEach(k => S.vals[k] = clamp(S.vals[k] + NONE_VALS[k])); S.applied.__none = true;
+  }
+  const head = `<div class="tbar" style="height:76px;box-sizing:border-box;padding:10px 14px 8px;flex:none;position:relative"><div class="glass tbglass" style="height:58px;border-radius:22px;display:flex;align-items:center;gap:16px;padding:0 18px 0 6px">
       <button class="ib" data-act="pause" aria-label="Pause">${ico('pause',18,'#241C4E',2.8)}</button>
       <span class="kick">Auswertung · Runde ${S.round}</span>
-      <div style="flex:1;display:flex;gap:18px;justify-content:center">${['lq','v','n'].map(k => `<div style="display:flex;align-items:center;gap:8px">${vbadge(k)}<div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:10px;font-weight:800;letter-spacing:.08em;color:#5B4E6E">${VAL[k][0].toUpperCase()}</span><div id="seg-${k}">${segs(prev ? prev[k] : S.vals[k])}</div></div></div>`).join('')}</div>
-      <span style="font-size:13px;font-weight:800;color:#5B4E6E">${S.aStep+1} / ${L.length}</span></div></div>`;
+      <div class="awerte" style="flex:1;display:flex;gap:18px;justify-content:center">${['lq','v','n'].map(k => `<div style="display:flex;align-items:center;gap:8px">${vbadge(k)}<div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:10px;font-weight:800;letter-spacing:.08em;color:#5B4E6E">${VAL[k][0].toUpperCase()}</span><div id="seg-${k}">${segs(prev ? prev[k] : S.vals[k])}</div></div></div>`).join('')}</div>
+      <span class="astep" style="font-size:13px;font-weight:800;color:#5B4E6E">${S.aStep+1} / ${L.length}</span></div></div>`;
   if (prev) setTimeout(() => valAnim(prev, Object.assign({}, S.vals)), 700);
   let body;
   if (s.t === 'intro') {
-    $st.innerHTML = `<div class="scr" style="overflow:hidden"><div class="zoomin" style="position:absolute;top:0;right:0;bottom:0;left:0"><img class="scene" src="${IMG}H04.jpg" alt="">${cityObjs()}</div>
-      <div style="position:absolute;left:0;right:0;top:28px;display:flex;justify-content:center"><div class="glass rise" style="padding:12px 34px 14px;border-radius:28px;text-align:center;background:rgba(255,251,247,.9);animation-delay:.9s">
-        <span class="kick">Auswertung · Runde ${S.round}</span><h1 style="font-size:46px;line-height:1.05">Was daraus wurde</h1></div></div>
-      <div class="glass rise" style="position:absolute;left:24px;bottom:24px;width:600px;padding:16px 18px;display:flex;gap:14px;align-items:center;border-radius:26px;background:rgba(255,251,247,.94);animation-delay:1.6s">
-        <img src="${IMG+D.henrik.head2}" alt="" style="width:64px;height:64px;border-radius:32px;flex:none;object-fit:cover;background:#DCE9F7;border:3px solid #FFFFFF;box-shadow:0 6px 14px rgba(70,30,90,.18)">
-        <p style="flex:1;font:600 19px Outfit,sans-serif;line-height:1.3">Das ist deine Stadt. Lass uns schauen, was aus deinen Entscheidungen geworden ist.</p>
-        <button class="btn btn-p btn-sm" id="b-next">Los${ico('next',18,'#FFFFFF',2.8)}</button></div></div>`;
+    $st.innerHTML = `<div class="scr" style="overflow:hidden">${bg('H03.jpg',8)}
+      <div style="position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center"><div class="np zintro" style="width:${PORT ? SW - 40 : 760}px;padding:26px 34px 30px;border-radius:10px;background:#FBF7EF;box-shadow:0 22px 50px rgba(36,28,78,.35);display:flex;flex-direction:column;gap:12px;align-items:center;text-align:center">
+        <span class="kick" style="color:#5B4E6E">Auswertung · Runde ${S.round}</span>
+        <h1 style="font-size:${PORT ? 34 : 50}px;line-height:1.05">Was daraus wurde</h1>
+        <div style="display:flex;gap:14px;align-items:center;margin-top:8px;text-align:left">
+          <img src="${IMG+D.henrik.head2}" alt="" style="width:60px;height:60px;border-radius:30px;flex:none;object-fit:cover;background:#DCE9F7;border:3px solid #FFFFFF;box-shadow:0 6px 14px rgba(70,30,90,.18)">
+          <p style="font:600 18px Outfit,sans-serif;line-height:1.3">${nm('Die Entscheidungen sind gefallen, [Name]. Schauen wir uns an, was daraus geworden ist.')}</p></div>
+        <button class="btn btn-p btn-sm" id="b-next" style="margin-top:6px">Los${ico('next',18,'#FFFFFF',2.8)}</button></div></div></div>`;
+    anim($st.querySelector('.zintro'), [{ transform:'rotate(-10deg) scale(.3)', opacity:0 }, { transform:'rotate(2deg) scale(1.04)', opacity:1, offset:.7 }, { transform:'none' }], { duration: 750, easing:'cubic-bezier(.2,1.1,.4,1)' });
     sfx('whoosh');
     document.getElementById('b-next').onclick = () => { S.aStep++; save(); go('ausw'); };
     return;
   }
-  if (s.t === 'trans') {
-    const txt = 'Und jetzt die Ideen, die du abgelehnt hast. Was wäre passiert?';
-    body = `<div style="position:relative;flex:1;display:flex;gap:16px;padding:4px 16px 16px;min-height:0">
+  if (s.t === 'none') {
+    body = `<div class="prow" style="position:relative;flex:1;display:flex;gap:16px;padding:4px 16px 16px;min-height:0">
       ${stageFig(D.henrik.pose, D.henrik.name, D.henrik.sub, 420, D.henrik.accent)}
-      <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:24px;padding-right:30px">
+      <div class="atxt" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:20px;padding-right:30px">
+        <span class="kick">Keine Zusage in dieser Runde</span>
+        <div class="glass" style="padding:28px 32px;border-radius:30px;background:rgba(255,251,247,.9);display:flex;flex-direction:column;gap:16px"><p style="font:600 28px Outfit,sans-serif;line-height:1.3">${NONE_TXT}</p>
+          <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;font-weight:800;color:#5B4E6E">Wirkung auf deine Stadt</span>${deltas(NONE_VALS)}</div></div>
+        <div><button class="btn btn-p" id="b-next">Weiter${ico('next',18,'#FFFFFF',2.8)}</button></div>
+      </div></div>`;
+  } else if (s.t === 'trans') {
+    const txt = 'Und jetzt die Ideen, die du abgelehnt hast. Was wäre passiert?';
+    body = `<div class="prow" style="position:relative;flex:1;display:flex;gap:16px;padding:4px 16px 16px;min-height:0">
+      ${stageFig(D.henrik.pose, D.henrik.name, D.henrik.sub, 420, D.henrik.accent)}
+      <div class="atxt" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:24px;padding-right:30px">
         <span class="kick">Was wäre passiert?</span>
         <div class="glass" style="padding:30px 34px;border-radius:30px;background:rgba(255,251,247,.9)"><p style="font:600 32px Outfit,sans-serif;line-height:1.3">${txt}</p></div>
         <div><button class="btn btn-p" id="b-next">Weiter${ico('next',18,'#FFFFFF',2.8)}</button></div>
@@ -1886,13 +2413,14 @@ R.ausw = () => {
     const sum = p.vals.lq + p.vals.v + p.vals.n;
     const pose = z && p.poses.win ? p.poses.win : sum > 0 ? p.poses.pos : sum < 0 ? p.poses.neg : p.poses.def;
     const extra = p.ausw.extra && S.flags[p.ausw.extra.flag] ? `<div class="ins" style="font-size:15px;box-shadow:0 0 0 2px #004BA0,0 6px 14px rgba(70,30,90,.08)">${ico('shield',22,'#004BA0',2.4)}<span>${p.ausw.extra.t}</span></div>` : '';
-    body = `<div style="position:relative;flex:1;display:flex;gap:16px;padding:4px 16px 16px;min-height:0">
+    body = `<div class="prow" style="position:relative;flex:1;display:flex;gap:16px;padding:4px 16px 16px;min-height:0">
       ${stageFig(pose, p.name, `${p.title} · $ ${nd(p.price)}`, 330, p.accent)}
-      <div class="glass" style="flex:1;padding:26px 30px;display:flex;flex-direction:column;gap:16px;min-height:0;overflow-y:auto">
+      <div class="glass apanel" style="flex:1;padding:26px 30px;display:flex;flex-direction:column;gap:16px;min-height:0;overflow-y:auto">
         <div style="display:flex;align-items:center;gap:12px">
           ${z ? `<span class="tag" style="background:#00874B;color:#FFFFFF">${ico('check',12,'#FFFFFF',3.4)}Zusage</span>` : `<span class="tag" style="background:#241C4E;color:#FFFFFF">Absage</span>`}
-          <span class="kick" style="color:#5B4E6E">${z ? 'Was daraus wurde' : 'Was wäre passiert?'}</span></div>
-        <h2 style="font-size:32px;line-height:1.1">${p.title}</h2>
+          <span class="kick" style="color:#5B4E6E">${z ? esc(p.title) : 'Was wäre passiert?'}</span>
+          ${z ? `<span class="tag" style="margin-left:auto;background:${verdict(p.vals)[2]};color:${verdict(p.vals)[1]}">${verdict(p.vals)[0]}</span>` : `<span class="tag" style="margin-left:auto;background:${noVerdict(p)[2]};color:${noVerdict(p)[1]}">${noVerdict(p)[0]}</span>`}</div>
+        <h2 style="font:800 ${z ? 34 : 32}px Outfit,sans-serif;line-height:1.08;${z ? 'padding-bottom:10px;border-bottom:3px double #241C4E' : ''}">${z ? (ZH[p.id] || p.title) : p.title}</h2>
         <p style="font-size:19px;line-height:1.55;font-weight:600">${z ? p.ausw.zusage : p.ausw.absage}</p>
         <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;font-weight:800;color:#5B4E6E">${z ? 'Wirkung auf deine Stadt' : 'Werte, die es gegeben hätte'}</span>${deltas(p.vals, !z)}</div>
         <div class="card" style="display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:22px;background:#FFFDF7;box-shadow:0 0 0 2px #FAC328,0 10px 22px rgba(70,30,90,.10)">
@@ -1902,7 +2430,7 @@ R.ausw = () => {
         <div style="margin-top:auto;display:flex;justify-content:flex-end"><button class="btn btn-p" id="b-next">Weiter${ico('next',18,'#FFFFFF',2.8)}</button></div>
       </div></div>`;
   }
-  $st.innerHTML = `<div class="scr" style="display:flex;flex-direction:column">${bg('H04.jpg',8)}${head}${body}</div>`;
+  $st.innerHTML = `<div class="scr" style="display:flex;flex-direction:column">${bg('H03.jpg',8)}${head}${body}</div>`;
   document.getElementById('b-next').onclick = () => { S.aStep++; save(); go('ausw'); };
 };
 
@@ -1927,26 +2455,28 @@ const henrikCard = t => `<div class="card" style="display:flex;gap:14px;align-it
     <img src="${IMG+D.henrik.head2}" alt="" style="width:64px;height:64px;border-radius:32px;flex:none;object-fit:cover;background:#DCE9F7;border:3px solid #FFFFFF;box-shadow:0 6px 14px rgba(70,30,90,.18)">
     <div style="display:flex;flex-direction:column;gap:4px"><b style="font:600 16px Outfit,sans-serif">Henrik</b><p style="font-size:17px;line-height:1.45">${t}</p></div></div>`;
 R.bilanz = () => {
-  S.phase = 'done';
+  if (S.phase !== 'done' || !(S.ed || []).some(e => e.r === S.round)) S.ed = (S.ed || []).filter(e => e.r !== S.round).concat([makeEdition()]);
+  S.phase = 'done'; save();
   const z = RD().pitches.filter(p => S.dec[p.id] === 'zusage');
   const used = z.reduce((a,p) => a + p.price, 0);
   const red = ['lq','v','n'].filter(k => S.vals[k] <= 3);
   const down = ['lq','v','n'].some(k => S.vals[k] < S.start[k]);
   const row = k => { const o = S.start[k], n = S.vals[k], d = n - o, c = d > 0 ? '#00874B' : d < 0 ? '#E60028' : '#8E8A99';
     return `<div class="brow" data-k="${k}" style="display:grid;grid-template-columns:34px 150px 1fr 70px 56px;align-items:center;gap:12px">${vbadge(k,34)}<span style="font-weight:800;font-size:16px">${VAL[k][0]}</span><div id="bs-${k}">${segs(o,16,22,3)}</div><span style="font:600 20px Outfit,sans-serif;text-align:right">${o} → <span id="bn-${k}">${o}</span></span><b id="bd-${k}" style="font:600 18px Outfit,sans-serif;color:${c};text-align:right;opacity:0;display:inline-block">${sign(d)}</b></div>`; };
-  const comment = red.length ? '' : (down ? 'Nicht schlecht für den Anfang. Schau dir die Lernpunkte nochmal an, da steckt die Frage drin, die gefehlt hat.' : RD().good);
+  const edNow = (S.ed || []).find(x => x.r === S.round);
+  const comment = nm(toneOf(edNow)[2]);
   const reds = red.map(k => `<div class="card" style="padding:14px 18px;border-radius:20px;box-shadow:0 0 0 2.5px #E60028,0 10px 22px rgba(70,30,90,.10);display:flex;flex-direction:column;gap:4px"><span class="kick" style="color:#E60028">Nova News</span><span style="font:600 19px Outfit,sans-serif;line-height:1.25">${D.red[k].head}</span></div>${henrikCard(D.red[k].tip)}`).join('');
   const last = S.round >= 3;
-  $st.innerHTML = `<div class="scr">${bg('H04.jpg',8)}
-    <div class="glass" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:860px;max-height:780px;padding:28px 34px;display:flex;flex-direction:column;gap:16px;border-radius:34px;overflow-y:auto">
-      <div style="display:flex;align-items:flex-end;justify-content:space-between"><div><span class="kick">Rundenbilanz</span><h1 style="font-size:38px">Runde ${S.round}</h1></div>
+  $st.innerHTML = `<div class="scr">${bg('H03.jpg',8)}
+    <div class="glass bpanel" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:860px;max-height:780px;padding:28px 34px;display:flex;flex-direction:column;gap:16px;border-radius:34px;overflow-y:auto">
+      <div class="bhead" style="display:flex;align-items:flex-end;justify-content:space-between"><div><span class="kick">Rundenbilanz</span><h1 style="font-size:38px">Runde ${S.round}</h1></div>
         <div style="display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;color:#3F3558">${coin(26)}Budget genutzt: <span style="font:600 20px Outfit,sans-serif;color:#241C4E">${nd(used)} von ${nd(RD().budget)} ND</span></div></div>
-      <div class="card" style="padding:18px 22px;display:flex;flex-direction:column;gap:14px;border-radius:24px">${row('lq')}${row('v')}${row('n')}</div>
-      <div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;font-weight:800;color:#5B4E6E">Neu in deiner Stadt</span>
+      <div class="card bvals" style="padding:18px 22px;display:flex;flex-direction:column;gap:14px;border-radius:24px">${row('lq')}${row('v')}${row('n')}</div>
+      <div class="bneu" style="display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;font-weight:800;color:#5B4E6E">Neu in deiner Stadt</span>
         <div style="display:flex;gap:8px;flex-wrap:wrap">${z.length ? z.map(p => `<span class="tag" style="background:#FFFFFF;color:#241C4E;height:32px;font-size:12px;box-shadow:0 2px 6px rgba(70,30,90,.12)"><span style="width:8px;height:8px;border-radius:4px;background:${p.accent}"></span>${p.stadt}</span>`).join('') : '<span style="font-size:15px;font-weight:700;color:#5B4E6E">Diesmal nichts.</span>'}</div></div>
-      ${comment ? henrikCard(comment) : reds}
-      <div style="display:flex;gap:14px;margin-top:4px">
-        <button class="btn btn-s" id="b-stadt" style="flex:1;font-size:18px">${ico('city')}Meine Stadt ansehen</button>
+      ${henrikCard(comment)}${reds}
+      <div class="bbtns" style="display:flex;gap:14px;margin-top:4px">
+        <button class="btn btn-s" id="b-stadt" style="flex:1;font-size:18px">${ico('news')}Rückblick ansehen</button>
         <button class="btn btn-p" id="b-next" style="flex:1;font-size:18px">${last ? 'Zum Abschluss' : 'Weiter zur nächsten Runde'}${ico('next',18,'#FFFFFF',2.8)}</button></div>
     </div></div>`;
   // Werte nacheinander hoch- oder runterzählen
@@ -1961,7 +2491,7 @@ R.bilanz = () => {
     setTimeout(() => { const b = document.getElementById('bd-'+k); if (!b) return; b.style.opacity = 1; anim(b, [{ transform:'scale(2.2)', opacity:0 }, { transform:'scale(1)', opacity:1 }], { duration: 380, easing:'cubic-bezier(.2,1.4,.4,1)' }); if (!d) sfx('tap'); }, tdel + st*230 + 60);
     tdel += st*230 + 420;
   });
-  document.getElementById('b-stadt').onclick = () => { S.ret = 'bilanz'; go('stadt'); };
+  document.getElementById('b-stadt').onclick = () => { S.ret = 'bilanz'; go('stand'); };
   document.getElementById('b-next').onclick = () => {
     if (last) return go('abschluss');
     S.round++; S.phase = 'pre'; S.aStep = 0; S.applied = {};
@@ -2001,13 +2531,13 @@ R.abschluss = async () => {
   S.phase = 'done';
   $st.innerHTML = `<div class="scr" style="background:#241C4E"></div>`;
   const ok = await cine([
-    { s:'stadt', kb:[[0,0,1.02],[0,-30,1.25]], line: nm('Das war’s, [Name]. Drei Runden, fünfzehn Ideen und jede Menge kluge Fragen.'), sfx: () => tusch() },
-    { s:'platz', kb:[[0,60,1.6],[0,0,1]], dur:6500, kicker:'Nach drei Runden', title:'Deine Stadt', line:'Schauen wir mal, was für eine Stadt du gebaut hast.', btn:'Zum Stadtprofil',
-      inner: () => cityObjs(),
-      after: L => L.querySelectorAll('.cobj').forEach((c, i) => { anim(c, [{ opacity:0, transform:'translateY(-40px) scale(.8)' }, { opacity:1, transform:'translateY(0) scale(1)' }], { duration: 500, delay: 1200 + i*260, easing:'cubic-bezier(.2,1.4,.4,1)', fill:'both' }); setTimeout(() => sfx('pop'), 1200 + i*260); }) }
+    { s:'stadt', kb:[[0,0,1.02],[0,-30,1.25]], kicker:'Nach drei Runden', title:'Deine Stadt', line: nm('Das war’s, [Name]. Drei Runden, zwölf Ideen und jede Menge kluge Fragen. Schauen wir mal, was für eine Stadt du gebaut hast.'), btn:'Zum Stadtprofil', sfx: () => tusch() },
   ]);
   if (ok) go('finale');
 };
+// Link zur Anmeldeseite der NEW für den KI-Tag (kommt von der NEW). Das Spiel hängt ?quelle=hype-oder-hilfreich an,
+// damit die NEW sieht, wie viele Anmeldungen aus dem Spiel kommen. Leer = Knopf ohne Funktion.
+const NEW_LINK = '';
 const totalPts = () => S.vals.lq + S.vals.v + S.vals.n;
 // Urteile der Expert:innen zum Stadtbild (Texte: Platzhalter von Claude)
 const VERDICT = {
@@ -2022,10 +2552,11 @@ R.finale = () => {
   S.phase = 'done';
   const pr = profil(S.vals);
   const vd = verdicts();
-  $st.innerHTML = `<div class="scr" style="overflow:hidden">${bg('H04.jpg',10)}
-    <div id="fcity" style="position:absolute;left:0;top:0;width:1180px;height:820px;transform-origin:0 50%;border-radius:0;overflow:hidden;box-shadow:0 20px 50px rgba(36,28,78,.3)"><img class="scene" src="${IMG}H04.jpg" alt="">${cityObjs()}</div>
+  const pk = Math.min(SH / 820, SW / 1000), ptop = Math.round((SH - 820*pk) / 2), pend = 10;
+  $st.innerHTML = `<div class="scr" style="overflow:hidden">${bg('H01.jpg',10)}
+    <div id="fcity" style="position:absolute;left:${PORT ? SW/2 - 525*pk : 0}px;top:${PORT ? ptop : 0}px;width:1180px;height:820px;transform-origin:0 ${PORT ? '0' : '50%'};${PORT ? `transform:scale(${pk});` : ''}border-radius:0;overflow:hidden;box-shadow:0 20px 50px rgba(36,28,78,.3)"><img class="scene" src="${IMG}H01.jpg" alt="" style="filter:blur(8px);transform:scale(1.06)"><div style="position:absolute;inset:0;background:rgba(255,246,238,.45)"></div><div style="position:absolute;left:40px;right:40px;top:70px;bottom:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px">${wallCols(4, 99)}</div></div>
     <div class="glass" id="ftitle" style="position:absolute;left:20px;top:20px;border-radius:22px;padding:8px 18px"><span class="kick">Deine Stadt nach drei Runden</span></div>
-    <div id="fpanel" class="glass" style="position:absolute;right:16px;top:16px;bottom:16px;width:356px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px;background:rgba(255,251,247,.95);opacity:0;pointer-events:none">
+    <div id="fpanel" class="glass" style="position:absolute;${PORT ? `left:10px;right:10px;top:${pend + Math.round(820*pk*.62) + 10}px;bottom:10px;overflow-y:auto;box-sizing:border-box;` : 'right:16px;top:16px;bottom:16px;width:356px;'}padding:18px 18px 16px;display:flex;flex-direction:column;gap:10px;background:rgba(255,251,247,.95);opacity:0;pointer-events:none">
       <span class="kick" style="color:#5B4E6E">Dein Stadtprofil</span>
       <div style="display:flex;align-items:baseline;justify-content:space-between;gap:10px"><h1 style="font-size:26px;line-height:1.1">${pr.title}</h1><span style="font:600 20px Outfit,sans-serif;white-space:nowrap">${totalPts()} <span style="font-size:14px;color:#5B4E6E">von 30</span></span></div>
       <span style="font-size:14px;line-height:1.45;color:#3F3558">${pr.text}</span>
@@ -2035,19 +2566,20 @@ R.finale = () => {
         <div style="display:flex;flex-direction:column;gap:3px;min-width:0"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><b style="font:600 15px Outfit,sans-serif">${j.name}</b><span style="font-size:11px;font-weight:800;color:${VAL[j.val][2]}">${j.valName} ${v}/10</span><span class="tag" style="height:20px;font-size:10px;padding:0 8px;background:${MOOD[m][2]};color:${MOOD[m][1]}">${MOOD[m][0]}</span></div>
         <span style="font-size:13.5px;line-height:1.4;color:#3F3558">${t}</span></div></div>`).join('')}
       <div style="flex:1"></div>
-      <div style="display:flex;gap:10px"><button class="btn btn-s btn-sm" id="b-share" style="flex:1;padding:0 12px">${ico('share',18,'#241C4E',2.4)}Teilen</button><button class="btn btn-p btn-sm" id="b-next" style="flex:1.3;padding:0 12px">Weiter${ico('next',18,'#FFFFFF',2.8)}</button></div>
+      <div class="fbtns" style="display:flex;gap:10px"><button class="btn btn-s btn-sm" id="b-share" style="flex:1;padding:0 12px">${ico('share',18,'#241C4E',2.4)}Teilen</button><button class="btn btn-p btn-sm" id="b-next" style="flex:1.3;padding:0 12px">Weiter${ico('next',18,'#FFFFFF',2.8)}</button></div>
     </div>
   </div>`;
   document.getElementById('b-next').onclick = () => go('urkunde');
   document.getElementById('b-share').onclick = () => shareCity();
-  const nNew = S.city.length - (S.seenCity || 0);
-  cityPop();
+  const nNew = 0;
   const my = RUN;
   setTimeout(() => {
     if (my !== RUN) return;
     const c = document.getElementById('fcity'), pn = document.getElementById('fpanel');
     sfx('swoosh');
-    anim(c, [{ transform:'translate(0,0) scale(1)', borderRadius:'0px' }, { transform:'translate(16px,0) scale(.665)', borderRadius:'40px' }], { duration: 900, easing:'cubic-bezier(.5,0,.3,1)', fill:'forwards' });
+    if (PORT) { const x0 = SW/2 - 525*pk, k2 = pk*.62, x1 = SW/2 - 525*k2;
+      anim(c, [{ left:x0+'px', top:ptop+'px', transform:`scale(${pk})`, borderRadius:'0px' }, { left:x1+'px', top:pend+'px', transform:`scale(${k2})`, borderRadius:'60px' }], { duration: 900, easing:'cubic-bezier(.5,0,.3,1)', fill:'forwards' }); }
+    else anim(c, [{ transform:'translate(0,0) scale(1)', borderRadius:'0px' }, { transform:'translate(16px,0) scale(.665)', borderRadius:'40px' }], { duration: 900, easing:'cubic-bezier(.5,0,.3,1)', fill:'forwards' });
     anim(document.getElementById('ftitle'), [{ opacity:1 }, { opacity:0 }], { duration: 300, fill:'forwards' });
     pn.style.pointerEvents = 'auto';
     anim(pn, [{ opacity:0, transform:'translateX(60px)' }, { opacity:1, transform:'none' }], { duration: 600, delay: 500, easing:'cubic-bezier(.2,1.2,.4,1)', fill:'forwards' });
@@ -2064,11 +2596,20 @@ async function shareCity(){
     const W = 1180, H = 1560, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
     const ctx = cv.getContext('2d');
     ctx.fillStyle = '#FFF7F0'; ctx.fillRect(0, 0, W, H);
-    ctx.drawImage(await loadImg(IMG + 'H04.jpg'), 0, 0, 1180, 820);
-    const items = S.city.slice(0, SLOTS.length).map((id, i) => ({ p:P(id), s:SLOTS[i] })).sort((a,b) => a.s.cy - b.s.cy);
-    for (const { p, s } of items) {
-      const ar = OBJAR[p.obj] || 1; let w = s.rx * 2 * .82, h = w / ar; const mh = s.rx * 2.0; if (h > mh) { h = mh; w = h * ar; }
-      ctx.drawImage(await loadImg(IMG + p.obj), s.cx - w/2, s.cy + s.ry*.8 - h, w, h);
+    ctx.save(); ctx.filter = 'blur(10px)'; ctx.drawImage(await loadImg(IMG + 'H01.jpg'), -30, -30, 1240, 880); ctx.restore();
+    ctx.fillStyle = 'rgba(255,246,238,.5)'; ctx.fillRect(0, 0, W, 820);
+    for (let r = 1; r <= 3; r++) {
+      const ids = S.city.filter(id => roundOf(id) === r), cx = 60 + (r-1) * 360;
+      ctx.fillStyle = '#B40055'; ctx.font = '700 20px Outfit, sans-serif'; ctx.textAlign = 'center'; ctx.fillText('RUNDE ' + r, cx + 160, 60); ctx.textAlign = 'left';
+      const n = Math.max(2, ids.length), th = (820 - 100 - (n-1)*16) / n;
+      for (let i = 0; i < ids.length; i++) {
+        const p = P(ids[i]), y = 80 + i * (th + 16), [vt, vc] = verdict(p.vals);
+        ctx.fillStyle = '#FFFFFF'; rrect(ctx, cx, y, 320, th, 24); ctx.fill(); ctx.strokeStyle = vc; ctx.lineWidth = 4; ctx.stroke();
+        const im = await loadImg(IMG + p.obj), ih = th - 70, iw = Math.min(260, ih * (im.width / im.height)), ihh = iw / (im.width / im.height);
+        ctx.drawImage(im, cx + 160 - iw/2, y + 12 + (ih - ihh)/2, iw, ihh);
+        ctx.fillStyle = '#241C4E'; ctx.font = '700 22px Outfit, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(p.title, cx + 160, y + th - 38);
+        ctx.fillStyle = vc; ctx.font = '800 15px Nunito, sans-serif'; ctx.fillText(vt.toUpperCase(), cx + 160, y + th - 14); ctx.textAlign = 'left';
+      }
     }
     const pr = profil(S.vals);
     ctx.fillStyle = '#B40055'; ctx.font = '700 22px Outfit, sans-serif'; ctx.fillText('MEINE STADT IN NOVAPOLIS', 60, 890);
@@ -2105,11 +2646,11 @@ R.urkunde = () => {
   const redTxt = wert.length > 1 ? `Diesmal sind ${wert.slice(0,-1).join(', ')} und ${wert[wert.length-1]} ins Rote gerutscht. Das passiert auch erfahrenen Jurys.` : `Diesmal ist ${wert[0]} ins Rote gerutscht. Das passiert auch erfahrenen Jurys.`;
   const head = ok ? `Geschafft, ${esc(S.name)}!` : `Jury-Einsatz beendet, ${esc(S.name)}!`;
   const sub = ok ? 'Du hast NovaPolis vorangebracht und gezeigt, dass du Hype von hilfreich unterscheiden kannst.' : redTxt + ' Wichtig ist: Du weißt jetzt, wo du nachhaken musst.';
-  $st.innerHTML = `<div class="scr" style="overflow:hidden">${bg('H01.jpg',6)}
+  $st.innerHTML = `<div class="scr" style="overflow:hidden">${bg('H09.jpg',1.5)}
     <div style="position:absolute;top:0;right:0;bottom:0;left:0;background:radial-gradient(circle at 60% 40%,rgba(255,216,102,.35),rgba(255,216,102,0) 60%)"></div>
-    <div style="position:relative;height:100%;display:flex;gap:10px;padding:16px;box-sizing:border-box;align-items:stretch">
+    <div class="urow" style="position:relative;height:100%;display:flex;gap:10px;padding:16px;box-sizing:border-box;align-items:stretch">
       ${stageFig(D.henrik.pose, D.henrik.name, D.henrik.sub, 330, D.henrik.accent)}
-      <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;padding-right:20px">
+      <div class="ucol" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px;padding-right:20px">
         <div class="u-head" style="display:flex;flex-direction:column;gap:6px">
           <span class="kick">${ok ? 'Herzlichen Glückwunsch' : 'Danke für deinen Einsatz'}</span>
           <h1 style="font-size:58px;line-height:1">${head}</h1>
@@ -2117,13 +2658,13 @@ R.urkunde = () => {
         </div>
         <div class="ticket u-ticket" style="width:760px;min-height:262px">
           <span class="notch" style="top:-17px"></span><span class="notch" style="bottom:-17px"></span>
-          <div style="width:243px;flex:none;border-radius:26px 0 0 26px;background:linear-gradient(160deg,#E8479A,#B40055 60%,#8A0042);color:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;box-sizing:border-box;border-right:3px dashed rgba(255,255,255,.6)">
+          <div class="ustub" style="width:243px;flex:none;border-radius:26px 0 0 26px;background:linear-gradient(160deg,#E8479A,#B40055 60%,#8A0042);color:#FFFFFF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:18px;box-sizing:border-box;border-right:3px dashed rgba(255,255,255,.6)">
             <span style="width:86px;height:86px;border-radius:43px;background:linear-gradient(180deg,#FFD866,#E0A200);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -5px 0 rgba(0,0,0,.12),0 8px 16px rgba(80,0,40,.35)">${ico('award',46,'#FFFFFF',2.2)}</span>
             <span style="font:700 15px Outfit,sans-serif;letter-spacing:.22em">EINLADUNG</span>
             <span style="font:600 13px Nunito,sans-serif;opacity:.9;text-align:center">für ${esc(S.name)}</span></div>
           <div style="flex:1;padding:22px 26px;display:flex;flex-direction:column;gap:8px">
             <span class="kick" style="color:#8A5A00">Du gehörst jetzt zur Zukunftsjury</span>
-            <span style="font:700 30px Outfit,sans-serif;line-height:1.1">Du bist eingeladen zum KI-Tag bei der NEW</span>
+            <span class="utt" style="font:700 30px Outfit,sans-serif;line-height:1.1">Du bist eingeladen zum KI-Tag bei der NEW</span>
             <span style="font-size:15px;line-height:1.45;color:#3F3558">In NovaPolis hast du dich bewiesen. Jetzt zeig es in echt: Lerne die Leute kennen, die jeden Tag mit KI für Strom und Wasser sorgen.</span>
             <div style="display:flex;gap:12px;align-items:center;margin-top:6px;flex-wrap:wrap">
               <button class="btn btn-p" id="b-new" style="height:54px;font-size:19px">Platz sichern${ico('next',18,'#FFFFFF',2.8)}</button>
@@ -2131,10 +2672,10 @@ R.urkunde = () => {
           </div>
           <span class="stampx" style="opacity:0">${ok ? 'GESCHAFFT!' : 'DABEI!'}</span>
         </div>
-        <div style="display:flex;gap:12px;align-items:center">
+        <div class="ufoot" style="display:flex;gap:12px;align-items:center">
           <span class="glass" style="border-radius:18px;padding:9px 14px;font-size:14px;font-weight:800;color:#3F3558">${pr.title} · ${totalPts()} von 30 Punkten</span>
           <div style="flex:1"></div>
-          <button class="btn btn-s btn-sm" id="b-stadt">${ico('city')}Meine Stadt</button><button class="btn btn-s btn-sm" id="b-again">${ico('restart',18,'#241C4E',2.4)}Nochmal spielen</button></div>
+          <button class="btn btn-s btn-sm" id="b-stadt">${ico('news')}Rückblick</button><button class="btn btn-s btn-sm" id="b-again">${ico('restart',18,'#241C4E',2.4)}Nochmal spielen</button></div>
       </div></div></div>`;
   const hd = $st.querySelector('.u-head'), tk = $st.querySelector('.u-ticket'), stp = $st.querySelector('.stampx');
   anim(hd, [{ opacity:0, transform:'scale(.7)' }, { opacity:1, transform:'scale(1.05)', offset:.6 }, { opacity:1, transform:'none' }], { duration: 650, delay: 200, easing:'ease-out', fill:'backwards' });
@@ -2142,7 +2683,11 @@ R.urkunde = () => {
   setTimeout(() => { sfx('fanfare'); confetti(ok ? 120 : 50); }, 300);
   setTimeout(() => { sfx('whoosh'); }, 900);
   setTimeout(() => { if (!stp.isConnected) return; stp.style.opacity = 1; sfx('stamp'); anim(stp, [{ transform:'rotate(9deg) scale(2.6)', opacity:0 }, { transform:'rotate(9deg) scale(.92)', opacity:1, offset:.7 }, { transform:'rotate(9deg) scale(1)', opacity:1 }], { duration: 380, easing:'ease-in' }); anim(tk, [{ transform:'none' }, { transform:'translateY(3px)' }, { transform:'none' }], { duration: 160 }); if (ok) setTimeout(() => confetti(60), 200); }, 2000);
-  document.getElementById('b-new').onclick = () => {};
+  document.getElementById('b-new').onclick = () => {
+    if (!NEW_LINK) { sfx('tap'); return; }
+    const u = NEW_LINK + (NEW_LINK.includes('?') ? '&' : '?') + 'quelle=hype-oder-hilfreich';
+    window.open(u, '_blank', 'noopener');
+  };
   document.getElementById('b-stadt').onclick = () => { S.ret = 'urkunde'; go('stadt'); };
   document.getElementById('b-again').onclick = () => { wipe(); S = fresh(); go('start'); };
 };
@@ -2152,6 +2697,8 @@ R.urkunde = () => {
 function preloadRound(n){ ROUNDS[n-1].pitches.forEach(p => Object.values(p.poses).concat([p.fig+'_b.webp', p.fig+'_h.webp', p.obj]).forEach(s => { const i = new Image(); i.src = IMG + s; })); }
 setTimeout(() => { preloadRound(1); setTimeout(() => { preloadRound(2); preloadRound(3); }, 4000); }, 1500);
 
+if (/[?&]debug\b/.test(location.search)) window.__hoh = { st: () => S, go, save, sortGame, henrikLayout, juryModal: () => juryModal(), startAusw };
+fit();
 go('start');
 })();
 </script>
