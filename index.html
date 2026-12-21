@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Hype oder Hilfreich</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="icon" type="image/png" href="img/icon-192.png">
+<meta name="apple-mobile-web-app-title" content="KI-Jury">
+<meta name="application-name" content="KI-Jury">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#FFF4EC">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 :root{--ink:#241C4E;--beere:#B40055;--muted:#5B4E6E;--page:#1E1638}
@@ -668,7 +676,7 @@ function fit(){
   document.body.classList.toggle('short', port && SH < 700);
   document.documentElement.style.setProperty('--sh', SH + 'px');
   if (port) { let pr = document.getElementById('sabprobe'); if (!pr) { pr = document.createElement('div'); pr.id = 'sabprobe'; pr.style.cssText = 'position:fixed;left:0;bottom:0;width:1px;height:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none'; document.body.appendChild(pr); }
-    const sab = pr.offsetHeight || 0; document.body.style.setProperty('--pb', Math.round((sab ? sab + 8 : 20) / s) + 'px'); }
+    const sab = pr.offsetHeight || 0; document.body.style.setProperty('--pb', Math.round((sab ? sab + 10 : 24) / s) + 'px'); }
   const changed = port !== PORT; PORT = port; fit.s = s;
   if (changed && typeof S !== 'undefined' && S && RERENDER.includes(S.screen)) go(S.screen);
 }
