@@ -283,6 +283,101 @@ button{font-family:inherit;color:inherit}
 @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 @keyframes scrollx{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 @keyframes cycle{0%,30%{opacity:1}33%,97%{opacity:0}100%{opacity:1}}
+
+/* ---- Handy neu (21.12. abends, nach Canvas "Handy neu") ---- */
+.vnum{display:none}
+.port .vnum{display:block;font:700 16px Outfit,sans-serif;min-width:12px}
+.port #tb-werte [id^="seg-"]{display:none}
+.port #tb-werte{justify-content:center!important;gap:18px!important;cursor:pointer}
+.port #tb-werte > div > div:first-child,.port #tb-werte .vb{transform:none!important}
+.port .ovhint{display:none!important}
+.port .ovcard [data-talk]{color:#FFFFFF!important;background:linear-gradient(180deg,#E8479A 0%,#C70A64 55%,#B40055 100%)!important;box-shadow:0 4px 0 #7A0039,0 8px 16px rgba(180,0,85,.25)!important;text-shadow:0 1px 0 rgba(110,0,50,.35)}
+/* Chats: Messenger */
+.port .foot{background:linear-gradient(180deg,rgba(255,248,242,0),rgba(255,248,242,.97) 22px)!important;border-top:none!important}
+.port #foot{padding-top:16px!important;padding-bottom:10px!important}
+.port .optrow{flex-direction:column;flex-wrap:nowrap}
+.port .opt{width:100%;min-height:50px;font-size:16px;border-radius:16px}
+.port #foot .btn,.port .foot .btn{width:100%;justify-content:center;height:54px}
+.port #foot > div[style*="justify-content:flex-end"]{justify-content:stretch!important}
+.port .chat .msg > img.av{display:none}
+.port .chat .msg > div[style*="width:40px"]{display:none}
+.port .chat .msg{max-width:86%}
+.port .chat .msg[style*="max-width:96%"]{max-width:100%!important}
+.port .prow{padding:0!important;gap:0!important}
+.port .mpitch .sfig,.port .mhen .sfig{display:none!important}
+.port .hchat,.port .pchat{border-radius:0!important;border:none!important;box-shadow:none!important;background:rgba(255,248,242,.62)!important;margin:0!important}
+.port .mpitch .tbar{display:none}
+.port .mpitch .phead{display:none!important}
+.mhead{display:none}
+.port .mhead{display:flex;flex-direction:column;gap:9px;flex:none;padding:10px 12px 10px;background:rgba(255,255,255,.96);box-shadow:0 1px 0 #EEE6F2,0 6px 18px rgba(36,28,78,.06);position:relative;z-index:4}
+.mrow{display:flex;align-items:center;gap:10px}
+.mav{width:42px;height:42px;border-radius:21px;object-fit:cover;flex:none;border:2px solid #FFFFFF;box-shadow:0 2px 6px rgba(70,30,90,.15)}
+.mht{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.2}
+.mht b{font:600 16px Outfit,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mht span{font-size:13px;font-weight:700;color:#5B4E6E;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.port .mhead #tb-timer{width:auto!important;height:36px!important;padding:0 12px!important;background:#F6F0FA!important;border-radius:18px!important}
+.port .mhead #tb-t{font-size:17px!important}
+.port .mhead .ib{width:36px;height:36px}
+.mchips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.mchips::-webkit-scrollbar{display:none}
+.port .mchips .chip-b{height:36px;background:#F6F0FA;box-shadow:none;font-size:14px}
+.mfaces{display:flex}.mfaces img{width:26px;height:26px;border-radius:13px;object-fit:cover;border:2px solid #FFFFFF;margin-left:-8px;box-sizing:border-box}.mfaces img:first-child{margin-left:-4px}
+.mquit{width:34px;height:34px;border:none;border-radius:17px;background:#F6F0FA;display:flex;align-items:center;justify-content:center;flex:none;cursor:pointer;padding:0}
+.mprog{width:64px;height:6px;border-radius:3px;background:#EEE6F2;overflow:hidden;flex:none}
+/* Erkenntnisse als Karte von unten */
+.port .mpitch .insp{display:none!important}
+.port .mpitch .insp.open{display:flex!important;position:absolute!important;left:0!important;right:0!important;top:auto!important;bottom:0!important;height:auto!important;max-height:78%;border-radius:28px 28px 0 0!important;padding:16px 18px 22px!important;z-index:41;background:rgba(255,251,247,.98)!important;animation:sheetup .28s cubic-bezier(.2,1,.4,1) both}
+.port .mpitch .insp .insh{cursor:pointer}
+.mdim{position:absolute;inset:0;background:rgba(36,28,78,.45);z-index:40;animation:fade .2s both}
+@keyframes sheetup{from{transform:translateY(60px);opacity:0}to{transform:none;opacity:1}}
+/* Modals als Karte von unten */
+.port .modal{align-items:flex-end!important;padding:0!important}
+.port .modal > *{width:100%!important;max-width:none!important;margin:0!important;border-radius:28px 28px 0 0!important;box-sizing:border-box;animation:sheetup .28s cubic-bezier(.2,1,.4,1) both}
+.port .modal > .glass{padding:22px 20px 26px!important;background:rgba(255,251,247,.98)!important}
+.port .modal .btn{width:100%;justify-content:center}
+.msheet{background:rgba(255,251,247,.98);padding:16px 20px 24px;display:flex;flex-direction:column;gap:10px;box-sizing:border-box}
+.msheet > .grab{width:40px;height:5px;border-radius:3px;background:#DDD5E6;margin:0 auto 4px}
+.msheet h2{font-size:22px}
+.msheet p{font-size:15px;font-weight:600;color:#5B4E6E;line-height:1.4}
+.mjrow{display:flex;align-items:center;gap:12px;padding:10px 12px;border:none;border-radius:18px;background:#F6F0FA;cursor:pointer;text-align:left;font:inherit;color:#241C4E;width:100%}
+.mjrow[disabled]{opacity:.45;cursor:default}
+.mjrow img{width:50px;height:50px;border-radius:25px;object-fit:cover;flex:none}
+/* Szenen: Figur ab der Hüfte, Karte unten */
+.pfig{position:absolute;transform:translateX(-50%);width:auto;max-width:none;filter:drop-shadow(0 8px 10px rgba(36,28,78,.25));pointer-events:none}
+.port .hasfig .rfig,.port .hasfig .ntag{display:none!important}
+.port .hasfig .cam img.scene{filter:blur(3px)}
+.port .cinesub{width:auto!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important;border-radius:28px 28px 0 0!important;padding:18px 20px 22px!important;background:rgba(255,251,247,.97)!important}
+.port .cinesub > img{width:44px!important;height:44px!important}
+.port .cinesub.nofav > img{display:none}
+.port .cinesub p{flex:none!important;font-size:19px!important}
+.port .cinesub .btn{width:100%;height:56px;justify-content:center}
+.port .mplate{left:0!important;right:0!important;top:auto!important;bottom:0!important;width:auto!important;border-radius:28px 28px 0 0!important;padding:20px 20px 28px!important;align-items:center;text-align:center}
+.port .mplate > div{justify-content:center}
+/* Zuordnen: Karte + zwei große Knöpfe */
+.port .sgrow{position:static!important}
+.port .basket{position:absolute!important;bottom:20px;width:calc(50% - 22px)!important;height:78px!important;min-height:0!important;border-radius:24px!important;padding:0!important;gap:0!important}
+.port .sgrow > .basket:first-child{left:16px}
+.port .sgrow > .basket:last-child{right:16px}
+.port .basket .bin{display:none!important}
+.port .basket > div:first-child{flex:1;justify-content:center;padding:6px!important;gap:0!important}
+.port .basket > div:first-child svg{width:24px;height:24px}
+.port .basket > div:first-child span:first-of-type{font-size:18px!important}
+.port .basket > div:first-child span + span{display:none}
+.port #sg-stack{width:260px!important;height:270px!important}
+.port .sgmid{margin-top:10px}
+/* Prüfen: Liste untereinander */
+.port .optrow[style*="grid-template-columns:1fr 1fr"]{grid-template-columns:1fr!important;gap:8px!important}
+.port .optrow[style*="grid-template-columns:1fr 1fr"] .opt{min-height:46px}
+.port .mhen .fill,.port .mpitch .fill{display:none}
+.port .chat .msg > .card{width:auto!important;max-width:100%;flex:1 1 auto;min-width:0}
+.port .chat .msg:has(> .card){max-width:100%}
+.port .prow:has(.apanel),.port .prow:has(.atxt){gap:0!important}
+.port .prow:has(.apanel) .sfig,.port .prow:has(.atxt) .sfig{height:250px!important;border-radius:0!important;background:transparent!important}
+.port .prow:has(.apanel) .sfig .fig,.port .prow:has(.atxt) .sfig .fig{height:560px!important}
+.port .prow:has(.apanel) .sfig .figwrap,.port .prow:has(.atxt) .sfig .figwrap{top:18px!important;right:auto!important;left:50%!important;transform:translateX(-50%)}
+.port .prow:has(.apanel) .sfig > .glass{display:none!important}
+.port .apanel{margin-top:-26px;border-radius:28px 28px 0 0!important;position:relative;z-index:2;border:none!important}
+.port .zintro .btn,.port .atxt .btn{width:100%;justify-content:center}
 </style>
 </head>
 <body>
@@ -758,7 +853,7 @@ function headbar(kicker, pct){
 function setProg(p){ const e = document.getElementById('prog'); if (e) e.style.width = p + '%'; }
 
 function topbar(mode){ // mode: 'over' | 'pitch'
-  const w = ['lq','v','n'].map(k => `<div data-tour="${k==='lq'?'werte':''}" style="display:flex;align-items:center;gap:8px">${vbadge(k)}<div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:10px;font-weight:800;letter-spacing:.08em;color:#5B4E6E">${VAL[k][0].toUpperCase()}</span><div id="seg-${k}">${segs(S.vals[k])}</div></div></div>`).join('');
+  const w = ['lq','v','n'].map(k => `<div data-tour="${k==='lq'?'werte':''}" style="display:flex;align-items:center;gap:8px">${vbadge(k)}<div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:10px;font-weight:800;letter-spacing:.08em;color:#5B4E6E">${VAL[k][0].toUpperCase()}</span><div id="seg-${k}">${segs(S.vals[k])}</div></div><b class="vnum" id="vn-${k}">${S.vals[k]}</b></div>`).join('');
   const j = D.jokers.map(jk => `<button class="tbj" data-joker="${jk.id}" aria-label="${jk.name} fragen" title="${jk.name} · ${jk.valName}"><img src="${IMG+jk.head}" alt="" style="width:40px;height:40px;border-radius:20px;object-fit:cover;border:2.5px solid #FFFFFF;box-sizing:border-box;box-shadow:0 4px 10px rgba(70,30,90,.18);background:${jk.bg};display:block"><span class="jcnt" style="position:absolute;right:-4px;top:-4px;min-width:19px;height:19px;border-radius:10px;background:#241C4E;color:#FFFFFF;font:700 11px Outfit,sans-serif;display:none;align-items:center;justify-content:center;border:2px solid #FFFFFF;box-sizing:border-box"></span></button>`).join('');
   return `<div class="tbar" style="height:76px;box-sizing:border-box;padding:10px 14px 8px;flex:none;position:relative;z-index:2">
     <div class="glass tbglass" style="height:58px;border-radius:22px;display:flex;align-items:center;gap:12px;padding:0 6px">
@@ -823,7 +918,8 @@ function updTop(){
   document.getElementById('tb-ti').innerHTML = ico('clock',20, warn ? '#B8001F' : '#241C4E', 2.4);
   document.getElementById('tb-b').textContent = nd(S.budget);
   document.getElementById('tb-bp').style.width = (S.budget/RD().budget*100) + '%';
-  ['lq','v','n'].forEach(k => { const e = document.getElementById('seg-'+k); if (e) e.innerHTML = segs(S.vals[k]); });
+  ['lq','v','n'].forEach(k => { const e = document.getElementById('seg-'+k); if (e) e.innerHTML = segs(S.vals[k]); const nv = document.getElementById('vn-'+k); if (nv) nv.textContent = S.vals[k]; });
+  document.querySelectorAll('[data-jf]').forEach(im => { const id = im.dataset.jf, n = S.jok[id] || 0, used = n <= 0 || (CUR.jHere && CUR.jHere[id]); im.style.filter = used ? 'grayscale(1)' : 'none'; im.style.opacity = used ? .45 : 1; });
   document.querySelectorAll('.tbj').forEach(b => {
     const id = b.dataset.joker, n = S.jok[id] || 0, used = n <= 0 || (CUR.jHere && CUR.jHere[id]);
     const img = b.querySelector('img');
@@ -993,6 +1089,7 @@ function cine(shots, { skip=true, rebuild=true }={}){
       const L = el(sceneLayer(s.s, s.inner ? s.inner() : '', s.pf));
       L.style.opacity = '0';
       o.insertBefore(L, top);
+      if (PORT) portFigs(L);
       if (shots[i+1]) warmScene(shots[i+1].s);
       const im0 = L.querySelector('img.scene');
       Promise.race([im0.decode ? im0.decode().catch(() => {}) : Promise.resolve(), new Promise(r => setTimeout(r, 700))]).then(() => {
@@ -1007,7 +1104,8 @@ function cine(shots, { skip=true, rebuild=true }={}){
       layer = L; t0 = Date.now();
       top.innerHTML = s.title ? `<div class="glass rise cinetop" style="padding:12px 34px 14px;border-radius:28px;text-align:center;background:rgba(255,251,247,.9);animation-delay:.3s">${s.kicker ? `<span class="kick">${s.kicker}</span>` : ''}<h1 style="font-size:50px;line-height:1.05">${s.title}</h1></div>` : '';
       const who = s.who || { av:D.henrik.head2, bg:D.henrik.bg };
-      sub.innerHTML = s.line ? `<div class="glass rise cinesub" style="width:780px;padding:16px 18px;display:flex;gap:14px;align-items:center;border-radius:26px;background:rgba(255,251,247,.94);animation-delay:${s.title ? '.9s' : '.4s'}">
+      if (PORT) sub.style.cssText = 'position:absolute;left:0;right:0;bottom:0;display:flex;z-index:5';
+      sub.innerHTML = s.line ? `<div class="glass rise cinesub${PORT && L.classList.contains('hasfig') ? ' nofav' : ''}" style="width:780px;padding:16px 18px;display:flex;gap:14px;align-items:center;border-radius:26px;background:rgba(255,251,247,.94);animation-delay:${s.title ? '.9s' : '.4s'}">
         <img src="${IMG+who.av}" alt="" style="width:64px;height:64px;border-radius:32px;flex:none;object-fit:cover;background:${who.bg};border:3px solid #FFFFFF;box-shadow:0 6px 14px rgba(70,30,90,.18)">
         <p style="flex:1;font:600 20px Outfit,sans-serif;line-height:1.35">${s.line}</p>
         <button class="btn btn-p btn-sm">${s.btn || 'Weiter'}${ico('next',18,'#FFFFFF',2.8)}</button></div>` : '';
@@ -1020,6 +1118,19 @@ function cine(shots, { skip=true, rebuild=true }={}){
     o.addEventListener('click', e => { e.stopPropagation(); if (sk && sk.contains(e.target)) return finish(); if (Date.now() - t0 > (shots[i] && shots[i].auto ? 250 : 600)) next(); });
     next();
   });
+}
+// Handy: Figuren aus der Szene als Gruppe ab der Hüfte vor das Bild stellen (kein Boden nötig, passt auf jede Größe)
+function portFigs(L){
+  const srcs = [...L.querySelectorAll('.rfig > img')].map(i => i.getAttribute('src')); if (!srcs.length) return;
+  L.classList.add('hasfig');
+  const pl = L.querySelector('.plate'); if (pl) { L.appendChild(pl); pl.classList.add('mplate'); }
+  const n = Math.min(4, srcs.length), sheet = pl ? 160 : 250;
+  const H = n === 1 ? Math.min(660, SH * .76) : Math.min(540, SH * .62);
+  const spots = { 1:[[50,1,0]], 2:[[30,1,0],[70,1,0]], 3:[[24,1,0],[52,.86,1],[78,1,0]], 4:[[38,.86,1],[64,.86,1],[17,1,0],[84,1,0]] }[n];
+  const g = el(`<div class="pfigs" style="position:absolute;inset:0;pointer-events:none">${spots.map(([x,k,back], i) => { const h = Math.round(H*k); const b = Math.round(sheet - .46*h + (back ? h*.17 : 0));
+    return `<img class="pfig" src="${srcs[i]}" alt="" style="left:${x}%;height:${h}px;bottom:${b}px;z-index:${back ? 1 : 2}">`; }).join('')}</div>`);
+  if (pl) L.insertBefore(g, pl); else L.appendChild(g);
+  [...g.children].forEach((f, i) => anim(f, [{ opacity:0, transform:'translateX(-50%) translateY(40px)' }, { opacity:1, transform:'translateX(-50%) translateY(0)' }], { duration: 550, delay: (pl ? 700 : 250) + i*160, easing:'cubic-bezier(.2,1.2,.4,1)', fill:'both' }));
 }
 function applause(){
   if (!SND_ON) return;
@@ -1166,7 +1277,20 @@ R.name = () => {
 
 /* Gemeinsames Chat-Layout mit Henrik */
 const HEN = { av:D.henrik.head, bg:D.henrik.bg };
+function henHead(kicker, pct){
+  return `<div class="mhead"><div class="mrow"><img class="mav" src="${IMG+D.henrik.head}" alt="" style="background:${D.henrik.bg}"><div class="mht"><b>${D.henrik.name}</b><span>${kicker}</span></div>${pct != null ? `<div class="mprog"><div id="prog" style="width:${pct}%;height:100%;border-radius:3px;background:#B40055;transition:width .5s"></div></div>` : ''}<button class="ib" data-act="pause" aria-label="Pause">${ico('pause',16,'#241C4E',2.8)}</button></div></div>`;
+}
 function henrikLayout(kicker, pct, bgBlur=3){
+  if (PORT) {
+    $st.innerHTML = `<div class="scr mhen">${bg('H02.jpg',8)}
+      <div class="glass hchat" style="position:absolute;inset:0;display:flex;flex-direction:column;overflow:hidden">
+        ${henHead(kicker, pct)}
+        <div class="chat" id="chat" style="padding:12px 14px 14px"><div class="fill"></div></div>
+        <div class="foot" id="foot" style="padding:0 14px"></div>
+      </div></div>`;
+    C.list = document.getElementById('chat'); C.foot = document.getElementById('foot');
+    return;
+  }
   $st.innerHTML = `<div class="scr">${bg('H02.jpg',bgBlur)}
     <div class="prow" style="position:relative;height:100%;display:flex;gap:16px;padding:16px;box-sizing:border-box">
       ${stageFig(D.henrik.pose, D.henrik.name, D.henrik.sub, 420, D.henrik.accent)}
@@ -1268,7 +1392,8 @@ const lern1 = async () => {
     setProg(90);
     await say(HEN, 'Und wenn du dir unsicher bist, frag meine drei Leute. Jede:r kennt sich mit einem Stadtwert aus.');
     await say(HEN, 'Jason weiß, was die Leute in den Vierteln brauchen. Ada prüft, ob eine Idee fair und ehrlich ist. Nela merkt sofort, ob etwas wirklich nachhaltig ist.');
-    await block(null, `<div style="width:40px;flex:none"></div><div style="display:flex;gap:12px">${D.jokers.map(j => `<div class="card" style="width:150px;overflow:hidden;border-radius:20px"><div style="height:120px;background:radial-gradient(circle at 50% 85%,#FFFFFF,${j.bg})"><img src="${IMG+j.half}" alt="" style="width:100%;height:100%;object-fit:cover;object-position:50% 0"></div><div style="padding:8px 12px 10px"><div style="font:600 16px Outfit,sans-serif">${j.name}</div><div style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:${VAL[j.val][2]}">${ico(VAL[j.val][1],13,VAL[j.val][2],2.6)}${j.valName}</div></div></div>`).join('')}</div>`);
+    if (PORT) await block(null, `<div class="card" style="flex:1;padding:4px 12px;border-radius:20px">${D.jokers.map((j, i) => `<div style="display:flex;align-items:center;gap:12px;padding:9px 0;${i ? 'border-top:1px solid #F0EAF4' : ''}"><img src="${IMG+j.head}" alt="" style="width:48px;height:48px;border-radius:24px;object-fit:cover;background:${j.bg};flex:none"><div style="display:flex;flex-direction:column;gap:2px"><b style="font:600 16px Outfit,sans-serif">${j.name}</b><span style="display:flex;align-items:center;gap:5px;font-size:13px;font-weight:800;color:${VAL[j.val][2]}">${ico(VAL[j.val][1],13,VAL[j.val][2],2.6)}${j.valName}</span></div></div>`).join('')}</div>`);
+    else await block(null, `<div style="width:40px;flex:none"></div><div style="display:flex;gap:12px">${D.jokers.map(j => `<div class="card" style="width:150px;overflow:hidden;border-radius:20px"><div style="height:120px;background:radial-gradient(circle at 50% 85%,#FFFFFF,${j.bg})"><img src="${IMG+j.half}" alt="" style="width:100%;height:100%;object-fit:cover;object-position:50% 0"></div><div style="padding:8px 12px 10px"><div style="font:600 16px Outfit,sans-serif">${j.name}</div><div style="display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:${VAL[j.val][2]}">${ico(VAL[j.val][1],13,VAL[j.val][2],2.6)}${j.valName}</div></div></div>`).join('')}</div>`);
     await say(HEN, nm('Jede:n kannst du einmal pro Runde in einem Gespräch dazuholen. So, jetzt wartet die erste Runde. Viel Erfolg, [Name]!'));
     setProg(100);
     await button('Zur ersten Runde');
@@ -1625,7 +1750,8 @@ R.pitch = async (id) => {
       </div>
     </div></div>`;
   C.list = document.getElementById('chat'); C.foot = document.getElementById('foot');
-  document.querySelector('#insp .insh').onclick = () => { if (!PORT) return; sfx('tap'); document.getElementById('insp').classList.toggle('open'); };
+  if (PORT) mPitchHead(p, review);
+  document.querySelector('#insp .insh').onclick = () => { if (!PORT) return; sfx('tap'); insSheet(false); };
   updTop(); save();
   $st.querySelectorAll('.tbj').forEach(b => b.onclick = () => useJoker(b.dataset.joker));
   document.getElementById('b-jury').onclick = (e) => { e.stopPropagation(); sfx('tap'); juryModal(); };
@@ -1675,6 +1801,43 @@ R.pitch = async (id) => {
     go('overview');
   } catch(e) { if (e !== ABORT) throw e; }
 };
+// Handy: schmale Kopfzeile wie ein Messenger (Avatar, Pitch, Uhr), darunter Fragen / Erkenntnisse / Jury-Karte
+function mPitchHead(p, review){
+  const scr = $st.querySelector('.scr'); scr.classList.add('mpitch');
+  const faces = D.jokers.map(j => `<img data-jf="${j.id}" src="${IMG+j.head}" alt="" style="background:${j.bg}">`).join('');
+  const h = el(`<div class="mhead"><div class="mrow"><span class="mslot-q"></span><img class="mav" src="${IMG+p.fig}_h.webp" alt="" style="background:${p.avBg}"><div class="mht"><b>${p.name}</b><span>${p.title} · $\u00A0${nd(p.price)}</span></div><span class="mslot-t"></span><span class="mslot-p"></span></div>
+    <div class="mchips"><button class="chip-b" id="b-ask"><span class="mfaces">${faces}</span>Fragen</button><button class="chip-b" id="b-ins">${ico('note',15,'#241C4E',2.4)}Erkenntnisse <span class="insn" data-insn>${S.ins[p.id].length}</span></button><span class="mslot-j"></span></div></div>`);
+  const chat = scr.querySelector('.pchat'); chat.insertBefore(h, chat.firstChild);
+  const t = document.getElementById('tb-timer'); if (t) h.querySelector('.mslot-t').replaceWith(t);
+  const pz = scr.querySelector('.tbar [data-act="pause"]'); if (pz) h.querySelector('.mslot-p').replaceWith(pz);
+  const j = document.getElementById('b-jury'); if (j) h.querySelector('.mslot-j').replaceWith(j);
+  const q = document.getElementById('b-quit');
+  if (q) { q.className = 'mquit'; q.setAttribute('aria-label', 'Gespräch beenden'); q.innerHTML = ico('back',20,'#5B4E6E',2.6); h.querySelector('.mslot-q').replaceWith(q); }
+  else h.querySelector('.mslot-q').remove();
+  h.querySelector('#b-ask').onclick = (e) => { e.stopPropagation(); sfx('tap'); jokerSheet(); };
+  h.querySelector('#b-ins').onclick = (e) => { e.stopPropagation(); sfx('tap'); insSheet(true); };
+}
+function insSheet(open){
+  const box = document.getElementById('insp'); if (!box) return;
+  const on = open === true ? true : !box.classList.contains('open');
+  box.classList.toggle('open', on);
+  const d = document.getElementById('mdim'); if (d) d.remove();
+  if (on) { const dm = el('<div class="mdim" id="mdim"></div>'); dm.onclick = (e) => { e.stopPropagation(); insSheet(false); }; box.parentNode.insertBefore(dm, box); }
+}
+function jokerSheet(){
+  const p = CUR.pitch; if (!p) return;
+  const rows = D.jokers.map(j => { const n = S.jok[j.id] || 0, asked = CUR.jHere && CUR.jHere[j.id], off = !CUR.canJoker || asked || n <= 0;
+    return `<button class="mjrow" data-j="${j.id}" ${off ? 'disabled' : ''}><img src="${IMG+j.head}" alt="" style="background:${j.bg}"><span style="flex:1;display:flex;flex-direction:column;line-height:1.25"><b style="font:600 17px Outfit,sans-serif">${j.name}</b><span style="font-size:14px;font-weight:800;color:${VAL[j.val][2]}">${j.valName}</span></span><span style="font:600 14px Outfit,sans-serif;background:#FFFFFF;border-radius:12px;padding:4px 10px">${asked ? 'gefragt' : n + '× frei'}</span></button>`; }).join('');
+  modal(`<div class="msheet"><span class="grab"></span><h2>Wen fragst du?</h2><p>${CUR.canJoker ? 'Jede:n kannst du pro Gespräch einmal fragen.' : 'Hör dir erst den Pitch an. Danach kannst du fragen.'}</p>${rows}<button class="btn btn-s btn-sm" data-m="close" style="margin-top:6px">Abbrechen</button></div>`, {});
+  document.querySelectorAll('#modal .mjrow').forEach(b => b.onclick = (e) => { e.stopPropagation(); if (b.disabled) return; closeModal(); useJoker(b.dataset.j); });
+}
+function stadtSheet(){
+  const rows = ['lq','v','n'].map(k => `<div style="padding:10px 0;border-top:1px solid #F0EAF4;display:flex;flex-direction:column;gap:8px"><div style="display:flex;align-items:center;gap:10px;font:600 16px Outfit,sans-serif">${vbadge(k,28)}<span style="flex:1">${VAL[k][0]}</span><span>${S.vals[k]} / 10</span></div>${segs(S.vals[k], 26, 14, 3)}</div>`).join('');
+  modal(`<div class="msheet"><span class="grab"></span><h2>Deine Stadt</h2><p>Die Werte ändern sich erst in der Auswertung.</p>${rows}
+    <div style="padding:10px 0;border-top:1px solid #F0EAF4;display:flex;align-items:center;gap:10px;font:600 16px Outfit,sans-serif">${coin(24)}<span style="flex:1">Budget diese Runde</span><span>${nd(S.budget)}</span></div>
+    <p style="font-size:14px">Was übrig bleibt, verfällt am Rundenende.</p><button class="btn btn-p btn-sm" data-m="close" style="margin-top:6px">Schließen</button></div>`, {});
+}
+$st.addEventListener('click', (e) => { if (PORT && !CUR.tour && e.target.closest('#tb-werte')) { sfx('tap'); stadtSheet(); } });
 // Gespräch vorzeitig beenden: Figur verabschiedet sich, Expert:innen bleiben möglich
 async function quitPitch(p, sp){
   RUN++; skipFn = null;
@@ -1713,11 +1876,12 @@ function pitchReview(p, sp){
 }
 function juryModal(){
   const cn = Math.max(S.cardN, CUR.gotCard || 0) || 3;
+  if (PORT) return modal(`<div class="msheet"><span class="grab"></span>${juryCard(SW - 40, cn, 99, cn > 3).replace(/width:\d+px;/, 'width:auto;').replace('box-shadow:0 0 0 3px #B40055,0 14px 28px rgba(180,0,85,.18)', 'box-shadow:none;padding:4px 0')}<button class="btn btn-p btn-sm" data-m="close">Zurück zum Gespräch</button></div>`, {});
   modal(`<div style="display:flex;flex-direction:column;gap:14px;align-items:center">${juryCard(420, cn, 99, cn > 3)}<button class="btn btn-p btn-sm" data-m="close">Zurück zum Gespräch</button></div>`, {});
 }
 function jokerHint(){
   if (S.jAny) return;
-  const t = el(`<div class="card" style="position:absolute;right:14px;top:84px;z-index:20;width:300px;padding:12px 14px;font-size:14px;font-weight:700;line-height:1.4;border-radius:16px;box-shadow:0 0 0 2.5px #FAC328,0 12px 24px rgba(70,30,90,.18);animation:pop .3s both">Unsicher? Tipp oben auf Jason, Ada oder Nela. Jede:r einmal pro Runde.</div>`);
+  const t = el(`<div class="card" style="position:absolute;${PORT ? 'left:12px;top:112px;width:260px' : 'right:14px;top:84px;width:300px'};z-index:20;padding:12px 14px;font-size:14px;font-weight:700;line-height:1.4;border-radius:16px;box-shadow:0 0 0 2.5px #FAC328,0 12px 24px rgba(70,30,90,.18);animation:pop .3s both">${PORT ? 'Unsicher? Tipp oben auf „Fragen“: Jason, Ada oder Nela schauen sich die Idee an. Jede:r einmal pro Runde.' : 'Unsicher? Tipp oben auf Jason, Ada oder Nela. Jede:r einmal pro Runde.'}</div>`);
   $st.appendChild(t); setTimeout(() => t.remove(), 6000);
 }
 // Am Ende des Gesprächs melden sich alle noch freien Expert:innen gemeinsam (keine:r hervorgehoben)
@@ -1741,6 +1905,7 @@ function addIns(s, t){
   l.appendChild(el(insRow(s, t, 'new')));
   l.scrollTop = l.scrollHeight;
   const n = document.getElementById('ins-n'); if (n) n.textContent = S.ins[CUR.pitch.id].length;
+  document.querySelectorAll('[data-insn]').forEach(x => { x.textContent = S.ins[CUR.pitch.id].length; anim(x, [{ transform:'scale(1.6)' }, { transform:'scale(1)' }], { duration: 400, easing:'ease-out' }); });
   const box = document.getElementById('insp'); if (PORT && box && !box.classList.contains('open')) anim(box, [{ boxShadow:'0 0 0 0 rgba(250,195,40,0)' }, { boxShadow:'0 0 0 5px rgba(250,195,40,.9)', offset:.3 }, { boxShadow:'0 0 0 0 rgba(250,195,40,0)' }], { duration: 1400 });
 }
 function useJoker(jid){
