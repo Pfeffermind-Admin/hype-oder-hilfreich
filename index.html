@@ -378,6 +378,19 @@ button{font-family:inherit;color:inherit}
 .port .prow:has(.apanel) .sfig > .glass{display:none!important}
 .port .apanel{margin-top:-26px;border-radius:28px 28px 0 0!important;position:relative;z-index:2;border:none!important}
 .port .zintro .btn,.port .atxt .btn{width:100%;justify-content:center}
+.port{--pb:20px}
+@media (orientation:portrait){#vp{bottom:0!important}}
+.port .foot{padding-bottom:var(--pb)!important}
+.port .cinesub{padding-bottom:calc(var(--pb) + 4px)!important}
+.port .mplate{padding-bottom:calc(var(--pb) + 8px)!important}
+.port .modal > .glass,.port .modal > .msheet{padding-bottom:calc(var(--pb) + 6px)!important}
+.port .mpitch .insp.open{padding-bottom:var(--pb)!important}
+.port .apanel > div:last-child{padding-bottom:var(--pb)!important}
+.port .bbtns{padding-bottom:calc(var(--pb) + 2px)!important}
+.port .fbtns{padding-bottom:var(--pb)!important}
+.port .basket{bottom:var(--pb)!important}
+.port #namecard{bottom:var(--pb)!important}
+.port #namecard > div:nth-child(3){flex:1 1 0!important}
 </style>
 </head>
 <body>
@@ -654,6 +667,8 @@ function fit(){
   document.body.classList.toggle('port', port);
   document.body.classList.toggle('short', port && SH < 700);
   document.documentElement.style.setProperty('--sh', SH + 'px');
+  if (port) { let pr = document.getElementById('sabprobe'); if (!pr) { pr = document.createElement('div'); pr.id = 'sabprobe'; pr.style.cssText = 'position:fixed;left:0;bottom:0;width:1px;height:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none'; document.body.appendChild(pr); }
+    const sab = pr.offsetHeight || 0; document.body.style.setProperty('--pb', Math.round((sab ? sab + 8 : 20) / s) + 'px'); }
   const changed = port !== PORT; PORT = port; fit.s = s;
   if (changed && typeof S !== 'undefined' && S && RERENDER.includes(S.screen)) go(S.screen);
 }
