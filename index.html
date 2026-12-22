@@ -11,6 +11,7 @@
 <meta name="application-name" content="KI-Jury">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#FFF4EC">
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
@@ -424,6 +425,22 @@ button{font-family:inherit;color:inherit}
 .port .cinetop{margin-top:44px!important}
 .port .bused{flex-wrap:wrap;font-size:14px!important;gap:4px 8px!important}
 .port .bused span{white-space:nowrap;font-size:17px!important}
+
+/* ---- 22.12.: kurze Handy-Höhen (Safari mit Leisten) ---- */
+.port .basket{bottom:max(16px,var(--pb))!important}
+.port .sgfin .basket{display:none!important}
+.port .sgfin #sg-hint{position:absolute;left:16px;right:16px;width:auto!important;bottom:max(16px,var(--pb));z-index:5}
+.port .sgfin #sg-hint > div{padding-top:0!important}
+.port .sgfin #sg-done{width:100%;height:60px;justify-content:center}
+.short #sg-stack{width:230px!important;height:200px!important}
+.short .sgt{font-size:25px!important}
+.short .cinetop h1{font-size:27px!important}
+.port .chat .imgb{max-width:100%;box-sizing:border-box;flex-shrink:1}
+.port .ahero{flex:1;min-height:0;position:relative;overflow:hidden}
+.port .ahero img{position:absolute;left:50%;transform:translateX(-50%);top:6px;width:auto;max-width:none}
+.port .asheet{flex:none;max-height:72%;display:flex;flex-direction:column;border-radius:28px 28px 0 0;background:rgba(255,251,247,.97);box-shadow:0 -10px 30px rgba(36,28,78,.18);padding:18px 20px calc(var(--pb) + 6px);gap:12px;box-sizing:border-box;position:relative;z-index:2}
+.port .asheet .ascroll{overflow-y:auto;min-height:0;display:flex;flex-direction:column;gap:12px}
+.port .asheet .btn{width:100%;height:56px;justify-content:center;flex:none}
 </style>
 </head>
 <body>
@@ -438,7 +455,7 @@ const D = window.GAME_DATA;
 const $st = document.getElementById('stage');
 const IMG = 'img/';
 const AVBG = ['#FFE6D2','#F3E3F7','#DCF2F0','#FCE3EE','#E3E8F7','#FFF0C8','#DCF2F0','#F3E3F7','#E6F4D8','#FFF0C8','#FCE3EE','#E3E8F7'];
-const ROUND_SECONDS = 600, EIL_AT = 300, WARN_AT = 60;
+const ROUND_SECONDS = 720, EIL_AT = 360, WARN_AT = 60;
 const SAVE_KEY = 'hoh_proto_v2';
 const SORT = {
   1: { title:'Regel oder KI?', kicker:'Lern-Session · So tickt KI', baskets:[
@@ -1137,7 +1154,7 @@ function cine(shots, { skip=true, rebuild=true }={}){
       const L = el(sceneLayer(s.s, s.inner ? s.inner() : '', s.pf));
       L.style.opacity = '0';
       o.insertBefore(L, top);
-      if (PORT) portFigs(L);
+      if (PORT) portFigs(L, !!s.title);
       if (shots[i+1]) warmScene(shots[i+1].s);
       const im0 = L.querySelector('img.scene');
       Promise.race([im0.decode ? im0.decode().catch(() => {}) : Promise.resolve(), new Promise(r => setTimeout(r, 700))]).then(() => {
@@ -1168,12 +1185,13 @@ function cine(shots, { skip=true, rebuild=true }={}){
   });
 }
 // Handy: Figuren aus der Szene als Gruppe ab der Hüfte vor das Bild stellen (kein Boden nötig, passt auf jede Größe)
-function portFigs(L){
+function portFigs(L, titled){
   const srcs = [...L.querySelectorAll('.rfig > img')].map(i => i.getAttribute('src')); if (!srcs.length) return;
   L.classList.add('hasfig');
   const pl = L.querySelector('.plate'); if (pl) { L.appendChild(pl); pl.classList.add('mplate'); }
   const n = Math.min(4, srcs.length), sheet = pl ? 160 : 250;
-  const H = n === 1 ? Math.min(660, SH * .76) : Math.min(540, SH * .62);
+  let H = n === 1 ? Math.min(660, SH * .76) : Math.min(540, SH * .62);
+  if (titled && n > 1) H = Math.min(H, (SH - (SH < 700 ? 165 : 200) - sheet) / .62);
   const spots = { 1:[[50,1,0]], 2:[[30,1,0],[70,1,0]], 3:[[24,1,0],[52,.86,1],[78,1,0]], 4:[[38,.86,1],[64,.86,1],[17,1,0],[84,1,0]] }[n];
   const g = el(`<div class="pfigs" style="position:absolute;inset:0;pointer-events:none">${spots.map(([x,k,back], i) => { const h = Math.round(H*k); const b = Math.round(sheet - .46*h + (back ? h*.17 : 0));
     return `<img class="pfig" src="${srcs[i]}" alt="" style="left:${x}%;height:${h}px;bottom:${b}px;z-index:${back ? 1 : 2}">`; }).join('')}</div>`);
@@ -1395,7 +1413,7 @@ R.lobby = async () => {
   const order = [1,2,0,3];
   const ok = await cine([{ s:'foyer', kb:[[0,0,1.1],[0,0,1]], dur:7000,
     kicker:`Runde ${S.round} · ${r.kicker}`, title:'Heute im Wartezimmer',
-    line:`Vier Gäste, vier Ideen und ${nd(r.budget)} NovaDollar. Zehn Minuten hast du. Viel Erfolg!`, btn:'Los geht’s',
+    line:`Vier Gäste, vier Ideen und ${nd(r.budget)} NovaDollar. Zwölf Minuten hast du. Viel Erfolg!`, btn:'Los geht’s',
     inner: () => order.map(i => roomFig(ps[i].poses.def, SPOT[i][0], fh(SPOT[i][1]), 820 - SPOT[i][1])).join('')
       + order.map(i => tagOf(ps[i], SPOT[i][0], SPOT[i][1] - fh(SPOT[i][1]) - 50)).join(''),
     sfx: () => tusch(),
@@ -1612,7 +1630,7 @@ function sortGame(n){
         hint.innerHTML = '';
         idx++; draw();
         if (idx >= cards.length) {
-          setProg(50);
+          setProg(50); lay.classList.add('sgfin');
           hint.innerHTML = `<div style="display:flex;justify-content:center;padding-top:10px"><button class="btn btn-p" id="sg-done">Weiter${ico('next',18,'#FFFFFF',2.8)}</button></div>`;
           hint.querySelector('#sg-done').onclick = () => { lay.remove(); res(); };
         }
@@ -2652,7 +2670,17 @@ R.ausw = () => {
     document.getElementById('b-next').onclick = () => { S.aStep++; save(); go('ausw'); };
     return;
   }
-  if (s.t === 'none') {
+  if (PORT && (s.t === 'none' || s.t === 'trans')) {
+    const none = s.t === 'none', fh = Math.round(SH * 1.05);
+    body = `<div class="ahero"><img src="${IMG+D.henrik.pose}" alt="" style="height:${fh}px"></div>
+      <div class="asheet">
+        <span class="kick" style="color:#B40055">${none ? 'Keine Zusage in dieser Runde' : 'Was wäre passiert?'}</span>
+        <div class="ascroll">
+          <p style="font:600 19px Outfit,sans-serif;line-height:1.35">${none ? NONE_TXT : 'Und jetzt die Ideen, die du abgelehnt hast. Was wäre passiert?'}</p>
+          ${none ? `<div style="display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;font-weight:800;color:#5B4E6E">Wirkung auf deine Stadt</span>${deltas(NONE_VALS)}</div>` : ''}
+        </div>
+        <button class="btn btn-p" id="b-next">Weiter${ico('next',18,'#FFFFFF',2.8)}</button></div>`;
+  } else if (s.t === 'none') {
     body = `<div class="prow" style="position:relative;flex:1;display:flex;gap:16px;padding:4px 16px 16px;min-height:0">
       ${stageFig(D.henrik.pose, D.henrik.name, D.henrik.sub, 420, D.henrik.accent)}
       <div class="atxt" style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:20px;padding-right:30px">
