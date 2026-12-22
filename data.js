@@ -233,9 +233,9 @@ window.GAME_DATA = {
      "d": 1
     },
     "ada": {
-     "t": "Ein Bot, der nie zugibt, wenn er etwas nicht weiß, und Öffnungszeiten erfindet? Wer deswegen vor verschlossener Tür steht, glaubt der Stadt nichts mehr.",
-     "tend": "leicht negativ",
-     "d": -1
+     "t": "Ein Bot, der nie zugibt, wenn er etwas nicht weiß, und Öffnungszeiten erfindet? Wer deswegen vor verschlossener Tür steht, glaubt der Stadt so schnell nichts mehr.",
+     "tend": "deutlich negativ",
+     "d": -2
     },
     "nela": {
      "t": "Weniger Wege zum Amt, aber ein großes Sprachmodell für jede Kleinigkeit. Gleicht sich aus.",
@@ -491,9 +491,9 @@ window.GAME_DATA = {
    "ende": "Ich bedanke mich für Ihre Aufmerksamkeit. Bitte achten Sie beim Aussteigen auf die Lücke.",
    "joker": {
     "jason": {
-     "t": "Ich hab mit Austauschschüler:innen in der Linie 3 geredet. Die würden endlich verstehen, warum der Zug steht. Echt hilfreich.",
-     "tend": "leicht positiv",
-     "d": 1
+     "t": "Für Austauschschüler:innen in der Linie 3 echt hilfreich. Für die meisten anderen ändert sich im Alltag aber kaum etwas.",
+     "tend": "neutral",
+     "d": 0
     },
     "ada": {
      "t": "Feste Stationsnamen, geprüfte Sicherheitsdurchsagen, Knopf für Fehler. So sieht verantwortungsvolle KI aus.",

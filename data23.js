@@ -101,9 +101,9 @@ window.GAME_DATA.r2 = {
    "ende": "Danke. Und machen Sie beim Rausgehen das Licht aus.",
    "joker": {
     "jason": {
-     "t": "Die Leute sparen Geld, ohne viel zu tun. Gerade für Familien in den Altbauten der Altstadt eine echte Hilfe.",
-     "tend": "leicht positiv",
-     "d": 1
+     "t": "Geld sparen ist gut. Aber im Alltag merkt man davon wenig, und nicht jede:r schaut gern ständig in eine App. Gleicht sich aus.",
+     "tend": "neutral",
+     "d": 0
     },
     "ada": {
      "t": "Die Daten bleiben auf dem Handy, und die KI kennt auch große Haushalte. Sauber gemacht.",
@@ -111,9 +111,9 @@ window.GAME_DATA.r2 = {
      "d": 1
     },
     "nela": {
-     "t": "Zwölf Prozent weniger Strom in der ganzen Stadt. Das ist richtig viel.",
-     "tend": "deutlich positiv",
-     "d": 2
+     "t": "Zwölf Prozent weniger Strom, wenn die Leute mitmachen. Ein guter Schritt, aber kein Selbstläufer.",
+     "tend": "leicht positiv",
+     "d": 1
     }
    },
    "ausw": {
@@ -354,14 +354,14 @@ window.GAME_DATA.r2 = {
      "d": 0
     },
     "ada": {
-     "t": "Keine persönlichen Daten, ehrlich bei Unsicherheit. Vorbildlich.",
-     "tend": "leicht positiv",
-     "d": 1
+     "t": "Keine persönlichen Daten, ehrlich bei Unsicherheit. Fürs Vertrauen ändert das aber wenig, hier geht es ja nur um Ladezeiten.",
+     "tend": "neutral",
+     "d": 0
     },
     "nela": {
-     "t": "Mehr Sonnenstrom, weniger Kraftwerk, entlastetes Netz. Genau so geht Energiewende.",
-     "tend": "deutlich positiv",
-     "d": 2
+     "t": "Mehr Sonnenstrom im Auto, das Netz wird etwas entlastet. Ein solider Schritt für die Energiewende.",
+     "tend": "leicht positiv",
+     "d": 1
     }
    },
    "ausw": {
@@ -474,14 +474,14 @@ window.GAME_DATA.r2 = {
    "ende": "Danke. Psst, und tschüss.",
    "joker": {
     "jason": {
-     "t": "Jede:r Schüler:in bekommt Hilfe, egal ob die Eltern Nachhilfe bezahlen können. Richtig stark.",
-     "tend": "deutlich positiv",
-     "d": 2
-    },
-    "ada": {
-     "t": "Zeigt Quellen, gibt Nichtwissen zu, löscht Uploads. So muss das sein.",
+     "t": "Jede:r Schüler:in bekommt Hilfe, egal ob die Eltern Nachhilfe bezahlen können. Das hilft vielen im Alltag.",
      "tend": "leicht positiv",
      "d": 1
+    },
+    "ada": {
+     "t": "Zeigt Quellen, gibt Nichtwissen zu, löscht Uploads. Ordentlich gemacht, aber für das Vertrauen in die Stadt kein großer Unterschied.",
+     "tend": "neutral",
+     "d": 0
     },
     "nela": {
      "t": "Für die Umwelt neutral.",
@@ -688,19 +688,19 @@ window.GAME_DATA.r3 = {
    "ende": "Danke. Ich muss los, irgendwo ist es gerade dunkel.",
    "joker": {
     "jason": {
-     "t": "Kürzere Stromausfälle merkt jede:r. Gerade nachts und gerade bei älteren Leuten. Echt viel wert.",
-     "tend": "deutlich positiv",
-     "d": 2
+     "t": "Kürzere Stromausfälle sind gut. Aber die gibt es selten, im Alltag merken die meisten davon kaum etwas.",
+     "tend": "neutral",
+     "d": 0
     },
     "ada": {
-     "t": "KI schlägt vor, Mensch entscheidet und unterschreibt. Genau so sollte KI im Job arbeiten.",
-     "tend": "deutlich positiv",
-     "d": 2
-    },
-    "nela": {
-     "t": "Schäden werden schneller und gezielter repariert. Weniger Fahrten, weniger Material.",
+     "t": "KI schlägt vor, Mensch entscheidet und unterschreibt. So sollte KI im Job arbeiten.",
      "tend": "leicht positiv",
      "d": 1
+    },
+    "nela": {
+     "t": "Ein paar Fahrten weniger, etwas weniger Material. Für die Umwelt ändert sich unterm Strich aber kaum etwas.",
+     "tend": "neutral",
+     "d": 0
     }
    },
    "ausw": {
@@ -936,9 +936,9 @@ window.GAME_DATA.r3 = {
    "ende": "Vielen Dank für Ihre Zeit. Ich bin sicher, wir hören voneinander.",
    "joker": {
     "jason": {
-     "t": "3.000 Wohnungen mit Abwärme heizen senkt Heizkosten. Die Leute freuen sich.",
-     "tend": "leicht positiv",
-     "d": 1
+     "t": "3.000 Wohnungen mit Abwärme heizen ist schön. Von schnelleren Stadt-Diensten merken die Leute im Alltag aber wenig. Gleicht sich aus.",
+     "tend": "neutral",
+     "d": 0
     },
     "ada": {
      "t": "Daten gehören der Stadt, gut. Dass nur Skyleaf selbst das kontrolliert, weniger gut. Gleicht sich aus.",
@@ -946,9 +946,9 @@ window.GAME_DATA.r3 = {
      "d": 0
     },
     "nela": {
-     "t": "Viel Strom, ja. Aber Ökostrom, Abwärme zum Heizen und kleine Modelle für kleine Aufgaben. Unterm Strich klar nachhaltig.",
-     "tend": "deutlich positiv",
-     "d": 2
+     "t": "Viel Strom, ja. Aber Ökostrom, Abwärme zum Heizen und kleine Modelle für kleine Aufgaben. Unterm Strich leicht im Plus.",
+     "tend": "leicht positiv",
+     "d": 1
     }
    },
    "ausw": {
@@ -1060,19 +1060,19 @@ window.GAME_DATA.r3 = {
    "ende": "Danke! Rohr 4711 lässt grüßen.",
    "joker": {
     "jason": {
-     "t": "Weniger Baustellen, weniger kaputte Straßen. Das merkt jede:r, der morgens zur Schule will.",
-     "tend": "deutlich positiv",
-     "d": 2
-    },
-    "ada": {
-     "t": "Die KI meldet, Menschen prüfen, Fehlalarme werden offen zugegeben. Sauber.",
+     "t": "Weniger Baustellen, weniger kaputte Straßen. Das merkt man morgens auf dem Schulweg.",
      "tend": "leicht positiv",
      "d": 1
     },
+    "ada": {
+     "t": "Die KI meldet, Menschen prüfen, Fehlalarme werden offen zugegeben. Sauber, aber fürs Vertrauen ändert sich wenig.",
+     "tend": "neutral",
+     "d": 0
+    },
     "nela": {
-     "t": "Trinkwasser ist kostbar. Jeden Tag 40 Schwimmbecken weniger Verlust, bei kaum Stromverbrauch. Richtig nachhaltig.",
-     "tend": "stark positiv",
-     "d": 3
+     "t": "Trinkwasser ist kostbar. Jeden Tag 40 Schwimmbecken weniger Verlust, bei kaum Stromverbrauch. Das hilft.",
+     "tend": "leicht positiv",
+     "d": 1
     }
    },
    "ausw": {
