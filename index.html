@@ -719,7 +719,17 @@ function decFx(id, d, prevBudget){
 // Zwei Layouts: quer (feste Bühne 1180 × 820, Tablet) und hochkant (Handy und Tablet hochkant):
 // schmale Bühne SW × SH, Breite 400–640, Höhe nach Bildschirm. Die Bildschirme fragen PORT ab.
 let PORT = false, SW = 1180, SH = 820;
+function vpFix(){
+  if (navigator.standalone !== true) return;
+  const vp = document.getElementById('vp'); if (!vp) return;
+  let pt = document.getElementById('satprobe'); if (!pt) { pt = document.createElement('div'); pt.id = 'satprobe'; pt.style.cssText = 'position:fixed;left:0;top:0;width:1px;height:env(safe-area-inset-top,0px);visibility:hidden;pointer-events:none'; document.body.appendChild(pt); }
+  const sat = pt.offsetHeight || 0, portrait = matchMedia('(orientation: portrait)').matches;
+  const H = portrait ? Math.max(screen.width, screen.height) : Math.min(screen.width, screen.height);
+  document.documentElement.style.height = H + 'px'; document.body.style.height = H + 'px';
+  vp.style.top = sat + 'px'; vp.style.bottom = 'auto'; vp.style.height = (H - sat) + 'px';
+}
 function fit(){
+  vpFix();
   const vr = document.getElementById('vp').getBoundingClientRect();
   const w = vr.width || innerWidth, h = vr.height || innerHeight, port = h > w * 1.05;
   // Hochformat: Bühne fast 1:1 zur Gerätebreite (scharf, gut lesbar), nur sehr schmale Geräte leicht verkleinert
@@ -738,6 +748,10 @@ function fit(){
 }
 const RERENDER = ['start','name','overview','news','stadt','stand','zeitung','lernliste','bilanz','finale','urkunde'];
 addEventListener('resize', () => fit());
+addEventListener('orientationchange', () => setTimeout(fit, 300));
+if (window.visualViewport) visualViewport.addEventListener('resize', () => fit());
+try { let rh = 0; new ResizeObserver(() => { const v = document.getElementById('vp'); const hh = v ? Math.round(v.getBoundingClientRect().height) : 0; if (hh && hh !== rh) { rh = hh; fit(); } }).observe(document.getElementById('vp')); } catch (e) {}
+[150, 600, 1500].forEach(ms => setTimeout(() => fit(), ms));
 // Feste Bühne: nichts darf die Bühne selbst verschieben (Fokus, scrollIntoView)
 document.addEventListener('scroll', (e) => {
   const t = e.target;
