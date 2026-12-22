@@ -441,6 +441,20 @@ button{font-family:inherit;color:inherit}
 .port .asheet{flex:none;max-height:72%;display:flex;flex-direction:column;border-radius:28px 28px 0 0;background:rgba(255,251,247,.97);box-shadow:0 -10px 30px rgba(36,28,78,.18);padding:18px 20px calc(var(--pb) + 6px);gap:12px;box-sizing:border-box;position:relative;z-index:2}
 .port .asheet .ascroll{overflow-y:auto;min-height:0;display:flex;flex-direction:column;gap:12px}
 .port .asheet .btn{width:100%;height:56px;justify-content:center;flex:none}
+
+/* patch3 */
+.tbglass > [data-act="pause"]{order:99}
+.port .tbglass > #tb-werte,.port .tbglass > .awerte{order:100}
+.port .modal > .glass{width:100%!important;margin:0!important}
+.port .revfoot{flex-direction:column;align-items:stretch!important;gap:10px!important}
+.port .revfoot > span{flex:none!important;text-align:center}
+.port .revfoot .btn{width:100%;height:54px;justify-content:center}
+.port .insp{background:rgba(255,251,247,.98)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.port .mhen .fill,.port .mpitch .fill{display:block!important}
+.port .cinesub{display:grid!important;grid-template-columns:auto 1fr;column-gap:12px!important;row-gap:14px!important;align-items:center!important;text-align:left}
+.port .cinesub > p{grid-column:2;margin:0;font-size:18px!important}
+.port .cinesub.nofav > p{grid-column:1 / -1}
+.port .cinesub > .btn{grid-column:1 / -1}
 </style>
 </head>
 <body>
@@ -742,7 +756,7 @@ const P = id => ALLP.find(p => p.id === id);
 const nm = s => s.replace(/\[Name\]/g, esc(S.name || 'du'));
 
 const ICO = {
-  pulse:'<path d="M3 12h4l2-5 4 10 2-5h6"/>', plus:'<path d="M12 5v14M5 12h14"/>', pause:'<path d="M8 5v14M16 5v14"/>', chevup:'<path d="M6 15l6-6 6 6"/>', back:'<path d="M15 6l-6 6 6 6"/>', next:'<path d="M9 6l6 6-6 6"/>',
+  pulse:'<path d="M3 12h4l2-5 4 10 2-5h6"/>', plus:'<path d="M12 5v14M5 12h14"/>', pause:'<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>', chevup:'<path d="M6 15l6-6 6 6"/>', back:'<path d="M15 6l-6 6 6 6"/>', next:'<path d="M9 6l6 6-6 6"/>',
   send:'<path d="M5 12h14M13 6l6 6-6 6"/>',
   news:'<path d="M4 5h13v14H6a2 2 0 0 1-2-2V5z"/><path d="M17 9h3v8a2 2 0 0 1-2 2M8 9h5M8 13h5"/>',
   city:'<path d="M3 21h18M5 21V10l4-3v14M9 21V4h6v17M15 21V9l4 2v10"/>',
@@ -826,7 +840,13 @@ function wait(ms){
 }
 function guard(my){ if (my !== RUN) throw ABORT; }
 const C = { list:null, foot:null };
-function scrollDown(){ if (C.list) requestAnimationFrame(() => { C.list.scrollTop = C.list.scrollHeight; }); }
+function scrollDown(force){ const L = C.list; if (!L) return;
+  if (!L._sk) { L._sk = 1; L._stick = true; const mark = () => { L._ut = Date.now(); };
+    L.addEventListener('touchstart', mark, { passive:true }); L.addEventListener('wheel', mark, { passive:true }); L.addEventListener('pointerdown', mark);
+    L.addEventListener('scroll', () => { if (Date.now() - (L._ut || 0) < 1500) L._stick = L.scrollHeight - L.scrollTop - L.clientHeight < 70; }, { passive:true }); }
+  if (force === true) L._stick = true;
+  if (!L._stick) return;
+  requestAnimationFrame(() => { L.scrollTop = L.scrollHeight; }); }
 function addMsg(node){ if (typeof node === 'string') node = el(node); C.list.appendChild(node); scrollDown(); setTimeout(scrollDown, 300); keepHist(); return node; }
 function keepHist(){ if (CUR.pitch && C.list && C.list.isConnected) { S.hist = S.hist || {}; S.hist[CUR.pitch.id] = C.list.innerHTML; } }
 const avImg = (sp) => `<img class="av" src="${IMG+sp.av}" alt="" style="background:${sp.bg}">`;
@@ -835,20 +855,20 @@ async function say(sp, html, extraDelay=0){
   const my = RUN;
   const len = html.replace(/<[^>]+>/g,'').length;
   const typ = addMsg(`<div class="msg">${avImg(sp)}<div class="bub typing"><span></span><span></span><span></span></div></div>`);
-  await wait(Math.min(1700, 380 + len*13) + extraDelay);
+  await wait(Math.min(1500, 400 + len*10) + extraDelay);
   guard(my);
   typ.remove();
   addMsg(`<div class="msg">${avImg(sp)}<div class="bub">${html}</div></div>`);
   const vx = voxOf(sp); if (vx) babble(vx, Math.min(7, 3 + Math.floor(len/40))); else sfx('pop');
-  await wait(220); guard(my);
+  await wait(Math.min(2800, 500 + len*20)); guard(my);
 }
-function meSay(html){ sfx('tap'); addMsg(`<div class="msg me">${avImg(meSp())}<div class="bub">${html}</div></div>`); }
+function meSay(html){ sfx('tap'); scrollDown(true); addMsg(`<div class="msg me">${avImg(meSp())}<div class="bub">${html}</div></div>`); }
 async function block(sp, inner){
   const my = RUN;
   const typ = addMsg(`<div class="msg">${sp ? avImg(sp) : '<div style="width:40px;flex:none"></div>'}<div class="bub typing"><span></span><span></span><span></span></div></div>`);
   await wait(700); guard(my); typ.remove();
   const n = addMsg(`<div class="msg">${sp ? avImg(sp) : ''}${inner}</div>`);
-  await wait(400); guard(my);
+  await wait(1000); guard(my);
   return n;
 }
 function choose(opts, label='Deine Antwort', noEcho=false){
@@ -913,7 +933,7 @@ function setFig(src){
 }
 function headbar(kicker, pct){
   const prog = pct != null ? `<div style="flex:1;height:12px;border-radius:6px;background:rgba(36,28,78,.10);overflow:hidden"><div id="prog" style="width:${pct}%;height:12px;border-radius:6px;background:linear-gradient(90deg,#E8479A,#B40055);transition:width .5s"></div></div>` : '<div style="flex:1"></div>';
-  return `<div class="hbar" style="height:70px;flex:none;display:flex;align-items:center;gap:18px;padding:0 12px 0 22px"><span class="kick" style="flex:none">${kicker}</span>${prog}<button class="ib" data-act="pause" aria-label="Pause">${ico('pause',18,'#241C4E',2.8)}</button></div>`;
+  return `<div class="hbar" style="height:70px;flex:none;display:flex;align-items:center;gap:18px;padding:0 12px 0 22px"><span class="kick" style="flex:none">${kicker}</span>${prog}<button class="ib" data-act="pause" aria-label="Menü">${ico('pause',18,'#241C4E',2.8)}</button></div>`;
 }
 function setProg(p){ const e = document.getElementById('prog'); if (e) e.style.width = p + '%'; }
 
@@ -922,7 +942,7 @@ function topbar(mode){ // mode: 'over' | 'pitch'
   const j = D.jokers.map(jk => `<button class="tbj" data-joker="${jk.id}" aria-label="${jk.name} fragen" title="${jk.name} · ${jk.valName}"><img src="${IMG+jk.head}" alt="" style="width:40px;height:40px;border-radius:20px;object-fit:cover;border:2.5px solid #FFFFFF;box-sizing:border-box;box-shadow:0 4px 10px rgba(70,30,90,.18);background:${jk.bg};display:block"><span class="jcnt" style="position:absolute;right:-4px;top:-4px;min-width:19px;height:19px;border-radius:10px;background:#241C4E;color:#FFFFFF;font:700 11px Outfit,sans-serif;display:none;align-items:center;justify-content:center;border:2px solid #FFFFFF;box-sizing:border-box"></span></button>`).join('');
   return `<div class="tbar" style="height:76px;box-sizing:border-box;padding:10px 14px 8px;flex:none;position:relative;z-index:2">
     <div class="glass tbglass" style="height:58px;border-radius:22px;display:flex;align-items:center;gap:12px;padding:0 6px">
-      <button class="ib" data-act="pause" aria-label="Pause">${ico('pause',18,'#241C4E',2.8)}</button>
+      <button class="ib" data-act="pause" aria-label="Menü">${ico('pause',18,'#241C4E',2.8)}</button>
       <div id="tb-timer" data-tour="timer" style="width:120px;height:46px;flex:none;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:7px;border-radius:23px;background:#FFFFFF">
         <span id="tb-ti">${ico('clock',20,'#241C4E',2.4)}</span><span id="tb-t" style="font:600 24px Outfit,sans-serif;font-variant-numeric:tabular-nums">${fmtT(S.t)}</span></div>
       <div data-tour="budget" id="tb-budget" style="cursor:pointer;width:200px;height:46px;flex:none;box-sizing:border-box;display:flex;align-items:center;gap:9px;padding:0 14px 0 10px;border-radius:23px;background:#FFFFFF">${coin(28)}
@@ -962,7 +982,7 @@ function jokerTip(){
   const t = el(`<div id="joktip" class="card" style="position:absolute;z-index:45;right:${right}px;top:${(r.bottom-sr.top)/s + 12}px;width:340px;padding:14px 16px;border-radius:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 0 0 2.5px #FAC328,0 14px 28px rgba(70,30,90,.18);animation:pop .25s both">
     <span style="position:absolute;right:14px;top:-9px;width:16px;height:16px;background:#FFFFFF;transform:rotate(45deg);box-shadow:-2.5px -2.5px 0 0 #FAC328"></span>
     <b style="font:600 17px Outfit,sans-serif">Deine Expert:innen</b>
-    <span style="font-size:14px;font-weight:700;line-height:1.45;color:#3F3558">Hol sie dir in ein Gespräch: Tipp dort oben auf ein Gesicht, dann schaut sich die Person die Idee an. Jede:n kannst du pro Gespräch einmal fragen. Nach jeder Lern-Session kommt pro Person eine Frage dazu.</span>
+    <span style="font-size:14px;font-weight:700;line-height:1.45;color:#3F3558">Hol sie dir in ein Gespräch: Tipp dort oben auf ein Gesicht, dann schaut sich die Person die Idee an. Jede:n kannst du einmal pro Runde fragen. Nicht genutzte Fragen verfallen am Rundenende.</span>
     <div style="display:flex;flex-direction:column;gap:8px">${rows}</div></div>`);
   $st.appendChild(t);
   const close = () => { t.remove(); document.removeEventListener('pointerdown', onDoc, true); };
@@ -1011,10 +1031,7 @@ setInterval(() => {
   if (S.t <= 0) timeUp();
 }, 1000);
 
-setInterval(() => {
-  const f = document.getElementById('fig'); if (!f || Math.random() > .16) return;
-  anim(f.parentNode, [{ transform:'translateY(0)' }, { transform:'translateY(-9px)', offset:.3 }, { transform:'translateY(1px)', offset:.7 }, { transform:'translateY(0)' }], { duration: 480, easing:'ease-out' });
-}, 1000);
+/* Zufallshüpfer entfernt (Feedback 22.12.) */
 function eilToast(){
   const n = RD().news.find(x => x.eil);
   sfx('alarm');
@@ -1072,13 +1089,13 @@ function openPause(){
   paused = true;
   const cn = Math.max(S.cardN, CUR.gotCard || 0);
   modal(`<div class="glass" style="width:460px;padding:28px 30px;display:flex;flex-direction:column;gap:14px;background:rgba(255,251,247,.95)">
-    <div style="display:flex;align-items:center;justify-content:space-between"><h2 style="font-size:30px">Pause</h2>${S.phase==='round'?`<span class="tag" style="background:#FFFFFF;color:#241C4E">${ico('clock',13,'#241C4E',2.6)}${fmtT(S.t)}</span>`:''}</div>
-    ${cn ? juryCard(398, cn, 99, cn > 3) : ''}
+    <div style="display:flex;align-items:center;justify-content:space-between"><h2 style="font-size:30px">Pause und Ton</h2>${S.phase==='round'?`<span class="tag" style="background:#FFFFFF;color:#241C4E">${ico('clock',13,'#241C4E',2.6)}${fmtT(S.t)}</span>`:''}</div>
+    ${cn ? (PORT ? juryCard(398, cn, 99, cn > 3).replace(/width:\d+px;/, 'width:auto;') : juryCard(398, cn, 99, cn > 3)) : ''}
     <button class="btn btn-p" data-m="close">${ico('play',18,'#FFFFFF',2.6)}Weiterspielen</button>
     <div style="display:flex;gap:10px"><button class="btn btn-s btn-sm" data-m="snd" style="flex:1">${SND_ON ? 'Ton: an' : 'Ton: aus'}</button><button class="btn btn-s btn-sm" data-m="mus" style="flex:1">${MUS_ON ? 'Musik: an' : 'Musik: aus'}</button></div>
     <button class="btn btn-s btn-sm" data-m="restart">${ico('restart',18,'#241C4E',2.4)}Neu starten</button>
   </div>`, { close: () => { paused = false; }, snd: () => { SND_ON = !SND_ON; try { localStorage.setItem('hoh_snd', SND_ON ? '1' : '0'); } catch(e) {} if (SND_ON) { sfx('yes'); setMusic(MUS.want, true); } musVol(); openPause(); }, mus: () => { MUS_ON = !MUS_ON; try { localStorage.setItem('hoh_mus', MUS_ON ? '1' : '0'); } catch(e) {} if (MUS_ON) setMusic(MUS.want, true); musVol(); openPause(); }, restart: () => { paused = false; wipe(); S = fresh(); go('start'); } });
-  const m = document.getElementById('modal'); if (m) { m.style.alignItems = 'center'; m.firstChild.style.maxHeight = '790px'; m.firstChild.style.overflowY = 'auto'; }
+  const m = document.getElementById('modal'); if (m) { m.style.alignItems = 'center'; m.firstChild.style.maxHeight = (PORT ? SH - 30 : 790) + 'px'; m.firstChild.style.overflowY = 'auto'; }
 }
 $st.addEventListener('click', (e) => {
   const a = e.target.closest('[data-act]'); if (!a) return;
@@ -1115,15 +1132,15 @@ function sceneLayer(key, inner='', fx=590){
   const c = SCN[key];
   const f = c.dark ? 'filter:brightness(.38) saturate(1.25)' : c.studio ? 'filter:blur(10px) brightness(.42) saturate(1.3)' : '';
   const wide = c.src === 'H04.jpg';
-  return `<div class="cl" style="position:absolute;top:0;left:0;right:0;bottom:0;overflow:hidden">${PORT && wide ? `<img class="scene" src="${IMG+c.src}" alt="" style="filter:blur(16px) brightness(.75);transform:scale(1.1)">` : ''}<div style="${boxFit(wide, fx)}"><div class="cam" style="position:absolute;top:0;left:0;width:1180px;height:820px;transform-origin:50% 50%">
+  return `<div class="cl" style="position:absolute;top:0;left:0;right:0;bottom:0;overflow:hidden">${PORT && wide ? `<img class="scene" src="${IMG+c.src}" alt="" style="filter:blur(16px) brightness(.75);transform:scale(1.1)">` : ''}<div style="${boxFit(wide, fx)}"><div class="cam" style="position:absolute;top:0;left:0;width:1180px;height:820px;transform-origin:50% 50%;will-change:transform;backface-visibility:hidden">
     <img class="scene" src="${IMG+c.src}" alt="" style="${f}">${inner}</div></div></div>`;
 }
 // Figur frei im Raum (Flex-Wrapper, keine Prozent-Verschiebung wegen Safari)
 function roomFig(src, cx, h, bottom, extra=''){
-  const sw = Math.round(h * .42), sh = Math.max(10, Math.round(h * .05));
+  const sw = Math.round(h * .36), sh = Math.max(10, Math.round(h * .06));
   return `<div class="rfig" style="position:absolute;left:${cx - 150}px;width:300px;bottom:${bottom}px;height:${h}px;display:flex;justify-content:center;align-items:flex-end">
-    <div class="fshadow" style="position:absolute;left:${150 - sw/2}px;bottom:${-sh/2}px;width:${sw}px;height:${sh}px;border-radius:50%;background:radial-gradient(closest-side,rgba(40,20,40,.55),rgba(40,20,40,0))"></div>
-    <img src="${IMG+src}" alt="" style="position:relative;height:${h}px;width:auto;max-width:none;flex:none;filter:drop-shadow(0 6px 8px rgba(70,30,90,.25))">${extra}</div>`;
+    <div class="fshadow" style="position:absolute;left:${150 - sw/2}px;bottom:${-Math.round(sh*.3)}px;width:${sw}px;height:${sh}px;border-radius:50%;background:radial-gradient(closest-side,rgba(30,14,34,.62),rgba(30,14,34,.34) 55%,rgba(30,14,34,0))"></div>
+    <img src="${IMG+src}" alt="" style="position:relative;height:${h}px;width:auto;max-width:none;flex:none">${extra}</div>`;
 }
 // Vollbild-Sequenz mit Untertitel-Blase. Antippen = weiter. rebuild: Aufrufer baut danach einen neuen Screen (Overlay blendet darüber aus)
 function cine(shots, { skip=true, rebuild=true }={}){
@@ -1160,7 +1177,7 @@ function cine(shots, { skip=true, rebuild=true }={}){
       Promise.race([im0.decode ? im0.decode().catch(() => {}) : Promise.resolve(), new Promise(r => setTimeout(r, 700))]).then(() => {
       if (done || i !== idx) { L.remove(); return; }
       const cam = L.querySelector('.cam');
-      const [a, b] = s.kb || [[0,0,1.08],[0,0,1]];
+      const [a, b] = (PORT && s.kbp) || s.kb || [[0,0,1.08],[0,0,1]];
       const tf = ([x,y,k]) => `translate(${(sc.ox||0)+x}px,${(sc.oy||0)+y}px) scale(${(sc.z||1)*k})`;
       cam.style.transform = tf(a);
       anim(cam, [{ transform:tf(a) }, { transform:tf(b) }], { duration: s.dur || 9000, easing:'cubic-bezier(.45,.05,.55,.95)', fill:'forwards' });
@@ -1344,7 +1361,7 @@ R.name = () => {
 /* Gemeinsames Chat-Layout mit Henrik */
 const HEN = { av:D.henrik.head, bg:D.henrik.bg };
 function henHead(kicker, pct){
-  return `<div class="mhead"><div class="mrow"><img class="mav" src="${IMG+D.henrik.head}" alt="" style="background:${D.henrik.bg}"><div class="mht"><b>${D.henrik.name}</b><span>${kicker}</span></div>${pct != null ? `<div class="mprog"><div id="prog" style="width:${pct}%;height:100%;border-radius:3px;background:#B40055;transition:width .5s"></div></div>` : ''}<button class="ib" data-act="pause" aria-label="Pause">${ico('pause',16,'#241C4E',2.8)}</button></div></div>`;
+  return `<div class="mhead"><div class="mrow"><img class="mav" src="${IMG+D.henrik.head}" alt="" style="background:${D.henrik.bg}"><div class="mht"><b>${D.henrik.name}</b><span>${kicker}</span></div>${pct != null ? `<div class="mprog"><div id="prog" style="width:${pct}%;height:100%;border-radius:3px;background:#B40055;transition:width .5s"></div></div>` : ''}<button class="ib" data-act="pause" aria-label="Menü">${ico('pause',16,'#241C4E',2.8)}</button></div></div>`;
 }
 function henrikLayout(kicker, pct, bgBlur=3){
   if (PORT) {
@@ -1374,7 +1391,7 @@ R.intro = async () => {
   $st.innerHTML = `<div class="scr" style="background:#241C4E"></div>`;
   const ps = ROUNDS[0].pitches;
   const ok = await cine([
-    { s:'stadt', kb:[[0,-40,1.22],[0,0,1.02]], kicker:'Willkommen in', title:'NovaPolis', line: nm('Hey [Name]! Willkommen in NovaPolis, unserer Stadt.'), sfx: () => tusch() },
+    { s:'stadt', kb:[[0,-40,1.22],[0,0,1.02]], kbp:[[0,-150,1.5],[0,-118,1.3]], kicker:'Willkommen in', title:'NovaPolis', line: nm('Hey [Name]! Willkommen in NovaPolis, unserer Stadt.'), sfx: () => tusch() },
     { s:'rathaus', kb:[[0,0,1.02],[0,30,1.14]],  line:'Da vorne ist das Rathaus. Dort tagt die Zukunftsjury. Wir prüfen neue Ideen, bevor die Stadt Geld dafür ausgibt.' },
     { s:'halle', kb:[[0,0,1],[0,-10,1.16]], line:'Jede Woche kommen Leute aus der Stadt zu uns und wollen Geld für ihre KI-Ideen.' },
     { s:'foyer', kb:[[0,0,1.14],[0,0,1.02]], line:'Manche sind genial. Manche sind vor allem laut.',
@@ -1413,7 +1430,7 @@ R.lobby = async () => {
   const order = [1,2,0,3];
   const ok = await cine([{ s:'foyer', kb:[[0,0,1.1],[0,0,1]], dur:7000,
     kicker:`Runde ${S.round} · ${r.kicker}`, title:'Heute im Wartezimmer',
-    line:`Vier Gäste, vier Ideen und ${nd(r.budget)} NovaDollar. Zwölf Minuten hast du. Viel Erfolg!`, btn:'Los geht’s',
+    line:`Vier Gäste, vier Ideen und ${nd(r.budget)} NovaDollar. Du hast zwölf Minuten. Viel Erfolg!`, btn:'Los geht’s',
     inner: () => order.map(i => roomFig(ps[i].poses.def, SPOT[i][0], fh(SPOT[i][1]), 820 - SPOT[i][1])).join('')
       + order.map(i => tagOf(ps[i], SPOT[i][0], SPOT[i][1] - fh(SPOT[i][1]) - 50)).join(''),
     sfx: () => tusch(),
@@ -1424,7 +1441,7 @@ R.lobby = async () => {
 /* 04 Lern-Session */
 R.lern = () => (S.round === 1 ? lern1 : S.round === 2 ? lern2 : lern3)();
 function startRound(){
-  if (!S.granted[S.round]) { S.granted[S.round] = true; D.jokers.forEach(j => S.jok[j.id] = (S.jok[j.id] || 0) + 1); }
+  if (!S.granted[S.round]) { S.granted[S.round] = true; D.jokers.forEach(j => S.jok[j.id] = 1); }
   S.cardN = [0,3,5,7][S.round];
   S.phase = 'round'; S.t = ROUND_SECONDS; S.budget = RD().budget; S.eil = false;
   go('lobby');
@@ -1493,20 +1510,19 @@ const lern2 = async () => {
         <div style="line-height:1.25"><div style="font:700 15px Outfit,sans-serif">nova_insider_24</div><div style="font-size:12px;font-weight:700;color:#5B4E6E">Pulse · vor 2 Std.</div></div></div>
       <div style="padding:0 14px 10px;font-size:16px;font-weight:700;line-height:1.4">EXKLUSIV: Henrik Voss verkündet, ab Montag ist das Freibad für alle gratis! Sofort teilen!!</div>
       <div style="position:relative;height:210px;background:radial-gradient(circle at 50% 40%,#FFE6D2,#F2A65A)">
-        <img src="${IMG+D.henrik.head2}" alt="Video-Standbild mit Henrik" style="position:absolute;left:50%;top:14px;height:196px;transform:translateX(-50%)">
-        <span style="position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:31px;background:rgba(36,28,78,.6);display:flex;align-items:center;justify-content:center">${ico('play',30,'#FFFFFF',2.6)}</span>
-        <span style="position:absolute;right:10px;bottom:10px;padding:2px 8px;border-radius:8px;background:rgba(36,28,78,.75);color:#FFFFFF;font-size:12px;font-weight:800">0:14</span></div>
+        <img src="${IMG+D.henrik.head2}" alt="Foto mit Henrik" style="position:absolute;left:50%;top:14px;height:196px;transform:translateX(-50%)">
+        </div>
       <div style="display:flex;gap:18px;padding:10px 14px;font-size:13px;font-weight:800;color:#5B4E6E"><span>12.400 geteilt</span><span>3.100 Kommentare</span></div></div>`);
     await say(HEN, 'Bevor du so was teilst: Was prüfst du? Such dir drei Dinge aus.');
     setProg(70);
-    const DF = ['Wer hat das gepostet?', 'Sieht das Gesicht echt aus?', 'Ist es als KI gekennzeichnet?', 'Wie oft wurde es geteilt?', 'Berichten seriöse Quellen auch darüber?', 'Klingt die Stimme wie Henrik?'];
+    const DF = ['Wer hat das gepostet?', 'Sieht das Gesicht echt aus?', 'Ist es als KI gekennzeichnet?', 'Wie oft wurde es geteilt?', 'Berichten seriöse Quellen auch darüber?', 'Sehen Hände und Hintergrund echt aus?'];
     const DF_OK = [0, 2, 4];
     const picked = await pickN(DF, 3, 'Was prüfst du?');
     const hits = picked.filter(i => DF_OK.includes(i)).length;
     await say(HEN, hits === 3 ? 'Genau die drei hätte ich auch genommen!' : hits === 2 ? 'Zwei von drei, gut!' : 'Gute Idee, genauer hinzuschauen. Aber das hilft hier wenig.');
-    if (picked.some(i => i === 1 || i === 5)) await say(HEN, 'Gesicht und Stimme kann KI inzwischen täuschend echt nachmachen. Darauf kannst du dich nicht verlassen.');
+    if (picked.some(i => i === 1 || i === 5)) await say(HEN, 'Gesicht, Hände und Hintergrund kann KI inzwischen täuschend echt hinbekommen. Darauf kannst du dich nicht verlassen.');
     if (picked.includes(3)) await say(HEN, 'Und viele Shares heißen nur, dass viele es geglaubt haben. Nicht, dass es stimmt.');
-    await say(HEN, 'Übrigens: Das Video ist gefälscht. Der Account ist zwei Tage alt, es gibt keine Kennzeichnung, und Nova News weiß von nichts. Das Freibad kostet weiter drei NovaDollar.');
+    await say(HEN, 'Übrigens: Das Foto ist gefälscht. Der Account ist zwei Tage alt, es gibt keine Kennzeichnung, und Nova News weiß von nichts. Das Freibad kostet weiter drei NovaDollar.');
     await say(HEN, 'Deshalb reicht Hingucken nicht. Frag lieber: Wer hat es veröffentlicht? Ist es als KI gekennzeichnet? Und berichten andere seriöse Quellen auch darüber?');
     await say(HEN, 'Auf deine Jury-Karte kommen deshalb zwei neue Prüffragen.');
     await block(null, pad40 + juryCard(400, 5, 3, true));
@@ -1525,7 +1541,7 @@ const lern3 = async () => {
   try {
     await say(HEN, nm('Letzte Runde, [Name]. Jetzt wird’s groß: Strom, Wasser, Arbeitsplätze. In diesen Jobs arbeiten Menschen jeden Tag mit KI.'));
     await say(HEN, 'Ich hab vor 35 Jahren als Netzmonteur angefangen. Damals hatten wir ein Handbuch, dicker als ein Ziegelstein. Heute haben die Teams ein Tablet, und eine KI schlägt vor, wo sie zuerst suchen sollen.');
-    await say(HEN, 'Das Wichtigste dabei: Die KI liefert den <b>Entwurf</b>, der Mensch macht ihn fertig. Wie bei deinem Referat. KI kann helfen, aber abgeben tust du es, und du stehst dafür gerade.');
+    await say(HEN, 'Das Wichtigste dabei: Die KI liefert den <b>Entwurf</b>, der Mensch macht ihn fertig. Wie bei deinem Referat. KI kann helfen, aber du gibst es ab und stehst dafür gerade.');
     setProg(15);
     const c = await choose(['Und wenn die KI besser ist als der Mensch?','Verstanden.']);
     if (c === 0) await say(HEN, 'Bei manchen Aufgaben ist sie schneller und genauer. Aber wenn es um Menschen geht oder um Strom für die ganze Stadt, muss jemand eingreifen können, der Verantwortung trägt.');
@@ -1822,6 +1838,8 @@ function startTour(){
     tip.querySelector('.btn-skip').onclick = finish;
   };
   requestAnimationFrame(show);
+  setTimeout(() => { if (CUR.tour && i === 0) show(); }, 900);
+  const onRs = () => { if (!CUR.tour) return window.removeEventListener('resize', onRs); show(); }; window.addEventListener('resize', onRs);
 }
 
 /* 08 Pitch-Gespräch */
@@ -1972,13 +1990,13 @@ function pitchReview(p, sp){
   const fig = document.getElementById('fig'); if (fig) fig.src = IMG + p.poses.def;
   jokerOffer(p);
   C.foot.style.padding = '14px 22px 18px';
-  C.foot.innerHTML = `<div style="display:flex;align-items:center;gap:14px"><span style="flex:1;font-size:14px;font-weight:700;color:#5B4E6E;line-height:1.4">Das Gespräch ist vorbei. Du kannst nachlesen und Jason, Ada oder Nela um ihre Meinung bitten.</span><button class="btn btn-p btn-sm" id="b-back-ov">Zur Übersicht${ico('next',18,'#FFFFFF',2.8)}</button></div>`;
+  C.foot.innerHTML = `<div class="revfoot" style="display:flex;align-items:center;gap:14px"><span style="flex:1;font-size:14px;font-weight:700;color:#5B4E6E;line-height:1.4">Das Gespräch ist vorbei. Du kannst nachlesen und Jason, Ada oder Nela um ihre Meinung bitten.</span><button class="btn btn-p btn-sm" id="b-back-ov">Zur Übersicht${ico('next',18,'#FFFFFF',2.8)}</button></div>`;
   document.getElementById('b-back-ov').onclick = (e) => { e.stopPropagation(); sfx('tap'); go('overview'); };
   requestAnimationFrame(() => { C.list.scrollTop = C.list.scrollHeight; l.scrollTop = l.scrollHeight; });
 }
 function juryModal(){
   const cn = Math.max(S.cardN, CUR.gotCard || 0) || 3;
-  if (PORT) return modal(`<div class="msheet"><span class="grab"></span>${juryCard(SW - 40, cn, 99, cn > 3).replace(/width:\d+px;/, 'width:auto;').replace('box-shadow:0 0 0 3px #B40055,0 14px 28px rgba(180,0,85,.18)', 'box-shadow:none;padding:4px 0')}<button class="btn btn-p btn-sm" data-m="close">Zurück zum Gespräch</button></div>`, {});
+  if (PORT) return modal(`<div class="msheet"><span class="grab"></span>${juryCard(SW - 40, cn, 99, cn > 3).replace(/width:\d+px;/, 'width:auto;').replace('box-shadow:0 0 0 3px #B40055,0 14px 28px rgba(180,0,85,.18)', 'box-shadow:none;padding:6px 8px')}<button class="btn btn-p btn-sm" data-m="close">Zurück zum Gespräch</button></div>`, {});
   modal(`<div style="display:flex;flex-direction:column;gap:14px;align-items:center">${juryCard(420, cn, 99, cn > 3)}<button class="btn btn-p btn-sm" data-m="close">Zurück zum Gespräch</button></div>`, {});
 }
 function jokerHint(){
@@ -2060,7 +2078,7 @@ function probTonni(p, sp){
         <span class="tag" style="margin-left:auto;background:rgba(255,255,255,.25);color:#FFFFFF">Probier’s aus</span></div>
       <div style="padding:14px;display:flex;flex-direction:column;gap:10px;background:#FFF8F1">
         <div class="tmsgs" style="display:flex;flex-direction:column;gap:10px"></div>
-        <div class="tchips" style="display:none;flex-direction:column;gap:8px"><span style="font-size:13px;font-weight:800;color:#5B4E6E">Mach deine Frage genauer, tipp Bausteine an:</span><div style="display:flex;gap:8px;flex-wrap:wrap"></div></div>
+        <div class="tchips" style="display:none;flex-direction:column;gap:8px"><span style="font-size:13px;font-weight:800;color:#5B4E6E">Mach deine Frage genauer, tipp einen oder mehrere Bausteine an:</span><div style="display:flex;gap:8px;flex-wrap:wrap"></div></div>
         <div style="display:flex;gap:8px;align-items:center">
           <div class="tq" style="flex:1;min-height:50px;border-radius:25px;border:2px solid #F3DCCB;background:#FFFFFF;padding:12px 18px;font:600 15px Nunito,sans-serif;color:#241C4E;box-sizing:border-box;line-height:1.3">Pizzakarton?</div>
           <button class="btn btn-p tsend" aria-label="Senden" style="width:50px;height:50px;padding:0;border-radius:25px;animation:pulse 1.4s infinite">${ico('send',20,'#FFFFFF',2.8)}</button></div>
@@ -2081,19 +2099,28 @@ function probTonni(p, sp){
     const draw = () => {
       row.innerHTML = chips.map((c,i) => on[i] ? `<button data-c="${i}" style="height:40px;padding:0 14px;border-radius:20px;border:none;font:700 14px Nunito,sans-serif;cursor:pointer;color:#FFFFFF;background:linear-gradient(180deg,#E8479A,#B40055);box-shadow:0 3px 0 #7A0039;display:flex;align-items:center;gap:6px">${ico('check',14,'#FFFFFF',3.2)} ${c}</button>` : `<button data-c="${i}" style="height:40px;padding:0 14px;border-radius:20px;border:2px dashed rgba(36,28,78,.28);background:#FFFFFF;font:700 14px Nunito,sans-serif;cursor:pointer;color:#241C4E">+ ${c}</button>`).join('');
       q.textContent = 'Pizzakarton?' + chips.filter((c,i) => on[i]).map(c => ' ' + c).join('');
-      send.disabled = !(on[0] && on[1]);
+      send.disabled = !(on[0] || on[1]);
       send.style.animation = send.disabled ? 'none' : 'pulse 1.4s infinite';
       row.querySelectorAll('button').forEach(b => b.onclick = (e) => { e.stopPropagation(); on[+b.dataset.c] = !on[+b.dataset.c]; draw(); });
       scrollDown();
     };
     draw();
-    C.foot.innerHTML = `<span class="kick" style="color:#5B4E6E">Probier’s aus</span><span style="font-size:15px;font-weight:700">Hänge beide Bausteine an und sende die Frage nochmal.</span>`;
-    await tap(); guard(my);
-    send.disabled = true; send.style.animation = 'none';
-    chipsBox.style.display = 'none';
-    tmsg('Pizzakarton? mit Fettflecken und Käseresten, ich wohne im Viertel Merge Quarter', true); q.textContent = '';
-    await wait(1100); guard(my);
-    tmsg('Fettig und mit Resten gehört er in den Restmüll. Saubere Teile vom Deckel kannst du abreißen und ins Altpapier geben. In deinem Viertel, dem Merge Quarter, ist die Restmülltonne die graue mit dem leuchtenden Deckel.');
+    C.foot.innerHTML = `<span class="kick" style="color:#5B4E6E">Probier’s aus</span><span style="font-size:15px;font-weight:700">Tipp einen oder mehrere Bausteine an und sende die Frage nochmal.</span>`;
+    for (;;) {
+      await tap(); guard(my);
+      send.disabled = true; send.style.animation = 'none';
+      const f = on[0], v = on[1];
+      chipsBox.style.display = 'none';
+      tmsg('Pizzakarton?' + (f ? ' mit Fettflecken und Käseresten' : '') + (v ? (f ? ', ich wohne im Viertel Merge Quarter' : ' ich wohne im Viertel Merge Quarter') : ''), true); q.textContent = '';
+      await wait(1100); guard(my);
+      if (f && v) { tmsg('Fettig und mit Resten gehört er in den Restmüll. Saubere Teile vom Deckel kannst du abreißen und ins Altpapier geben. In deinem Viertel, dem Merge Quarter, ist die Restmülltonne die graue mit dem leuchtenden Deckel.'); break; }
+      if (f) { tmsg('Fettig und mit Resten gehört er in den Restmüll. Saubere Teile vom Deckel kannst du abreißen und ins Altpapier geben.'); break; }
+      tmsg('Im Merge Quarter wird Altpapier dienstags abgeholt. Pizzakarton ist Pappe! Ab ins Altpapier. 📦');
+      await wait(700); guard(my);
+      setFig(p.poses.def);
+      await say(sp, 'Hm, das Viertel hilft ihm hier nicht weiter. Wichtig ist, wie der Karton aussieht. Probier noch einen Baustein!');
+      on[0] = false; on[1] = false; chipsBox.style.display = 'flex'; draw();
+    }
     C.foot.innerHTML = '';
     await wait(900); guard(my);
     setFig(p.poses.win || p.poses.pos);
@@ -2274,7 +2301,7 @@ const FEEDACC = { n1:'nw', n2:'nn', n3:'st', n4:'nn', eil:'nn', r2n1:'vs', r2n2:
 const hsh = s => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
 function post(n, i){
   const a = ACC[FEEDACC[n.id] || 'nn'], h = hsh(n.id), eil = !!n.eil;
-  const likes = 120 + h % 2400, rep = 8 + (h >> 4) % 300, min = eil ? 'gerade eben' : ['vor 6 Min.','vor 18 Min.','vor 34 Min.','vor 1 Std.','vor 2 Std.','vor 3 Std.'][i % 6];
+  const mx = x => { x = (x ^ (x >>> 16)) >>> 0; x = Math.imul(x, 0x45d9f3b) >>> 0; x = (x ^ (x >>> 16)) >>> 0; x = Math.imul(x, 0x45d9f3b) >>> 0; return (x ^ (x >>> 16)) >>> 0; }, likes = 120 + mx(h) % 2400, rep = 8 + mx(h ^ 0x9e3779b9) % 300, min = eil ? 'gerade eben' : ['vor 6 Min.','vor 18 Min.','vor 34 Min.','vor 1 Std.','vor 2 Std.','vor 3 Std.'][i % 6];
   return `<div class="rise fpost" style="animation-delay:${.08 + i*.07}s;background:#FFFFFF;border-radius:20px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;box-shadow:${eil ? '0 0 0 3px #E60028,' : ''}0 8px 20px rgba(50,30,90,.12)">
     <div style="display:flex;align-items:center;gap:10px">
       <span style="width:40px;height:40px;border-radius:20px;background:${a[2]};display:flex;align-items:center;justify-content:center;flex:none">${ico(a[3],20,'#FFFFFF',2.2)}</span>
@@ -2637,7 +2664,7 @@ R.ausw = () => {
     ['lq','v','n'].forEach(k => S.vals[k] = clamp(S.vals[k] + NONE_VALS[k])); S.applied.__none = true;
   }
   const head = `<div class="tbar" style="height:76px;box-sizing:border-box;padding:10px 14px 8px;flex:none;position:relative"><div class="glass tbglass" style="height:58px;border-radius:22px;display:flex;align-items:center;gap:16px;padding:0 18px 0 6px">
-      <button class="ib" data-act="pause" aria-label="Pause">${ico('pause',18,'#241C4E',2.8)}</button>
+      <button class="ib" data-act="pause" aria-label="Menü">${ico('pause',18,'#241C4E',2.8)}</button>
       <span class="kick">Auswertung · Runde ${S.round}</span>
       <div class="awerte" style="flex:1;display:flex;gap:18px;justify-content:center">${['lq','v','n'].map(k => `<div style="display:flex;align-items:center;gap:8px">${vbadge(k)}<div style="display:flex;flex-direction:column;gap:3px"><span style="font-size:10px;font-weight:800;letter-spacing:.08em;color:#5B4E6E">${VAL[k][0].toUpperCase()}</span><div id="seg-${k}">${segs(prev ? prev[k] : S.vals[k])}</div></div></div>`).join('')}</div>
       <span class="astep" style="font-size:13px;font-weight:800;color:#5B4E6E">${S.aStep+1} / ${L.length}</span></div></div>`;

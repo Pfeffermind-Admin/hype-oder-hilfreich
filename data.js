@@ -48,7 +48,7 @@ window.GAME_DATA = {
   {
    "target": "timer",
    "title": "Timer",
-   "text": "Zehn Minuten pro Runde. Die Uhr läuft, sobald du hier bist."
+   "text": "Zwölf Minuten pro Runde. Die Uhr läuft, sobald du hier bist."
   },
   {
    "target": "budget",
@@ -73,7 +73,7 @@ window.GAME_DATA = {
   {
    "target": "decide",
    "title": "Zusage/Absage",
-   "text": "Entscheiden tust du hier auf der Übersicht, bis die Runde endet."
+   "text": "Auf der Übersicht entscheidest du, bis die Runde endet."
   }
  ],
  "sortCards": [
@@ -145,7 +145,7 @@ window.GAME_DATA = {
     "neg": "F03_3.webp"
    },
    "vortrag": [
-    "Hey! Leo. Kennst du das? Du willst wissen, wann das Bürgeramt offen hat, und hängst 40 Minuten in der Warteschleife.",
+    "Hey, ich bin Leo. Kennst du das? Du willst wissen, wann das Bürgeramt offen hat, und hängst 40 Minuten in der Warteschleife.",
     {
      "img": "E02"
     },
@@ -264,7 +264,7 @@ window.GAME_DATA = {
    "title": "Tonni, der Mülltrenn-Bot",
    "price": 480000,
    "preview": "Ein Chatbot sagt dir in Sekunden, in welche Tonne dein Müll gehört.",
-   "vals": {"lq": 1, "v": 1, "n": 0},
+   "vals": {"lq": 1, "v": 0, "n": 1},
    "cardBg": "#FFE3CC",
    "avBg": "#FFE6D2",
    "accent": "#EE7A1C",

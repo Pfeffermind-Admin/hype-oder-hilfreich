@@ -77,9 +77,9 @@ window.GAME_DATA.r2 = {
      {
       "lv": "stark",
       "q": "Was passiert, wenn die KI falsch rät, welches Gerät läuft?",
-      "a": "Dann tippst du auf „stimmt nicht“, und sie fragt nach. Sie gibt nur Tipps. Ausschalten tust du selbst.",
+      "a": "Dann tippst du auf „stimmt nicht“, und sie fragt nach. Sie gibt nur Tipps. Ausschalten musst du selbst.",
       "s": "+",
-      "ins": "Die App gibt Tipps, entscheiden tust du."
+      "ins": "Die App gibt Tipps, du entscheidest."
      },
      {
       "lv": "mittel",
@@ -911,7 +911,7 @@ window.GAME_DATA.r3 = {
     [
      {
       "lv": "stark",
-      "q": "Lohnt sich der Stromverbrauch, oder braucht es das alles?",
+      "q": "Braucht jede Anfrage so viel Strom, oder geht das sparsamer?",
       "a": "Nicht jede Anfrage braucht eine große KI. Kleine Aufgaben rechnen wir mit kleinen, sparsamen Modellen. Das spart rund die Hälfte Strom.",
       "s": "+",
       "ins": "Kleine Aufgaben laufen auf sparsamen Modellen."
