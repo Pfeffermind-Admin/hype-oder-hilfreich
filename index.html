@@ -455,6 +455,9 @@ button{font-family:inherit;color:inherit}
 .port .cinesub > p{grid-column:2;margin:0;font-size:18px!important}
 .port .cinesub.nofav > p{grid-column:1 / -1}
 .port .cinesub > .btn{grid-column:1 / -1}
+.port.short .eilcard{gap:12px!important;padding:16px!important}
+.port.short .eilcard > img{height:140px!important}
+.port .toast{left:12px!important;right:12px;width:auto!important;transform:none!important}
 </style>
 </head>
 <body>
@@ -744,7 +747,7 @@ function fit(){
   if (port) { let pr = document.getElementById('sabprobe'); if (!pr) { pr = document.createElement('div'); pr.id = 'sabprobe'; pr.style.cssText = 'position:fixed;left:0;bottom:0;width:1px;height:env(safe-area-inset-bottom,0px);visibility:hidden;pointer-events:none'; document.body.appendChild(pr); }
     const sab = pr.offsetHeight || 0; document.body.style.setProperty('--pb', Math.round((sab ? sab + 10 : 24) / s) + 'px'); }
   const changed = port !== PORT; PORT = port; fit.s = s;
-  if (changed && typeof S !== 'undefined' && S && RERENDER.includes(S.screen)) go(S.screen);
+  if (changed && typeof S !== 'undefined' && S && RERENDER.includes(S.screen)) { go(S.screen); if (S.phase === 'over' && S.t <= 0 && TIMED.includes(S.screen)) timeUp(); }
 }
 const RERENDER = ['start','name','overview','news','stadt','stand','zeitung','lernliste','bilanz','finale','urkunde'];
 addEventListener('resize', () => fit());
@@ -1099,6 +1102,15 @@ function juryCard(w=380, n=3, newFrom=99, compact=false){
     <div style="display:flex;gap:8px;align-items:center;font-size:13px;font-weight:700;color:#5B4E6E;line-height:1.35;border-top:1.5px dashed #EAD6CC;padding-top:${compact?8:10}px">${ico('pause',14,'#5B4E6E',2.8)}<span>Stell dir diese Fragen in jedem Gespräch. Die Karte findest du jederzeit im Pausenmenü und im Gespräch.</span></div>
   </div>`;
 }
+function askRestart(yes, back){
+  paused = true;
+  modal(`<div class="glass" style="width:460px;padding:28px 30px;display:flex;flex-direction:column;gap:14px;background:rgba(255,251,247,.97)">
+    <h2 style="font-size:28px">Wirklich neu starten?</h2>
+    <p style="font-size:17px;line-height:1.5;color:#3F3558;margin:0">Dein bisheriger Spielstand geht dabei verloren.</p>
+    <button class="btn btn-p" data-m="back">${ico('play',18,'#FFFFFF',2.6)}Weiterspielen</button>
+    <button class="btn btn-s btn-sm" data-m="yes">${ico('restart',18,'#241C4E',2.4)}Ja, neu starten</button>
+  </div>`, { back: () => { paused = false; if (back) back(); }, yes: () => { paused = false; yes(); }, close: () => { paused = false; } });
+}
 function openPause(){
   paused = true;
   const cn = Math.max(S.cardN, CUR.gotCard || 0);
@@ -1108,7 +1120,7 @@ function openPause(){
     <button class="btn btn-p" data-m="close">${ico('play',18,'#FFFFFF',2.6)}Weiterspielen</button>
     <div style="display:flex;gap:10px"><button class="btn btn-s btn-sm" data-m="snd" style="flex:1">${SND_ON ? 'Ton: an' : 'Ton: aus'}</button><button class="btn btn-s btn-sm" data-m="mus" style="flex:1">${MUS_ON ? 'Musik: an' : 'Musik: aus'}</button></div>
     <button class="btn btn-s btn-sm" data-m="restart">${ico('restart',18,'#241C4E',2.4)}Neu starten</button>
-  </div>`, { close: () => { paused = false; }, snd: () => { SND_ON = !SND_ON; try { localStorage.setItem('hoh_snd', SND_ON ? '1' : '0'); } catch(e) {} if (SND_ON) { sfx('yes'); setMusic(MUS.want, true); } musVol(); openPause(); }, mus: () => { MUS_ON = !MUS_ON; try { localStorage.setItem('hoh_mus', MUS_ON ? '1' : '0'); } catch(e) {} if (MUS_ON) setMusic(MUS.want, true); musVol(); openPause(); }, restart: () => { paused = false; wipe(); S = fresh(); go('start'); } });
+  </div>`, { close: () => { paused = false; }, snd: () => { SND_ON = !SND_ON; try { localStorage.setItem('hoh_snd', SND_ON ? '1' : '0'); } catch(e) {} if (SND_ON) { sfx('yes'); setMusic(MUS.want, true); } musVol(); openPause(); }, mus: () => { MUS_ON = !MUS_ON; try { localStorage.setItem('hoh_mus', MUS_ON ? '1' : '0'); } catch(e) {} if (MUS_ON) setMusic(MUS.want, true); musVol(); openPause(); }, restart: () => askRestart(() => { wipe(); S = fresh(); go('start'); }, openPause) });
   const m = document.getElementById('modal'); if (m) { m.style.alignItems = 'center'; m.firstChild.style.maxHeight = (PORT ? SH - 30 : 790) + 'px'; m.firstChild.style.overflowY = 'auto'; }
 }
 $st.addEventListener('click', (e) => {
@@ -1285,7 +1297,7 @@ function eilTV(){
 let CUR = {};
 function go(screen, arg){
   keepHist();
-  RUN++; skipFn = null; closeModal();
+  RUN++; skipFn = null; closeModal(); paused = false;
   CUR = {};
   S.screen = screen;
   setMusic(SCREEN_MUS[screen] || null);
@@ -1293,7 +1305,7 @@ function go(screen, arg){
   $st.innerHTML = '';
   r(arg);
   const sc = $st.firstElementChild; if (sc) anim(sc, [{ opacity:0, transform:'scale(1.015)' }, { opacity:1, transform:'scale(1)' }], { duration: 260, easing:'ease-out' });
-  save();
+  if (screen !== 'start') save();
 }
 const R = {};
 
@@ -1315,9 +1327,10 @@ R.start = () => {
         <button class="btn btn-s btn-sm" id="b-res">Weiterspielen</button></div>` : ''}
     </div>
   </div>`;
-  document.getElementById('b-go').onclick = () => { actx(); tusch(); wipe(); S = fresh(); go('name'); };
+  document.getElementById('b-go').onclick = () => { actx(); const neu = () => { tusch(); wipe(); S = fresh(); go('name'); }; if (can) askRestart(neu); else neu(); };
   if (can) document.getElementById('b-res').onclick = () => {
     S = Object.assign(fresh(), sv);
+    if (S.phase === 'over' && S.t <= 0 && TIMED.includes(S.screen)) return startAusw();
     if (['name','intro'].includes(S.screen)) return go(S.name ? 'intro' : 'name');
     if (S.screen === 'pitch' || (S.phase === 'round' && ['news','stadt','stand'].includes(S.screen))) return go('overview');
     if (S.screen === 'stadt') return go(S.ret || 'bilanz');
@@ -1466,7 +1479,7 @@ const lern1 = async () => {
   try {
     await say(HEN, 'Erst mal die wichtigste Frage: Was ist eigentlich KI?');
     await say(HEN, 'Eine normale Maschine folgt einer <b>Regel</b>, die jemand festgelegt hat. Ein Wecker klingelt um 7, weil du 7 eingestellt hast.');
-    await say(HEN, 'Eine <b>KI</b> hat niemand Schritt für Schritt programmiert. Sie hat aus ganz vielen Beispielen ein Muster gelernt und wendet es auf Neues an.');
+    await say(HEN, 'Einer <b>KI</b> schreibt meist niemand jede Regel vor. Sie lernt aus ganz vielen Beispielen ein Muster und wendet es auf Neues an.');
     await say(HEN, 'Deine Playlist zum Beispiel: Die KI hat gesehen, was Millionen Leute nach deinem Lieblingssong hören, und schlägt dir das vor.');
     setProg(20);
     let c = await choose(['Also ist KI gar nicht schlau?','Okay, verstanden.']);
@@ -1477,11 +1490,11 @@ const lern1 = async () => {
     await say(HEN, 'Stark. Merk dir den Unterschied. Manche Leute schreiben „KI“ drauf, obwohl eine einfache Regel reichen würde.');
     await say(HEN, 'Noch ein Trick, den du kennen musst. Ergänz mal den Satz: <b>„Zum Frühstück trinke ich eine Tasse …“</b>');
     c = await choose(['Kaffee','Tee','Pommes']);
-    await say(HEN, 'Eine KI macht genau das: Sie wählt, was nach ihren Beispielen am wahrscheinlichsten passt. Kaffee 61 %, Tee 34 %, Pommes 0,1 %.');
+    await say(HEN, 'Ein Chatbot macht genau das: Er berechnet, welches Wort nach seinen Beispielen am wahrscheinlichsten passt. Zum Beispiel Kaffee 61 %, Tee 34 %, Pommes 0,1 %.');
     await block(null, `<div style="width:40px;flex:none"></div>` + chart(c));
     if (c === 2) await say(HEN, 'Respekt. Die KI hätte das nie vorgeschlagen.');
     setProg(75);
-    await say(HEN, 'Deshalb klingt KI immer sicher. Auch wenn sie etwas gar nicht weiß, schreibt sie das, was am wahrscheinlichsten klingt. Das nennt man <b>Halluzinieren</b>.');
+    await say(HEN, 'Deshalb klingt ein Chatbot immer sicher. Auch wenn er etwas gar nicht weiß, schreibt er das, was am wahrscheinlichsten klingt. Das nennt man <b>Halluzinieren</b>.');
     await choose(['Wie merke ich das?','Und was mache ich dagegen?']);
     await say(HEN, 'Nachfragen. Dafür hat die Jury drei Prüffragen. Geh sie bei jeder Idee im Kopf durch, dann merkst du schnell, wo es hakt.');
     await block(null, `<div style="width:40px;flex:none"></div>` + juryCard());
@@ -2641,7 +2654,7 @@ R.lernliste = () => {
   document.getElementById('b-stand').onclick = () => { S.ret = 'lernliste'; go('stand'); };
   document.getElementById('b-next').onclick = () => {
     if (last) return go('abschluss');
-    S.round++; S.phase = 'pre'; S.aStep = 0; S.applied = {};
+    S.round++; S.phase = 'pre'; S.aStep = 0; S.applied = {}; S.screen = 'lern';
     save(); roundZoom(() => go('lern'));
   };
 };
@@ -2825,7 +2838,7 @@ R.bilanz = () => {
   document.getElementById('b-stadt').onclick = () => { S.ret = 'bilanz'; go('stand'); };
   document.getElementById('b-next').onclick = () => {
     if (last) return go('abschluss');
-    S.round++; S.phase = 'pre'; S.aStep = 0; S.applied = {};
+    S.round++; S.phase = 'pre'; S.aStep = 0; S.applied = {}; S.screen = 'lern';
     save(); roundZoom(() => go('lern'));
   };
 };

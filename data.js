@@ -86,7 +86,7 @@ window.GAME_DATA = {
   {
    "t": "Handy entsperrt per Gesicht",
    "a": "ki",
-   "h": "Das Handy hat dein Gesicht aus vielen Bildern gelernt, auch mit Brille oder im Dunkeln.",
+   "h": "Das Handy hat an vielen Gesichtern gelernt, Gesichter zu erkennen. So erkennt es deins auch mit Brille oder im Dunkeln.",
    "i": "face"
   },
   {
@@ -110,7 +110,7 @@ window.GAME_DATA = {
   {
    "t": "Navi sagt: Ankunft 14:32",
    "a": "ki",
-   "h": "Das Navi hat aus vielen Fahrten gelernt, wie voll die Straßen um diese Uhrzeit sind.",
+   "h": "Das Navi schätzt mit Daten aus vielen früheren Fahrten, wie voll die Straßen um diese Uhrzeit sind.",
    "i": "nav"
   },
   {
