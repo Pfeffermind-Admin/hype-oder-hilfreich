@@ -382,7 +382,8 @@ button{font-family:inherit;color:inherit}
 .port .prow:has(.apanel),.port .prow:has(.atxt){gap:0!important}
 .port .prow:has(.apanel) .sfig,.port .prow:has(.atxt) .sfig{height:250px!important;border-radius:0!important;background:transparent!important}
 .port .prow:has(.apanel) .sfig .fig,.port .prow:has(.atxt) .sfig .fig{height:560px!important}
-.port .prow:has(.apanel) .sfig .figwrap,.port .prow:has(.atxt) .sfig .figwrap{top:18px!important;right:auto!important;left:50%!important;transform:translateX(-50%)}
+.port .prow:has(.apanel) .sfig,.port .prow:has(.atxt) .sfig{width:auto!important;align-self:stretch}
+.port .prow:has(.apanel) .sfig .figwrap,.port .prow:has(.atxt) .sfig .figwrap{top:18px!important;bottom:auto!important;left:-400px!important;right:-400px!important;transform:none!important}
 .port .prow:has(.apanel) .sfig > .glass{display:none!important}
 .port .apanel{margin-top:-26px;border-radius:28px 28px 0 0!important;position:relative;z-index:2;border:none!important}
 .port .zintro .btn,.port .atxt .btn{width:100%;justify-content:center}
@@ -409,6 +410,20 @@ button{font-family:inherit;color:inherit}
 .port #avs{gap:12px 8px!important}
 .port #avs img{width:88px!important;height:88px!important}
 .short #avs img{width:76px!important;height:76px!important}
+.port .mplate{z-index:5!important}
+.port #tb-werte .vnum{display:none!important}
+.port #tb-werte [id^="seg-"]{display:flex!important}
+.port #tb-werte .seg{width:6px!important;height:12px!important}
+.port #tb-werte{justify-content:space-between!important;gap:6px!important;padding:1px 6px 3px!important}
+.port #tb-werte > div{gap:6px!important}
+.port .mchips{gap:4px!important}
+.port .mchips .chip-b{padding:0 8px!important;font-size:13px!important;gap:4px!important;flex:none;letter-spacing:-.1px}
+.port .mfaces img+img{margin-left:-9px!important}
+.port .mfaces img{width:22px!important;height:22px!important;margin-left:-7px!important}
+.port .mfaces img:first-child{margin-left:-2px!important}
+.port .cinetop{margin-top:44px!important}
+.port .bused{flex-wrap:wrap;font-size:14px!important;gap:4px 8px!important}
+.port .bused span{white-space:nowrap;font-size:17px!important}
 </style>
 </head>
 <body>
@@ -1897,7 +1912,7 @@ function jokerSheet(){
   const p = CUR.pitch; if (!p) return;
   const rows = D.jokers.map(j => { const n = S.jok[j.id] || 0, asked = CUR.jHere && CUR.jHere[j.id], off = !CUR.canJoker || asked || n <= 0;
     return `<button class="mjrow" data-j="${j.id}" ${off ? 'disabled' : ''}><img src="${IMG+j.head}" alt="" style="background:${j.bg}"><span style="flex:1;display:flex;flex-direction:column;line-height:1.25"><b style="font:600 17px Outfit,sans-serif">${j.name}</b><span style="font-size:14px;font-weight:800;color:${VAL[j.val][2]}">${j.valName}</span></span><span style="font:600 14px Outfit,sans-serif;background:#FFFFFF;border-radius:12px;padding:4px 10px">${asked ? 'gefragt' : n + '× frei'}</span></button>`; }).join('');
-  modal(`<div class="msheet"><span class="grab"></span><h2>Wen fragst du?</h2><p>${CUR.canJoker ? 'Jede:n kannst du pro Gespräch einmal fragen.' : 'Hör dir erst den Pitch an. Danach kannst du fragen.'}</p>${rows}<button class="btn btn-s btn-sm" data-m="close" style="margin-top:6px">Abbrechen</button></div>`, {});
+  modal(`<div class="msheet"><span class="grab"></span><h2>Wen fragst du?</h2><p>${CUR.canJoker ? 'Jede:n kannst du einmal pro Runde in einem Gespräch dazuholen.' : 'Hör dir erst den Pitch an. Danach kannst du fragen.'}</p>${rows}<button class="btn btn-s btn-sm" data-m="close" style="margin-top:6px">Abbrechen</button></div>`, {});
   document.querySelectorAll('#modal .mjrow').forEach(b => b.onclick = (e) => { e.stopPropagation(); if (b.disabled) return; closeModal(); useJoker(b.dataset.j); });
 }
 function stadtSheet(){
@@ -2717,7 +2732,7 @@ R.bilanz = () => {
   $st.innerHTML = `<div class="scr">${bg('H03.jpg',8)}
     <div class="glass bpanel" style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:860px;max-height:780px;padding:28px 34px;display:flex;flex-direction:column;gap:16px;border-radius:34px;overflow-y:auto">
       <div class="bhead" style="display:flex;align-items:flex-end;justify-content:space-between"><div><span class="kick">Rundenbilanz</span><h1 style="font-size:38px">Runde ${S.round}</h1></div>
-        <div style="display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;color:#3F3558">${coin(26)}Budget genutzt: <span style="font:600 20px Outfit,sans-serif;color:#241C4E">${nd(used)} von ${nd(RD().budget)} ND</span></div></div>
+        <div style="display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;color:#3F3558" class="bused">${coin(26)}Budget genutzt: <span style="font:600 20px Outfit,sans-serif;color:#241C4E">${nd(used)} von ${nd(RD().budget)} ND</span></div></div>
       <div class="card bvals" style="padding:18px 22px;display:flex;flex-direction:column;gap:14px;border-radius:24px">${row('lq')}${row('v')}${row('n')}</div>
       <div class="bneu" style="display:flex;flex-direction:column;gap:8px"><span style="font-size:13px;font-weight:800;color:#5B4E6E">Neu in deiner Stadt</span>
         <div style="display:flex;gap:8px;flex-wrap:wrap">${z.length ? z.map(p => `<span class="tag" style="background:#FFFFFF;color:#241C4E;height:32px;font-size:12px;box-shadow:0 2px 6px rgba(70,30,90,.12)"><span style="width:8px;height:8px;border-radius:4px;background:${p.accent}"></span>${p.stadt}</span>`).join('') : '<span style="font-size:15px;font-weight:700;color:#5B4E6E">Diesmal nichts.</span>'}</div></div>
